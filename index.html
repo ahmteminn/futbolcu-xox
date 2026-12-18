@@ -2598,6 +2598,250 @@
       background: rgba(76, 5, 25, 0.55) !important;
       transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
+    /* FX_BATCH_V15 — Backup Golden Box animations, .grid-board-golden & search_focus indicator */
+    #liveXoxGrid.grid-board-golden {
+      display: grid;
+      grid-template-columns: minmax(108px, 0.9fr) minmax(0, 1.35fr);
+      gap: 12px;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 540px) {
+      #liveXoxGrid.grid-board-golden {
+        grid-template-columns: minmax(96px, 0.88fr) minmax(0, 1.35fr);
+        gap: 8px;
+      }
+    }
+    #liveXoxGrid .vb-cell.is-opp-searching {
+      background: rgba(69, 26, 3, 0.50);
+      border-color: rgba(251, 191, 36, 0.78);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
+    }
+    #liveXoxGrid .vb-search-bounce {
+      font-size: 18px; line-height: 1;
+      animation: vbBounce 0.9s infinite;
+    }
+    @keyframes vbBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .draw-text-anim {
+      animation: drawTextIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawTextIn {
+      0%   { opacity: 0; transform: scale(0.84); letter-spacing: 0.14em; }
+      100% { opacity: 1; transform: scale(1); letter-spacing: 0.02em; }
+    }
+    .draw-flash-2x {
+      animation: drawFlash2x 1.25s ease-in-out forwards;
+    }
+    @keyframes drawFlash2x {
+      0%   { opacity: 1; filter: brightness(1); box-shadow: none; }
+      18%  { opacity: 1; filter: brightness(1.45); box-shadow: 0 0 0 2px rgba(248, 250, 252, 0.8), 0 0 18px rgba(248, 250, 252, 0.4); }
+      38%  { opacity: 0.28; filter: brightness(0.65); box-shadow: none; }
+      60%  { opacity: 1; filter: brightness(1.45); box-shadow: 0 0 0 2px rgba(248, 250, 252, 0.8), 0 0 18px rgba(248, 250, 252, 0.4); }
+      100% { opacity: 0.25; filter: brightness(0.6); box-shadow: none; }
+    }
+    .golden-merge-cell {
+      border-color: rgba(251, 191, 36, 0.95) !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.75), 0 0 22px rgba(245, 158, 11, 0.55) !important;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.65), rgba(245, 158, 11, 0.28)) !important;
+      animation: goldenMergeToCenter 1.05s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes goldenMergeToCenter {
+      0%   { transform: translate(0, 0) scale(1); opacity: 0.95; }
+      35%  { transform: translate(0, 0) scale(1.03); opacity: 1; }
+      100% { transform: translate(var(--gx, 0%), var(--gy, 0%)) scale(0.35); opacity: 0; }
+    }
+    .golden-merge-center {
+      border-color: rgba(251, 191, 36, 1) !important;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.9), 0 0 32px rgba(245, 158, 11, 0.75) !important;
+      background: linear-gradient(135deg, rgba(146, 64, 14, 0.8), rgba(251, 191, 36, 0.32)) !important;
+      animation: goldenCenterGrow 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 4;
+    }
+    @keyframes goldenCenterGrow {
+      0%   { transform: scale(1); opacity: 1; }
+      60%  { transform: scale(1.16); opacity: 1; }
+      100% { transform: scale(1.24); opacity: 1; }
+    }
+    .golden-header-text-out > * {
+      animation: goldenHeaderTextFadeOut 1.15s ease-out forwards;
+    }
+    @keyframes goldenHeaderTextFadeOut {
+      0%   { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.92); }
+    }
+    .golden-header-merged-away {
+      border-color: rgba(251, 191, 36, 0.78) !important;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.45), rgba(245, 158, 11, 0.18)) !important;
+      animation: goldenHeaderMergeSlide 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .golden-header-merged-away > * { opacity: 0 !important; }
+    @keyframes goldenHeaderMergeSlide {
+      0%   { transform: translate(0, 0) scale(1); opacity: 0.95; }
+      30%  { transform: translate(0, 0) scale(1.02); opacity: 1; }
+      100% { transform: translate(var(--hx, 0%), var(--hy, 0%)) scale(0.55); opacity: 0; }
+    }
+    .golden-header-anchor {
+      border-color: rgba(251, 191, 36, 0.92) !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55), 0 0 22px rgba(245, 158, 11, 0.4) !important;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.55), rgba(30, 41, 59, 0.9)) !important;
+      animation: goldenHeaderAnchorSettle 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .golden-header-anchor > * { opacity: 0 !important; }
+    @keyframes goldenHeaderAnchorSettle {
+      0%   { transform: scale(1); }
+      55%  { transform: scale(1.08); }
+      100% { transform: scale(1.04); }
+    }
+    .golden-slot-settle {
+      animation: goldenSlotSettle 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes goldenSlotSettle {
+      0%   { opacity: 0.75; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .golden-crit-fade-in {
+      opacity: 0;
+      animation: goldenOpacityReveal 4s ease-out forwards;
+    }
+    @keyframes goldenOpacityReveal {
+      0%   { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .golden-box-frame {
+      border-radius: 16px;
+      border: 2px solid rgba(251, 191, 36, 0.92);
+      background: linear-gradient(145deg, rgba(120, 53, 15, 0.42), rgba(15, 23, 42, 0.92) 58%, rgba(180, 83, 9, 0.34));
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55), 0 0 28px rgba(245, 158, 11, 0.35);
+      padding: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 6px; min-height: 132px; color: #f8fafc; font-family: inherit;
+      position: relative; overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .golden-box-ready {
+      cursor: pointer;
+      animation: goldenReadyPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes goldenReadyPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.75), 0 0 24px rgba(245, 158, 11, 0.42); }
+      50%      { box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.95), 0 0 36px rgba(245, 158, 11, 0.72); }
+    }
+    .golden-count-pop {
+      animation: goldenCountPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes goldenCountPop {
+      0%   { opacity: 0; transform: scale(1.55); }
+      35%  { opacity: 1; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .vb-golden-corner {
+      border-radius: 16px;
+      background: rgba(69, 26, 3, 0.42);
+      border: 1px solid rgba(251, 191, 36, 0.50);
+      padding: 10px; min-height: 82px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px;
+    }
+    .vb-golden-head {
+      border-radius: 16px;
+      background: rgba(30, 41, 59, 0.80);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 10px; min-height: 82px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px;
+    }
+    .vb-golden-head.is-row { min-height: 132px; }
+    /* FX_BOT_VS_SCREEN_V17 */
+    .segmented.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .bot-vs-stage {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .bot-vs-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 14px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      min-height: 152px;
+      justify-content: center;
+      background: rgba(15, 21, 34, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+    }
+    .bot-vs-card.is-me {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(160deg, rgba(14, 165, 233, 0.16), rgba(15, 21, 34, 0.78) 65%);
+    }
+    .bot-vs-card.is-opp {
+      border-color: rgba(251, 146, 60, 0.45);
+      background: linear-gradient(160deg, rgba(249, 115, 22, 0.16), rgba(15, 21, 34, 0.78) 65%);
+    }
+    .bot-vs-av {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+    }
+    .bot-vs-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.2;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bot-vs-elo {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #34d399;
+      white-space: nowrap;
+    }
+    .bot-vs-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      line-height: 1.1;
+    }
+    .bot-vs-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #f8fafc;
+      background: rgba(15, 21, 34, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
   </style>
 </head>
 <body>
@@ -2945,7 +3189,7 @@
                 <button class="seg-btn" onclick="pickSeg(this)">Kolay</button>
                 <button class="seg-btn is-active" onclick="pickSeg(this)">Orta</button>
                 <button class="seg-btn" onclick="pickSeg(this)">Zor</button>
-                <button class="seg-btn" onclick="pickSeg(this)">Uzman</button>
+                <button class="seg-btn" onclick="pickSeg(this)">Expert</button>
               </div>
             </div>
 
@@ -3022,74 +3266,61 @@
       </div>
 
       <div class="setup-body">
-        <div class="player-banner-wrap">
-          <div class="player-banner-card">
-            <div class="pb-avatar js-pb-avatar">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+        <div class="bot-vs-stage">
+          <div class="bot-vs-card is-me">
+            <div class="bot-vs-av js-pb-avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="8" r="4"></circle>
                 <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"></path>
               </svg>
             </div>
-            <div class="pb-info">
-              <div class="pb-top">
-                <span class="pb-name js-player-name">Oyuncu</span>
-                <div class="pb-badges">
-                  <span class="pb-lv js-player-lv">Sv. 1</span>
-                  <span class="pb-elo js-elo-badge">KL · 313 ELO</span>
-                </div>
-              </div>
-              <div class="pb-id js-player-id">ID: ------</div>
-              <div class="pb-bar"><div class="pb-bar-fill js-player-lvbar" style="width:0%;"></div></div>
+            <div class="bot-vs-name js-player-name">Oyuncu</div>
+            <div class="bot-vs-elo js-elo-badge">KL · 313 ELO</div>
+            <div class="bot-vs-sub js-player-lv">Sv. 1</div>
+          </div>
+
+          <div class="bot-vs-orb">VS</div>
+
+          <div class="bot-vs-card is-opp">
+            <div class="bot-vs-av">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="8" width="16" height="12" rx="3"></rect>
+                <path d="M12 4v4"></path><circle cx="12" cy="3" r="1"></circle>
+                <circle cx="9" cy="13.5" r="1"></circle><circle cx="15" cy="13.5" r="1"></circle>
+                <path d="M9.5 17h5"></path>
+              </svg>
             </div>
+            <div id="botCardName" class="bot-vs-name">Bot (Orta)</div>
+            <div id="botCardElo" class="bot-vs-elo" style="color:#fb923c;">AL · 460 ELO</div>
+            <div id="botCardDesc" class="bot-vs-sub">Dengeli Oyun</div>
           </div>
         </div>
 
         <div class="setup-sheet glass-card">
-          <div class="bot-preview-strip">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <div class="bot-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="8" width="16" height="12" rx="3"></rect>
-                  <path d="M12 4v4"></path><circle cx="12" cy="3" r="1"></circle>
-                  <circle cx="9" cy="13.5" r="1"></circle><circle cx="15" cy="13.5" r="1"></circle>
-                  <path d="M9.5 17h5"></path>
-                </svg>
-              </div>
-              <div>
-                <div id="botPreviewName" style="font-size:15px;font-weight:800;color:#fff;">Bot (Orta)</div>
-                <div id="botPreviewSub" style="font-size:11.5px;color:var(--text-2);">Elo 460 · Dengeli Oyun</div>
-              </div>
-            </div>
-            <span style="padding:4px 9px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid var(--hairline-soft);font-size:10.5px;font-weight:600;color:#cbd5e1;">1v1 Yapay Zeka</span>
-          </div>
-
           <div>
             <div class="section-label">OYUN ZORLUĞU</div>
             <div class="segmented" data-seg-group="bot-diff">
-              <button class="seg-btn" onclick="pickBotDiff(this, 'Kolay', 250, 'Rahat Tempo')">Kolay<small>250</small></button>
-              <button class="seg-btn is-active" onclick="pickBotDiff(this, 'Orta', 460, 'Dengeli Oyun')">Orta<small>460</small></button>
-              <button class="seg-btn" onclick="pickBotDiff(this, 'Zor', 780, 'Keskin Hamle')">Zor<small>780</small></button>
-              <button class="seg-btn" onclick="pickBotDiff(this, 'Uzman', 1150, 'Usta Seviye')">Uzman<small>1150</small></button>
+              <button class="seg-btn" onclick="pickBotDiff(this, 'Kolay', 240, 'Konferans Ligi')">Kolay</button>
+              <button class="seg-btn is-active" onclick="pickBotDiff(this, 'Orta', 460, 'Avrupa Ligi')">Orta</button>
+              <button class="seg-btn" onclick="pickBotDiff(this, 'Zor', 880, 'Şampiyonlar Ligi')">Zor</button>
+              <button class="seg-btn" onclick="pickBotDiff(this, 'Expert', 1340, 'Efsaneler Ligi')">Expert</button>
             </div>
           </div>
 
           <div>
             <div class="section-label">SORU HAVUZU</div>
-            <div class="segmented" data-seg-group="bot-pool">
+            <div class="segmented cols-2" data-seg-group="bot-pool">
               <button class="seg-btn is-active" onclick="pickSeg(this)">Karışık</button>
-              <button class="seg-btn" onclick="pickSeg(this)">Süper Lig</button>
-              <button class="seg-btn" onclick="pickSeg(this)">Avrupa</button>
-              <button class="seg-btn" onclick="pickSeg(this)">Ülkeler</button>
+              <button class="seg-btn" onclick="pickSeg(this)">Avrupa Devleri</button>
             </div>
           </div>
 
           <div>
             <div class="section-label">HAMLE SÜRESİ</div>
-            <div class="segmented" data-seg-group="bot-time">
+            <div class="segmented cols-3" data-seg-group="bot-time">
               <button class="seg-btn" onclick="pickSeg(this)">Süresiz</button>
               <button class="seg-btn" onclick="pickSeg(this)">15 sn</button>
               <button class="seg-btn is-active" onclick="pickSeg(this)">30 sn</button>
-              <button class="seg-btn" onclick="pickSeg(this)">60 sn</button>
             </div>
           </div>
 
@@ -3732,8 +3963,7 @@
         <div id="pickerList" class="picker-list"></div>
 
         <div class="picker-actions">
-          <button class="btn-pill-dark" type="button" onclick="closePicker()">Vazgeç</button>
-          <button class="btn-pill-white" type="button" onclick="submitPickerSelection()">SEÇ</button>
+          <button class="btn-pill-dark" style="width:100%;" type="button" onclick="closePicker()">Vazgeç</button>
         </div>
       </div>
     </div>
@@ -3830,9 +4060,10 @@
     };
 
     function go(name) {
-      // #FX_FORFEIT_SYSTEM_V13: leaving an active match screen forfeits the match (-15 ELO)
-      if (name !== "match" && name !== "result" && name !== "searching" && typeof handleLeavingActiveMatch === "function") {
-        handleLeavingActiveMatch();
+      /* FX_LEAVE_CONFIRM_V16 */
+      if (name !== "match" && name !== "result" && name !== "searching" && !fxLeaveConfirmed && typeof isActiveMatchForDisconnect === "function" && isActiveMatchForDisconnect()) {
+        openLeaveMatchConfirm(name);
+        return;
       }
       // Stop radar timer when leaving searching
       if (searchTimerId) { clearInterval(searchTimerId); searchTimerId = null; }
@@ -3847,9 +4078,10 @@
         target.scrollTop = 0;
       }
       if (typeof Music !== "undefined") Music.setMatchMode(name === "match");
+      if (name === "match") { try { history.pushState({ fxMatchGuard: true }, ""); } catch (e) {} }
       if (name === "profile" && typeof renderProfileProgression === "function") renderProfileProgression();
       if (name === "online" && typeof ensureOnlineCodeReady === "function") ensureOnlineCodeReady();
-      if (name === "online" || name === "bot") { syncPlayerUI(); syncEloUI(); }
+      if (name === "online" || name === "bot") { syncPlayerUI(); syncEloUI(); syncDiffWithElo(); }
 
       // Switch full-bleed background layer cleanly
       const bgLobby = document.getElementById("bgLobby");
@@ -3908,12 +4140,26 @@
       btn.classList.add("is-active");
     }
 
+    function updateBotCardUI(label, elo, desc) {
+      const nEl = document.getElementById("botCardName");
+      const eEl = document.getElementById("botCardElo");
+      const dEl = document.getElementById("botCardDesc");
+      if (nEl) nEl.textContent = `Bot (${label})`;
+      if (eEl) {
+        const lg = typeof getLeagueInfo === "function" ? getLeagueInfo(elo) : { code: "AL", color: "#fb923c" };
+        eEl.textContent = `${lg.code} · ${elo} ELO`;
+        eEl.style.color = lg.color;
+      }
+      if (dEl) dEl.textContent = desc;
+    }
+
     function pickBotDiff(btn, label, elo, desc) {
       pickSeg(btn);
-      document.getElementById("botPreviewName").textContent = `Bot (${label})`;
-      document.getElementById("botPreviewSub").textContent = `Elo ${elo} · ${desc}`;
-      document.getElementById("matchBotName").textContent = `Bot (${label})`;
-      document.getElementById("matchBotElo").textContent = `Elo (${elo})`;
+      updateBotCardUI(label, elo, desc);
+      const mbn = document.getElementById("matchBotName");
+      const mbe = document.getElementById("matchBotElo");
+      if (mbn) mbn.textContent = `Bot (${label})`;
+      if (mbe) mbe.textContent = `Elo (${elo})`;
     }
 
     let activeOnlineTab = "create";
@@ -4372,8 +4618,8 @@
       "Poland": "Polonya", "Sweden": "İsveç", "Switzerland": "İsviçre", "Ghana": "Gana",
       "Austria": "Avusturya", "Norway": "Norveç"
     };
-    const SA_NATS = new Set(["Argentina","Bolivia","Brazil","Chile","Colombia","Ecuador","Paraguay","Peru","Suriname","Uruguay","Venezuela"]);
-    const AF_NATS = new Set(["Algeria","Angola","Benin","Burkina Faso","Cameroon","Cape Verde","Central African Republic","Comoros","Congo","Cote d'Ivoire","DR Congo","Egypt","Equatorial Guinea","Gabon","Ghana","Guinea","Guinea-Bissau","Kenya","Liberia","Libya","Mali","Mauritius","Morocco","Mozambique","Namibia","Nigeria","Senegal","Seychelles","Sierra Leone","South Africa","Tanzania","The Gambia","Togo","Tunisia","Uganda","Zimbabwe"]);
+    const SA_NATS = new Set(["Argentina","Bolivia","Brazil","Chile","Colombia","Ecuador","Falkland Islands","French Guiana","Guyana","Paraguay","Peru","Suriname","Uruguay","Venezuela"]);
+    const AF_NATS = new Set(["Algeria","Angola","Benin","Botswana","Burkina Faso","Burundi","Cameroon","Cape Verde","Central African Republic","Chad","Comoros","Congo","Cote d'Ivoire","DR Congo","Djibouti","Egypt","Equatorial Guinea","Eritrea","Ethiopia","Gabon","Ghana","Guinea","Guinea-Bissau","Kenya","Lesotho","Liberia","Libya","Madagascar","Malawi","Mali","Mauritania","Mauritius","Morocco","Mozambique","Namibia","Niger","Nigeria","Réunion","Rwanda","Sao Tome and Principe","Senegal","Seychelles","Sierra Leone","Somalia","South Africa","South Sudan","Sudan","Tanzania","The Gambia","Togo","Tunisia","Uganda","Zambia","Zimbabwe"]);
 
     const CRITERIA_POOL = [];
     // 1. Clubs
@@ -4519,15 +4765,14 @@
     function getActiveBotConfig() {
       const activeDiff = document.querySelector("[data-seg-group='bot-diff'] .seg-btn.is-active");
       const label = activeDiff ? activeDiff.textContent.trim() : "Orta";
-      const map = { "Kolay": { elo: 240, key: "easy" }, "Orta": { elo: 460, key: "medium" }, "Zor": { elo: 880, key: "hard" }, "Uzman": { elo: 1340, key: "expert" } };
+      const map = { "Kolay": { elo: 240, key: "easy" }, "Orta": { elo: 460, key: "medium" }, "Zor": { elo: 880, key: "hard" }, "Expert": { elo: 1340, key: "expert" }, "Uzman": { elo: 1340, key: "expert" } };
       return { label, ...(map[label] || map["Orta"]) };
     }
 
     function getSelectedTheme() {
       const activePool = document.querySelector("[data-seg-group='bot-pool'] .seg-btn.is-active");
       const txt = activePool ? activePool.textContent.trim() : "Karışık";
-      if (txt === "Süper Lig") return "superlig";
-      if (txt === "Avrupa") return "europe";
+      if (txt.includes("Avrupa")) return "europe";
       return "mixed";
     }
 
@@ -4540,9 +4785,38 @@
       return 0;
     }
 
-    function generateSolvableBoard(overrideTheme) {
-      const effTheme = overrideTheme || getSelectedTheme();
-      const effDiff = getActiveBotConfig().key;
+    /* FX_BATCH_V15 */
+    function getDiffKeyForElo(elo) {
+      const e = Math.max(0, Number(elo) || 0);
+      if (e < 400) return "easy";      // Konferans Ligi
+      if (e < 800) return "medium";    // Avrupa Ligi
+      if (e < 1200) return "hard";     // Şampiyonlar Ligi
+      return "expert";                 // Efsaneler Ligi
+    }
+
+    function syncDiffWithElo() {
+      const targetKey = getDiffKeyForElo(myElo);
+      const labelMap = { easy: "Kolay", medium: "Orta", hard: "Zor", expert: "Expert" };
+      const targetLabel = labelMap[targetKey] || "Orta";
+      const botMetaMap = {
+        easy:   { label: "Kolay",  elo: 240,  desc: "Konferans Ligi" },
+        medium: { label: "Orta",   elo: 460,  desc: "Avrupa Ligi" },
+        hard:   { label: "Zor",    elo: 880,  desc: "Şampiyonlar Ligi" },
+        expert: { label: "Expert", elo: 1340, desc: "Efsaneler Ligi" }
+      };
+      ["bot-diff", "online-diff"].forEach(group => {
+        const btns = document.querySelectorAll(`[data-seg-group='${group}'] .seg-btn`);
+        btns.forEach(b => b.classList.toggle("is-active", b.textContent.trim() === targetLabel));
+      });
+      const bm = botMetaMap[targetKey] || botMetaMap.medium;
+      if (typeof updateBotCardUI === "function") updateBotCardUI(bm.label, bm.elo, bm.desc);
+    }
+
+    /* FX_EXACT_POOLS_V18 */
+    function generateSolvableBoard(overrideTheme, overrideDiffKey, overrideMode) {
+      const effTheme = (overrideTheme || getSelectedTheme()) === "europe" ? "europe" : "mixed";
+      const effDiff = overrideDiffKey || getActiveBotConfig().key;
+      const effMode = overrideMode || "bot";
       const targetHard = effDiff === "easy" ? 0 : effDiff === "medium" ? 1 : effDiff === "hard" ? 1 : 5;
       const maxHard = effDiff === "easy" ? 0 : effDiff === "medium" ? 2 : effDiff === "hard" ? 3 : 6;
       const lastBoardIds = recentCriteriaIds.slice(-6);
@@ -4563,6 +4837,10 @@
       const allPool = CRITERIA_POOL.filter(c => {
         if (!c.theme.includes(effTheme)) return false;
         if (hadMvLastBoard && c.type === "mv") return false;
+        if (effMode === "online") {
+          if (effDiff === "easy" && (c.id.startsWith("foot_") || c.type === "height")) return false;
+          return true;
+        }
         if (effDiff === "easy") {
           if (c.type === "club" && !EASY_CLUB_NAMES.has(c.label)) return false;
           if (c.type === "nat" || c.type === "region" || c.type === "era" || c.type === "height" || c.id.startsWith("foot_") || c.id === "caps_50" || c.id === "mv_80") return false;
@@ -5295,6 +5573,11 @@
           switchTurn("me");
           return;
         }
+        if (msg.type === "search_focus") {
+          matchState.oppSearchCell = (msg.cell === undefined ? null : msg.cell);
+          renderMatchBoard();
+          return;
+        }
         if (msg.type === "pass_turn") {
           showToast(`${state.oppName} pas geçti`);
           switchTurn("me");
@@ -5342,11 +5625,15 @@
         if (msg.type === "golden_ok") {
           const p = REAL_PLAYERS[msg.pIdx];
           if (!p || !matchState.golden) return;
+          clearInterval(goldenTimerId); goldenTimerId = null;
           matchState.golden.playerName = p.name;
+          matchState.golden.playerIdx = p.idx;
           matchState.golden.winnerName = state.oppName;
-          closeGoldenModal();
+          matchState.golden.phase = "done";
+          closePicker();
           Sound.wrong();
-          finishMatch("loss", "Altın Kutu kaçtı");
+          renderMatchBoard();
+          setTimeout(() => finishMatch("loss", "Altın Kutu kaçtı"), 1200);
           return;
         }
         if (msg.type === "golden_wrong" && matchState.golden) {
@@ -5505,7 +5792,7 @@
     function getOnlineDiffKey() {
       const el = document.querySelector("[data-seg-group='online-diff'] .seg-btn.is-active");
       const txt = el ? el.textContent.trim() : "Orta";
-      return ({ "Kolay": "easy", "Orta": "medium", "Zor": "hard", "Uzman": "expert" })[txt] || "medium";
+      return ({ "Kolay": "easy", "Orta": "medium", "Zor": "hard", "Expert": "expert", "Uzman": "expert" })[txt] || "medium";
     }
 
     function getOnlineTurnLimit() {
@@ -5536,7 +5823,7 @@
         OnlineP2P.state.currentStarter = "X";
       }
       const themeKey = getOnlineTheme();
-      const gen = generateSolvableBoard(themeKey);
+      const gen = generateSolvableBoard(themeKey, diffKey, "online");
       const payload = {
         type: "start_match",
         rowIds: gen.rows.map(r => r.id),
@@ -5592,25 +5879,68 @@
     let goldenSelectedIdx = -1;
 
     function pickGoldenCriteria() {
-      const diff = matchState.diffKey || "medium";
-      const clubs = shuffleArr(CRITERIA_POOL.filter(c => c.type === "club"));
-      const others = shuffleArr(CRITERIA_POOL.filter(c => c.type !== "club" && (diff === "easy" ? c.type !== "height" : true)));
-      const bounds = {
-        easy: { min: 15, max: 140 },
-        medium: { min: 8, max: 65 },
-        hard: { min: 3, max: 28 },
-        expert: { min: 2, max: 16 }
-      }[diff] || { min: 4, max: 50 };
-      for (const cl of clubs) {
-        for (const cr of others) {
-          const cnt = countValidPlayers(cl, cr);
-          if (cnt >= bounds.min && cnt <= bounds.max) {
+      const effTheme = getSelectedTheme() === "europe" ? "europe" : "mixed";
+      const effDiff = matchState.diffKey || "medium";
+      const EASY_CLUB_NAMES = new Set([
+        "Real Madrid","FC Barcelona","Atlético Madrid","Manchester City","Liverpool FC","Arsenal FC","Chelsea FC","Manchester United",
+        "Bayern Munich","Borussia Dortmund","Juventus","AC Milan","Inter Milan","Paris Saint-Germain","Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor"
+      ]);
+      const MEDIUM_CLUB_NAMES = new Set([
+        "Real Madrid","FC Barcelona","Bayern Munich","Chelsea FC","Arsenal FC","Manchester United","Manchester City","Inter Milan",
+        "Liverpool FC","AC Milan","Juventus","Paris Saint-Germain","Atlético Madrid","Borussia Dortmund","Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor"
+      ]);
+      const clubsPool = shuffleArr(CRITERIA_POOL.filter(c => {
+        if (c.type !== "club" || !c.theme.includes(effTheme)) return false;
+        if (effDiff === "easy" && !EASY_CLUB_NAMES.has(c.label)) return false;
+        if (effDiff === "medium" && !MEDIUM_CLUB_NAMES.has(c.label)) return false;
+        return true;
+      }));
+      const critPool = shuffleArr(CRITERIA_POOL.filter(c => {
+        if (c.type === "club" || !c.theme.includes(effTheme)) return false;
+        if (effDiff === "easy") {
+          if (c.type === "region" || c.type === "height" || c.id.startsWith("foot_") || c.id === "nat_Morocco" || c.id === "caps_50" || c.id === "mv_80" || c.type === "era") return false;
+        } else if (effDiff === "medium") {
+          if (c.id.startsWith("foot_") || c.id === "nat_Morocco") return false;
+        } else {
+          if (c.type === "pos") return false;
+        }
+        return true;
+      }));
+      const diffBounds = ({
+        easy:   { minUnused: 12, minTotal: 15, maxTotal: 120, minStars: 4 },
+        medium: { minUnused: 6,  minTotal: 8,  maxTotal: 55,  minStars: 3 },
+        hard:   { minUnused: 3,  minTotal: 3,  maxTotal: 24,  minStars: 0 },
+        expert: { minUnused: 2,  minTotal: 2,  maxTotal: 14,  minStars: 0 }
+      })[effDiff] || { minUnused: 2, minTotal: 2, maxTotal: 30, minStars: 0 };
+
+      const isInvalidPair = (cl, cr) => (cr.type === "league" && ("lg_" + cl.lg) === cr.id);
+      for (const cl of clubsPool) {
+        for (const cr of critPool) {
+          if (isInvalidPair(cl, cr)) continue;
+          const allValid = getMatchingPlayers(cl, cr);
+          if (allValid.length < diffBounds.minTotal || allValid.length > diffBounds.maxTotal) continue;
+          const unused = allValid.filter(p => !matchState.used.has(p.idx));
+          if (unused.length < diffBounds.minUnused) continue;
+          if (effDiff === "easy" || effDiff === "medium") {
+            const st = countValidWithStars(cl, cr);
+            const starCnt = effDiff === "easy" ? st.easyStars : st.medStars;
+            if (starCnt < diffBounds.minStars) continue;
+          }
+          return Math.random() < 0.5 ? { rowCrit: cl, colCrit: cr } : { rowCrit: cr, colCrit: cl };
+        }
+      }
+      for (const cl of clubsPool) {
+        for (const cr of critPool) {
+          if (isInvalidPair(cl, cr)) continue;
+          const allValid = getMatchingPlayers(cl, cr);
+          const unused = allValid.filter(p => !matchState.used.has(p.idx));
+          if (unused.length >= Math.max(2, Math.floor(diffBounds.minUnused / 2))) {
             return Math.random() < 0.5 ? { rowCrit: cl, colCrit: cr } : { rowCrit: cr, colCrit: cl };
           }
         }
       }
-      const fb1 = clubs[0] || CRITERIA_POOL[0];
-      const fb2 = others[0] || CRITERIA_POOL[1];
+      const fb1 = CRITERIA_POOL.find(c => c.id === "club_0") || CRITERIA_POOL[0];
+      const fb2 = CRITERIA_POOL.find(c => c.id === "ucl_win") || CRITERIA_POOL[1];
       return { rowCrit: fb1, colCrit: fb2 };
     }
 
@@ -5630,96 +5960,209 @@
       startGoldenTiebreaker(picked);
     }
 
+    let goldenTimers = [];
+    function clearGoldenTimers() {
+      goldenTimers.forEach(id => clearTimeout(id));
+      goldenTimers = [];
+    }
+
     function startGoldenTiebreaker(picked) {
       stopTurnTimer();
+      if (typeof clearGoldenTimers === "function") clearGoldenTimers();
       closePicker();
-      goldenSelectedIdx = -1;
+      closeGoldenModal();
+      clearGoldenTimers();
+      const solCnt = countValidPlayers(picked.rowCrit, picked.colCrit);
       matchState.golden = {
+        phase: "draw-text",
         rowCrit: picked.rowCrit,
         colCrit: picked.colCrit,
-        left: 30,
+        solutionsCount: solCnt,
+        countdown: 3,
         playerName: "",
+        playerIdx: -1,
         winnerName: "",
+        wrongPlayerName: "",
+        wrongPlayerIdx: -1,
+        criteriaRevealed: false,
+        left: 30,
         attempts: { me: null, opp: null }
       };
-      document.getElementById("fxGoldenCrit").textContent = `${picked.rowCrit.label} × ${picked.colCrit.label}`;
-      document.getElementById("fxGoldenStatus").textContent = "Tek hakkın var! Yanlış bilirsen veya süre biterse kaybedersin.";
-      document.getElementById("fxGoldenSearch").value = "";
-      document.getElementById("fxGoldenTimer").textContent = "30";
-      renderGoldenList();
-      document.getElementById("fxGoldenBackdrop").classList.add("is-open");
-      if (goldenTimerId) clearInterval(goldenTimerId);
-      goldenTimerId = setInterval(() => {
-        if (!matchState.golden) { clearInterval(goldenTimerId); return; }
-        matchState.golden.left--;
-        document.getElementById("fxGoldenTimer").textContent = String(Math.max(0, matchState.golden.left));
-        if (matchState.golden.left <= 0) {
-          clearInterval(goldenTimerId);
-          closeGoldenModal();
-          Sound.wrong();
-          if (matchState.mode === "online") {
-            if (OnlineP2P.state.role === "host") OnlineP2P.send({ type: "golden_timeout" });
-            finishMatch("draw", "Altın Kutu süresi doldu");
-          } else {
-            finishMatch("loss", "Altın Kutu süresi doldu!");
+      renderMatchBoard();
+      const schedule = (ms, fn) => {
+        const id = setTimeout(fn, ms);
+        goldenTimers.push(id);
+      };
+      // Phase 2: 2x flash on grid cells + header text fades out
+      schedule(1200, () => {
+        if (!matchState.golden) return;
+        matchState.golden.phase = "flash";
+        renderMatchBoard();
+      });
+      // Phase 3: 9 cells merge into center + headers merge into top & left slots
+      schedule(2500, () => {
+        if (!matchState.golden) return;
+        matchState.golden.phase = "merge";
+        renderMatchBoard();
+      });
+      // Phase 4: Single Altın Kutu + criteria fade in over 4 seconds
+      schedule(3700, () => {
+        if (!matchState.golden) return;
+        matchState.golden.phase = "reveal";
+        renderMatchBoard();
+      });
+      // Phase 5: 3 -> 2 -> 1 countdown
+      schedule(7700, () => {
+        if (!matchState.golden) return;
+        matchState.golden.criteriaRevealed = true;
+        matchState.golden.phase = "countdown";
+        matchState.golden.countdown = 3;
+        Sound.click();
+        renderMatchBoard();
+      });
+      schedule(8700, () => {
+        if (!matchState.golden) return;
+        matchState.golden.countdown = 2;
+        Sound.click();
+        renderMatchBoard();
+      });
+      schedule(9700, () => {
+        if (!matchState.golden) return;
+        matchState.golden.countdown = 1;
+        Sound.click();
+        renderMatchBoard();
+      });
+      // Phase 6: Unlock Altın Kutu guessing
+      schedule(10700, () => {
+        if (!matchState.golden) return;
+        matchState.golden.phase = "play";
+        Sound.correct();
+        showToast("✨ Altın Kutu açıldı! Tek hakkın var.");
+        renderMatchBoard();
+        if (goldenTimerId) clearInterval(goldenTimerId);
+        matchState.golden.left = 30;
+        const clk = document.getElementById("matchTurnClock");
+        if (clk) clk.textContent = "30s";
+        goldenTimerId = setInterval(() => {
+          if (!matchState.golden || matchState.over || matchState.golden.phase !== "play") {
+            clearInterval(goldenTimerId); goldenTimerId = null; return;
           }
-        }
-      }, 1000);
+          matchState.golden.left--;
+          const c2 = document.getElementById("matchTurnClock");
+          if (c2) c2.textContent = `${Math.max(0, matchState.golden.left)}s`;
+          if (matchState.golden.left <= 0) {
+            clearInterval(goldenTimerId); goldenTimerId = null;
+            closePicker();
+            Sound.wrong();
+            matchState.golden.phase = "done";
+            if (matchState.mode === "online") {
+              if (OnlineP2P.state.role === "host") OnlineP2P.send({ type: "golden_timeout" });
+              finishMatch("draw", "Altın Kutu süresi doldu");
+            } else {
+              finishMatch("loss", "Altın Kutu süresi doldu!");
+            }
+          }
+        }, 1000);
+      });
+    }
+
+    function renderGoldenBoard() {
+      const grid = document.getElementById("liveXoxGrid");
+      const g = matchState.golden;
+      if (!grid || !g) return;
+      grid.className = "grid-board-golden";
+
+      let boxInner = "";
+      let boxExtraCls = "golden-box-frame";
+      let clickable = false;
+
+      if (g.phase === "reveal") {
+        boxInner = `<span style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:#fcd34d;">✨ ALTIN KUTU</span><span style="font-size:11px;color:#fef3c7;">Kriterler beliriyor…</span>`;
+      } else if (g.phase === "countdown") {
+        boxInner = `<span style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:#fcd34d;">✨ ALTIN KUTU</span><span class="golden-count-pop" style="font-size:40px;font-weight:900;color:#fcd34d;line-height:1;">${g.countdown}</span><span style="font-size:10px;color:#fef3c7;">Hazırlan…</span>`;
+      } else if (g.wrongPlayerName) {
+        boxExtraCls = "golden-box-frame wrong-flash";
+        const wf = (g.wrongPlayerIdx >= 0 && REAL_PLAYERS[g.wrongPlayerIdx]) ? REAL_PLAYERS[g.wrongPlayerIdx].flag : "";
+        boxInner = `<div style="width:100%;text-align:right;font-size:12px;">${wf}</div><div style="font-size:13px;font-weight:800;color:#fff;">${g.wrongPlayerName}</div><div style="font-size:11px;font-weight:700;color:#fecdd3;">✕ Yanlış</div>`;
+      } else if (g.playerName) {
+        const pf = (g.playerIdx >= 0 && REAL_PLAYERS[g.playerIdx]) ? REAL_PLAYERS[g.playerIdx].flag : "";
+        const meta = formatCellPlayerMeta(g.playerIdx);
+        boxExtraCls = `golden-box-frame ${matchState.over ? "win-pulse" : "correct-flash"}`;
+        clickable = matchState.over;
+        boxInner = `<div style="width:100%;display:flex;justify-content:space-between;font-size:12px;"><span>✨</span><span>${pf}</span></div><div style="font-size:13px;font-weight:800;color:#fff;">${g.playerName}</div><div style="font-size:10.5px;color:#fef3c7;">${meta.mvH}</div>${matchState.over ? `<div class="vb-sol-lbl">Cevaplar (${g.solutionsCount})</div>` : ""}`;
+      } else if (matchState.over) {
+        clickable = true;
+        boxInner = `<span style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:#fcd34d;">✨ ALTIN KUTU</span><span class="vb-sol-lbl" style="font-size:11px;">Cevaplar (${g.solutionsCount})</span>`;
+      } else if (matchState.mode === "online") {
+        const myUsed = g.attempts && g.attempts.me !== null;
+        const oppFailed = g.attempts && g.attempts.opp === "wrong";
+        const oppHere = matchState.oppSearchCell === "golden";
+        clickable = !myUsed && g.phase === "play";
+        boxExtraCls = clickable ? "golden-box-frame golden-box-ready" : "golden-box-frame";
+        boxInner = `<span style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:#fcd34d;">✨ ALTIN KUTU</span>${oppHere && !myUsed ? `<span class="vb-search-bounce">🔍</span>` : `<span style="font-size:24px;color:#fde68a;font-weight:300;">${!myUsed ? "+" : "⏳"}</span>`}<span style="font-size:11px;font-weight:700;color:#fef3c7;">${!myUsed ? (oppFailed ? "Rakip yanıldı · Yaz!" : "Oyuncu Yaz") : "Rakip bekleniyor…"}</span>`;
+      } else {
+        clickable = g.phase === "play";
+        boxExtraCls = "golden-box-frame golden-box-ready";
+        boxInner = `<span style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:#fcd34d;">✨ ALTIN KUTU</span><span style="font-size:24px;color:#fde68a;font-weight:300;">+</span><span style="font-size:11px;font-weight:700;color:#fef3c7;">Oyuncu Yaz</span>`;
+      }
+
+      grid.innerHTML = `
+        <div class="vb-golden-corner">
+          <span style="font-size:16px;line-height:1;">✨</span>
+          <span style="font-size:10px;font-weight:900;letter-spacing:0.08em;color:#fcd34d;">ALTIN KUTU</span>
+        </div>
+        <div class="vb-golden-head ${g.criteriaRevealed ? "" : "golden-slot-settle"}">
+          <div class="${g.criteriaRevealed ? "" : "golden-crit-fade-in"}" style="display:flex;flex-direction:column;align-items:center;gap:4px;">${renderCriterionHeaderVB(g.colCrit)}</div>
+        </div>
+        <div class="vb-golden-head is-row ${g.criteriaRevealed ? "" : "golden-slot-settle"}">
+          <div class="${g.criteriaRevealed ? "" : "golden-crit-fade-in"}" style="display:flex;flex-direction:column;align-items:center;gap:4px;">${renderCriterionHeaderVB(g.rowCrit)}</div>
+        </div>
+        <button type="button" class="${boxExtraCls}" ${clickable ? `onclick="openGoldenPicker()"` : "disabled"}>
+          ${boxInner}
+        </button>`;
+    }
+
+    function openGoldenPicker() {
+      if (!matchState.golden) return;
+      if (matchState.over) {
+        const rc = matchState.golden.rowCrit, cc = matchState.golden.colCrit;
+        const valid = getMatchingPlayers(rc, cc);
+        document.getElementById("fxSolutionsTitle").textContent = `✨ Altın Kutu: ${rc.label} × ${cc.label}`;
+        document.getElementById("fxSolutionsSub").textContent = `${valid.length} geçerli futbolcu bulundu`;
+        document.getElementById("fxSolutionsList").innerHTML = valid.slice(0, 60).map(p => `
+          <div class="fx-sol-row">
+            <div style="min-width:0;">
+              <div class="fx-sol-name">${p.flag} ${p.name}</div>
+              <div class="fx-sol-meta">${POS_TR_MAP[p.pos] || p.pos} · ${p.year || "—"} · ${p.nat}</div>
+            </div>
+            <div class="fx-sol-val">${p.valTxt || "—"}</div>
+          </div>`).join("");
+        document.getElementById("fxSolutionsBackdrop").classList.add("is-open");
+        return;
+      }
+      if (matchState.golden.phase !== "play") return;
+      if (matchState.mode === "online" && matchState.golden.attempts.me !== null) return;
+      Sound.click();
+      if (matchState.mode === "online") OnlineP2P.send({ type: "search_focus", cell: "golden" });
+      pickerState = { cellIdx: "golden", selectedIdx: -1, hintCount: 0 };
+      document.getElementById("pickerCritPill").textContent = `✨ ${matchState.golden.rowCrit.label} × ${matchState.golden.colCrit.label}`;
+      document.getElementById("pickerSearchInput").value = "";
+      renderCellHintsInPicker("golden");
+      updateHintButtonUI("golden");
+      renderPickerList();
+      document.getElementById("pickerBackdrop").classList.add("is-open");
+      setTimeout(() => document.getElementById("pickerSearchInput").focus(), 120);
     }
 
     function closeGoldenModal() {
       if (goldenTimerId) { clearInterval(goldenTimerId); goldenTimerId = null; }
-      document.getElementById("fxGoldenBackdrop").classList.remove("is-open");
+      const m = document.getElementById("fxGoldenBackdrop");
+      if (m) m.classList.remove("is-open");
     }
 
-    function renderGoldenList() {
-      const list = document.getElementById("fxGoldenList");
-      if (!list) return;
-      const q = normTr((document.getElementById("fxGoldenSearch").value || "").trim());
-      let items = q ? REAL_PLAYERS.filter(p => p.norm.includes(q)) : REAL_PLAYERS;
-      items = items.slice(0, 25);
-      list.innerHTML = items.map(p => {
-        const used = matchState.used.has(p.idx);
-        const sel = goldenSelectedIdx === p.idx;
-        return `<button type="button" class="picker-item ${sel ? "is-selected" : ""} ${used ? "is-used" : ""}" onclick="goldenSelectedIdx=${p.idx};renderGoldenList();">${p.name}</button>`;
-      }).join("");
-    }
-
-    function submitGoldenPick() {
-      if (!matchState.golden || goldenSelectedIdx < 0) { showToast("Önce bir futbolcu seç"); return; }
-      const p = REAL_PLAYERS[goldenSelectedIdx];
-      if (!p || matchState.used.has(p.idx)) { showToast("Bu futbolcu kullanılamaz"); return; }
-      const ok = playerMatchesCrit(p, matchState.golden.rowCrit) && playerMatchesCrit(p, matchState.golden.colCrit);
-      if (!ok) {
-        Sound.wrong();
-        if (matchState.mode === "online") {
-          if (matchState.golden.attempts.me !== null) return;
-          matchState.golden.attempts.me = "wrong";
-          OnlineP2P.send({ type: "golden_wrong", pIdx: p.idx });
-          if (matchState.golden.attempts.opp === "wrong") {
-            closeGoldenModal();
-            finishMatch("draw", "İki taraf da bilemedi!");
-          } else {
-            document.getElementById("fxGoldenStatus").textContent = `Yanlış! (${p.name}) Rakibin cevabı bekleniyor...`;
-          }
-          return;
-        }
-        closeGoldenModal();
-        finishMatch("loss", `Altın Kutu kaçtı! (${p.name})`);
-        return;
-      }
-      matchState.golden.playerName = p.name;
-      matchState.golden.winnerName = (typeof playerState !== "undefined" && playerState.name ? playerState.name : "Oyuncu");
-      if (matchState.mode === "online") OnlineP2P.send({ type: "golden_ok", pIdx: p.idx });
-      closeGoldenModal();
-      Sound.win();
-      finishMatch("win", "Altın Kutu Zaferi!");
-    }
-
-    function skipGoldenTiebreaker() {
-      closeGoldenModal();
-      finishMatch("draw", "Altın Kutu berabere!");
-    }
+    function renderGoldenList() {}
+    function submitGoldenPick() {}
+    function skipGoldenTiebreaker() {}
 
     // ===== CORE MATCH LOOP =====
     function startTurnTimer() {
@@ -5749,7 +6192,7 @@
       closeGoldenModal();
       const cfg = getActiveBotConfig();
       const lim = getSelectedTurnLimit();
-      const gen = generateSolvableBoard();
+      const gen = generateSolvableBoard(getSelectedTheme(), cfg.key, "bot");
       matchState = {
         mode: "bot",
         diffKey: cfg.key,
@@ -5777,8 +6220,11 @@
       syncEloUI();
       updateMatchVoteButtons();
       renderMatchBoard();
-      go("match");
-      startTurnTimer();
+      showMatchStartingScreen(matchState.oppName, matchState.botElo);
+      setTimeout(() => {
+        go("match");
+        startTurnTimer();
+      }, 1400);
     }
 
     function renderCriterionHeaderVB(c) {
@@ -5820,18 +6266,37 @@
     function renderMatchBoard() {
       const grid = document.getElementById("liveXoxGrid");
       if (!grid) return;
+      if (matchState.golden && ["reveal", "countdown", "play", "done"].includes(matchState.golden.phase)) {
+        renderGoldenBoard();
+        return;
+      }
       grid.className = "grid-board";
+      const gPhase = matchState.golden ? matchState.golden.phase : null;
       let html = `
         <div class="vb-corner">
           <span style="font-size:14px;line-height:1;">⚽</span>
           <span style="font-size:11px;font-weight:900;color:#cbd5e1;">XOX</span>
         </div>`;
-      matchState.cols.forEach(c => {
-        html += `<div class="vb-head">${renderCriterionHeaderVB(c)}</div>`;
+      matchState.cols.forEach((c, ci) => {
+        let hCls = "", hStyle = "";
+        if (gPhase === "flash") hCls = "golden-header-text-out";
+        else if (gPhase === "merge") {
+          const hx = (1 - ci) * 108;
+          hCls = ci === 1 ? "golden-header-anchor" : "golden-header-merged-away";
+          hStyle = ci === 1 ? "" : `style="--hx:${hx}%;--hy:0%"`;
+        }
+        html += `<div ${hStyle} class="vb-head ${hCls}">${renderCriterionHeaderVB(c)}</div>`;
       });
       for (let r = 0; r < 3; r++) {
         const rc = matchState.rows[r];
-        html += `<div class="vb-head is-row">${renderCriterionHeaderVB(rc)}</div>`;
+        let rCls = "", rStyle = "";
+        if (gPhase === "flash") rCls = "golden-header-text-out";
+        else if (gPhase === "merge") {
+          const hy = (1 - r) * 108;
+          rCls = r === 1 ? "golden-header-anchor" : "golden-header-merged-away";
+          rStyle = r === 1 ? "" : `style="--hx:0%;--hy:${hy}%"`;
+        }
+        html += `<div ${rStyle} class="vb-head is-row ${rCls}">${renderCriterionHeaderVB(rc)}</div>`;
         for (let c = 0; c < 3; c++) {
           const i = r * 3 + c;
           const cell = matchState.board[i];
@@ -5859,12 +6324,24 @@
                 <div class="vb-pname">${wp.name}</div>
                 <div class="vb-pmeta" style="color:#fecdd3;">✕ Yanlış</div>
               </button>`;
+          } else if (gPhase && ["draw-text", "flash", "merge"].includes(gPhase)) {
+            const gx = (1 - c) * 108, gy = (1 - r) * 108;
+            let animCls = "", styleAttr = "";
+            if (gPhase === "flash") animCls = "draw-flash-2x";
+            else if (gPhase === "merge") {
+              animCls = i === 4 ? "golden-merge-center" : "golden-merge-cell";
+              styleAttr = i === 4 ? "" : `style="--gx:${gx}%;--gy:${gy}%"`;
+            }
+            html += `<button type="button" disabled ${styleAttr} class="vb-cell ${animCls}"><span class="${gPhase === 'draw-text' ? 'draw-text-anim' : ''}" style="font-size:11px;font-weight:900;color:${gPhase === 'merge' ? '#fde68a' : '#f1f5f9'};">${gPhase === 'merge' && i === 4 ? '✨ Altın Kutu' : 'Berabere...'}</span></button>`;
           } else {
+            const isOppSearching = matchState.mode === "online" && !matchState.over && matchState.oppSearchCell === i;
             html += `
-              <button type="button" class="vb-cell ${matchState.over ? "is-over-empty" : "is-empty"}" onclick="${matchState.over ? `openSolutionsModal(${i})` : `openPicker(${i})`}">
+              <button type="button" class="vb-cell ${matchState.over ? "is-over-empty" : (isOppSearching ? "is-opp-searching" : "is-empty")}" onclick="${matchState.over ? `openSolutionsModal(${i})` : `openPicker(${i})`}">
                 ${matchState.over
                   ? `<span class="vb-sol-lbl" style="font-size:10px;">Cevaplar (${solCount})</span>`
-                  : `<span class="vb-plus">+</span><span class="vb-seclbl">Seç</span>`}
+                  : (isOppSearching
+                      ? `<span class="vb-search-bounce">🔍</span><span class="vb-seclbl" style="color:#fcd34d;font-weight:700;">Arıyor…</span>`
+                      : `<span class="vb-plus">+</span><span class="vb-seclbl">Seç</span>`)}
               </button>`;
           }
         }
@@ -5957,7 +6434,7 @@
       else OnlineP2P.updateRematchBtnUI();
 
       renderMatchBoard();
-      setTimeout(() => go("result"), 350);
+      setTimeout(() => go("result"), 3500);
     }
 
     function onResultRematchClick() {
@@ -6106,13 +6583,18 @@
       renderCellHintsInPicker(cellIdx);
       updateHintButtonUI(cellIdx);
       renderPickerList();
+      if (matchState.mode === "online") OnlineP2P.send({ type: "search_focus", cell: cellIdx });
       document.getElementById("pickerBackdrop").classList.add("is-open");
       updateClockUI();
       setTimeout(() => document.getElementById("pickerSearchInput").focus(), 120);
     }
 
     function closePicker() {
-      document.getElementById("pickerBackdrop").classList.remove("is-open");
+      const bd = document.getElementById("pickerBackdrop");
+      if (bd && bd.classList.contains("is-open") && matchState.mode === "online") {
+        OnlineP2P.send({ type: "search_focus", cell: null });
+      }
+      if (bd) bd.classList.remove("is-open");
     }
 
     function renderPickerList() {
@@ -6138,9 +6620,75 @@
         showToast("Bu futbolcu bu maçta zaten kullanıldı");
         return;
       }
-      Sound.click();
       pickerState.selectedIdx = pIdx;
-      renderPickerList();
+      if (pickerState.cellIdx === "golden" && matchState.golden) {
+        submitGoldenDirect(pIdx);
+        return;
+      }
+      submitPickerSelection();
+    }
+
+    function submitGoldenDirect(pIdx) {
+      const p = REAL_PLAYERS[pIdx];
+      if (!p || !matchState.golden || matchState.golden.phase !== "play") return;
+      const ok = playerMatchesCrit(p, matchState.golden.rowCrit) && playerMatchesCrit(p, matchState.golden.colCrit);
+      closePicker();
+      if (matchState.mode === "online") {
+        if (matchState.golden.attempts.me !== null) return;
+        if (ok) {
+          clearInterval(goldenTimerId); goldenTimerId = null;
+          matchState.golden.playerName = p.name;
+          matchState.golden.playerIdx = p.idx;
+          matchState.golden.attempts.me = "ok";
+          matchState.golden.phase = "done";
+          matchState.used.add(p.idx);
+          OnlineP2P.send({ type: "golden_ok", pIdx: p.idx });
+          Sound.correct();
+          renderMatchBoard();
+          setTimeout(() => finishMatch("win", "Altın Kutu Zaferi!"), 1200);
+        } else {
+          Sound.wrong();
+          matchState.golden.attempts.me = "wrong";
+          matchState.golden.wrongPlayerName = p.name;
+          matchState.golden.wrongPlayerIdx = p.idx;
+          OnlineP2P.send({ type: "golden_wrong", pIdx: p.idx });
+          renderMatchBoard();
+          setTimeout(() => {
+            if (!matchState.golden) return;
+            matchState.golden.wrongPlayerName = "";
+            matchState.golden.wrongPlayerIdx = -1;
+            if (matchState.golden.attempts.opp === "wrong") {
+              matchState.golden.phase = "done";
+              finishMatch("draw", "İki taraf da bilemedi!");
+            } else {
+              renderMatchBoard();
+            }
+          }, 1200);
+        }
+        return;
+      }
+      clearInterval(goldenTimerId); goldenTimerId = null;
+      if (ok) {
+        matchState.golden.playerName = p.name;
+        matchState.golden.playerIdx = p.idx;
+        matchState.golden.phase = "done";
+        matchState.used.add(p.idx);
+        Sound.correct();
+        renderMatchBoard();
+        setTimeout(() => finishMatch("win", "Altın Kutu Zaferi!"), 1200);
+      } else {
+        Sound.wrong();
+        matchState.golden.wrongPlayerName = p.name;
+        matchState.golden.wrongPlayerIdx = p.idx;
+        renderMatchBoard();
+        setTimeout(() => {
+          if (!matchState.golden) return;
+          matchState.golden.wrongPlayerName = "";
+          matchState.golden.wrongPlayerIdx = -1;
+          matchState.golden.phase = "done";
+          finishMatch("loss", `Altın Kutu kaçtı! (${p.name})`);
+        }, 1200);
+      }
     }
 
     function revealPickerHint() {
@@ -6237,6 +6785,34 @@
       fxLocalDisc = false;
       fxLocalDiscSince = 0;
       if (typeof updateDisconnectCardsUI === "function") updateDisconnectCardsUI();
+    }
+
+    let fxPendingLeaveTarget = null;
+    let fxLeaveConfirmed = false;
+
+    function openLeaveMatchConfirm(targetScreen) {
+      fxPendingLeaveTarget = targetScreen || "lobby";
+      const bd = document.getElementById("fxLeaveMatchBackdrop");
+      if (bd) bd.classList.add("is-open");
+      Sound.click();
+    }
+
+    function cancelLeaveActiveMatch() {
+      fxPendingLeaveTarget = null;
+      const bd = document.getElementById("fxLeaveMatchBackdrop");
+      if (bd) bd.classList.remove("is-open");
+      Sound.click();
+    }
+
+    function confirmLeaveActiveMatch() {
+      const target = fxPendingLeaveTarget || "lobby";
+      fxPendingLeaveTarget = null;
+      const bd = document.getElementById("fxLeaveMatchBackdrop");
+      if (bd) bd.classList.remove("is-open");
+      handleLeavingActiveMatch();
+      fxLeaveConfirmed = true;
+      go(target);
+      fxLeaveConfirmed = false;
     }
 
     function handleLeavingActiveMatch() {
@@ -6346,6 +6922,13 @@
       }
     }
 
+    window.addEventListener("popstate", () => {
+      if (typeof isActiveMatchForDisconnect === "function" && isActiveMatchForDisconnect()) {
+        try { history.pushState({ fxMatchGuard: true }, ""); } catch (e) {}
+        openLeaveMatchConfirm("lobby");
+      }
+    });
+
     // Boot
     renderArenas();
     initSearchDropdowns();
@@ -6414,6 +6997,22 @@
       <div class="picker-actions">
         <button class="btn-pill-dark" type="button" onclick="skipGoldenTiebreaker()">Pas / Bitir</button>
         <button class="btn-pill-white" type="button" onclick="submitGoldenPick()">ONAYLA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Karşılaşmadan Ayrılma Onay Modalı -->
+  <div id="fxLeaveMatchBackdrop" class="fx-modal-backdrop" onclick="if(event.target===this) cancelLeaveActiveMatch()">
+    <div class="fx-modal-card" style="max-width:340px;">
+      <div class="fx-modal-head">
+        <div>
+          <div class="fx-modal-title">Karşılaşmadan ayrılmak istiyor musun?</div>
+          <div class="fx-modal-sub" style="margin-top:4px;">Ayrılırsan hükmen mağlup sayılırsın (-15 ELO) ve rakibin hükmen galip olur.</div>
+        </div>
+      </div>
+      <div class="picker-actions" style="margin-top:4px;">
+        <button class="btn-pill-dark" type="button" onclick="cancelLeaveActiveMatch()">Vazgeç</button>
+        <button class="btn-pill-white" type="button" style="background:#e11d48;color:#fff;" onclick="confirmLeaveActiveMatch()">Evet, Ayrıl</button>
       </div>
     </div>
   </div>
