@@ -1,4 +1,4 @@
-const CACHE = 'futbolcu-xox-ui-v18';
+const CACHE = 'futbolcu-xox-ui-v19';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));

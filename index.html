@@ -2785,6 +2785,44 @@
       border-color: rgba(56, 189, 248, 0.45);
       background: linear-gradient(160deg, rgba(14, 165, 233, 0.16), rgba(15, 21, 34, 0.78) 65%);
     }
+    .bot-vs-card.is-opp.is-waiting {
+      border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.34);
+      background: linear-gradient(160deg, rgba(148, 163, 184, 0.08), rgba(15, 21, 34, 0.72) 65%);
+    }
+    .bot-vs-card.is-opp.is-ready {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(15, 21, 34, 0.80) 65%);
+      box-shadow: 0 18px 36px -14px rgba(16, 185, 129, 0.32);
+    }
+    .bot-vs-av.is-question {
+      font-size: 24px;
+      font-weight: 900;
+      color: #cbd5e1;
+      border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.42);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .cta-primary.is-start-ready {
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      color: #052e16;
+      box-shadow: 0 14px 30px -10px rgba(16, 185, 129, 0.65);
+    }
+    .cta-primary.is-start-ready .cta-arrow {
+      background: rgba(5, 46, 22, 0.14);
+      color: #052e16;
+    }
+    .search-timer.is-countdown {
+      font-size: 32px;
+      font-weight: 900;
+      color: #38bdf8;
+      letter-spacing: 0.02em;
+      gap: 0;
+    }
+    .search-timer.is-countdown svg {
+      display: none;
+    }
+
     .bot-vs-card.is-opp {
       border-color: rgba(251, 146, 60, 0.45);
       background: linear-gradient(160deg, rgba(249, 115, 22, 0.16), rgba(15, 21, 34, 0.78) 65%);
@@ -3154,25 +3192,26 @@
       </div>
 
       <div class="setup-body">
-        <div class="player-banner-wrap">
-          <div class="player-banner-card">
-            <div class="pb-avatar js-pb-avatar">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+        <div class="bot-vs-stage" id="onlineVsStage">
+          <div class="bot-vs-card is-me">
+            <div class="bot-vs-av js-pb-avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="8" r="4"></circle>
                 <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"></path>
               </svg>
             </div>
-            <div class="pb-info">
-              <div class="pb-top">
-                <span class="pb-name js-player-name">Oyuncu</span>
-                <div class="pb-badges">
-                  <span class="pb-lv js-player-lv">Sv. 1</span>
-                  <span class="pb-elo js-elo-badge">KL · 313 ELO</span>
-                </div>
-              </div>
-              <div class="pb-id js-player-id">ID: ------</div>
-              <div class="pb-bar"><div class="pb-bar-fill js-player-lvbar" style="width:0%;"></div></div>
-            </div>
+            <div class="bot-vs-name js-player-name">Oyuncu</div>
+            <div class="bot-vs-elo js-elo-badge">KL · 313 ELO</div>
+            <div class="bot-vs-sub js-player-lv">Sv. 1</div>
+          </div>
+
+          <div class="bot-vs-orb">VS</div>
+
+          <div class="bot-vs-card is-opp is-waiting" id="onlineOppCard">
+            <div class="bot-vs-av is-question" id="onlineOppAvatar">?</div>
+            <div id="onlineOppName" class="bot-vs-name">Rakip Bekleniyor</div>
+            <div id="onlineOppElo" class="bot-vs-elo" style="color:#94a3b8;">--- ELO</div>
+            <div id="onlineOppSub" class="bot-vs-sub">Katılım bekleniyor</div>
           </div>
         </div>
 
@@ -3232,7 +3271,7 @@
           </div>
 
           <div id="onlineStatusNote" class="online-status-note"></div>
-          <button class="cta-primary" onclick="onOnlinePrimaryAction()">
+          <button id="onlinePrimaryBtn" class="cta-primary" onclick="onOnlinePrimaryAction()">
             <span id="onlineCtaLabel">ODA KUR</span>
             <span class="cta-arrow">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -3394,10 +3433,10 @@
             </svg>
             <span id="searchClock">00:00</span>
           </div>
-          <div class="search-sub">Uygun ELO aralığında rakip eşleştiriliyor</div>
+          <div id="searchSubText" class="search-sub">Uygun ELO aralığında rakip eşleştiriliyor</div>
         </div>
 
-        <button class="cancel-btn" onclick="go('online')">Aramayı İptal Et</button>
+        <button id="searchCancelBtn" class="cancel-btn" onclick="go('online')">Aramayı İptal Et</button>
       </div>
     </section>
 
@@ -4065,8 +4104,9 @@
         openLeaveMatchConfirm(name);
         return;
       }
-      // Stop radar timer when leaving searching
+      // Stop radar timer & match-start countdown when leaving searching
       if (searchTimerId) { clearInterval(searchTimerId); searchTimerId = null; }
+      if (name !== "searching" && typeof clearMatchStartCountdown === "function") clearMatchStartCountdown();
 
       Object.values(SCREEN_MAP).forEach(id => {
         const el = document.getElementById(id);
@@ -4080,7 +4120,7 @@
       if (typeof Music !== "undefined") Music.setMatchMode(name === "match");
       if (name === "match") { try { history.pushState({ fxMatchGuard: true }, ""); } catch (e) {} }
       if (name === "profile" && typeof renderProfileProgression === "function") renderProfileProgression();
-      if (name === "online" && typeof ensureOnlineCodeReady === "function") ensureOnlineCodeReady();
+      if (name === "online") { if (typeof ensureOnlineCodeReady === "function") ensureOnlineCodeReady(); if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI(); }
       if (name === "online" || name === "bot") { syncPlayerUI(); syncEloUI(); syncDiffWithElo(); }
 
       // Switch full-bleed background layer cleanly
@@ -4106,15 +4146,23 @@
       } else if (name === "searching") {
         bgTunnel.style.opacity = "1";
         bgTunnelScrim.style.display = "block";
-        searchSeconds = 0;
-        const clk = document.getElementById("searchClock");
-        clk.textContent = "00:00";
-        searchTimerId = setInterval(() => {
-          searchSeconds++;
-          const m = String(Math.floor(searchSeconds / 60)).padStart(2, "0");
-          const s = String(searchSeconds % 60).padStart(2, "0");
-          clk.textContent = `${m}:${s}`;
-        }, 1000);
+        if (!isMatchStartingCountdown) {
+          const timerWrap = document.querySelector("#scrSearching .search-timer");
+          if (timerWrap) timerWrap.classList.remove("is-countdown");
+          const cBtn = document.getElementById("searchCancelBtn");
+          if (cBtn) cBtn.style.display = "";
+          const sSub = document.getElementById("searchSubText");
+          if (sSub) sSub.textContent = "Uygun ELO aralığında rakip eşleştiriliyor";
+          searchSeconds = 0;
+          const clk = document.getElementById("searchClock");
+          if (clk) clk.textContent = "00:00";
+          searchTimerId = setInterval(() => {
+            searchSeconds++;
+            const m = String(Math.floor(searchSeconds / 60)).padStart(2, "0");
+            const s = String(searchSeconds % 60).padStart(2, "0");
+            if (clk) clk.textContent = `${m}:${s}`;
+          }, 1000);
+        }
       } else if (name === "match" || name === "result") {
         bgArena.classList.add("is-visible");
         bgMatchScrim.style.display = "block";
@@ -4169,7 +4217,11 @@
       const isCreate = (tab === "create");
       document.getElementById("onlineCreatePanel").style.display = isCreate ? "flex" : "none";
       document.getElementById("onlineJoinPanel").style.display = isCreate ? "none" : "flex";
-      document.getElementById("onlineCtaLabel").textContent = isCreate ? "ODA KUR" : "ODAYA KATIL";
+      if (typeof updateOnlineRoomUI === "function") {
+        updateOnlineRoomUI();
+      } else {
+        document.getElementById("onlineCtaLabel").textContent = isCreate ? "ODA KUR" : "ODAYA KATIL";
+      }
     }
 
     let toastTimer = null;
@@ -5409,7 +5461,7 @@
       const PREFIX = "fxox-room-";
       const state = {
         peer: null, conn: null, role: null, roomCode: "",
-        connected: false, oppName: "Rakip", oppAvatar: "👤", oppElo: 313,
+        connected: false, oppName: "Rakip", oppAvatar: "👤", oppAvatarId: null, oppElo: 313, oppLevel: 1,
         myMark: "X", currentStarter: "X",
         hbInterval: null, oppLastSeen: 0, meTimer: null, oppTimer: null, oppDisc: false, meDisc: false,
         rematch: { active: false, myVoted: false, oppVoted: false, declined: false }
@@ -5480,8 +5532,10 @@
         clearDisconnectTimers();
         const pc = state.conn, pp = state.peer;
         state.conn = null; state.peer = null; state.connected = false;
+        state.oppName = "Rakip"; state.oppAvatarId = null; state.oppElo = 313; state.oppLevel = 1;
         try { if (pc) pc.close(); } catch (e) {}
         try { if (pp) pp.destroy(); } catch (e) {}
+        if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI();
       }
 
       function send(payload) {
@@ -5505,27 +5559,35 @@
           return;
         }
         if (msg.type === "hello" && state.role === "host") {
+          /* FX_ONLINE_LOBBY_CARDS_V19 */
           state.oppName = (msg.name || "Misafir").slice(0, 16);
           state.oppElo = Number(msg.elo || 313);
+          state.oppAvatarId = msg.avatarId || "ball";
+          state.oppLevel = Number(msg.level || 1);
           state.connected = true;
           send({
             type: "welcome",
             name: (typeof playerState !== "undefined" && playerState.name ? playerState.name : "Oyuncu"),
             elo: myElo,
+            avatarId: (typeof playerState !== "undefined" && playerState.avatarId ? playerState.avatarId : "ball"),
+            level: (typeof playerLevel !== "undefined" ? playerLevel : 1),
             diffKey: getOnlineDiffKey(),
             turnLimit: getOnlineTurnLimit()
           });
-          setStatus(`${state.oppName} bağlandı! Karşılaşma başlıyor...`);
-          showMatchStartingScreen(state.oppName, state.oppElo);
-          setTimeout(() => startOnlineHostMatch(false), 1200);
+          Sound.correct();
+          setStatus(`${state.oppName} odaya katıldı! Oyuna Başla'ya basabilirsin.`);
+          if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI();
           return;
         }
         if (msg.type === "welcome" && state.role === "guest") {
           state.oppName = (msg.name || "Ev Sahibi").slice(0, 16);
           state.oppElo = Number(msg.elo || 313);
+          state.oppAvatarId = msg.avatarId || "ball";
+          state.oppLevel = Number(msg.level || 1);
           state.connected = true;
-          setStatus(`${state.oppName} odasına bağlanıldı!`);
-          showMatchStartingScreen(state.oppName, state.oppElo);
+          Sound.correct();
+          setStatus(`${state.oppName} odasına bağlanıldı! Oda sahibinin başlatması bekleniyor...`);
+          if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI();
           return;
         }
         if (msg.type === "start_match") {
@@ -5661,7 +5723,17 @@
         conn.on("data", handleData);
         conn.on("close", () => {
           state.connected = false;
-          if (matchState.mode === "online" && !matchState.over) markOppDisconnected();
+          if (matchState.mode === "online" && !matchState.over) {
+            markOppDisconnected();
+          } else {
+            state.conn = null;
+            state.oppName = "Rakip";
+            state.oppAvatarId = null;
+            state.oppElo = 313;
+            state.oppLevel = 1;
+            setStatus("Rakip odadan ayrıldı. Yeni rakip bekleniyor...");
+            if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI();
+          }
         });
       }
 
@@ -5715,7 +5787,7 @@
           bindConn(conn);
           conn.on("open", () => {
             state.connected = true;
-            send({ type: "hello", name: (typeof playerState !== "undefined" && playerState.name ? playerState.name : "Misafir"), elo: myElo });
+            send({ type: "hello", name: (typeof playerState !== "undefined" && playerState.name ? playerState.name : "Misafir"), elo: myElo, avatarId: (typeof playerState !== "undefined" && playerState.avatarId ? playerState.avatarId : "ball"), level: (typeof playerLevel !== "undefined" ? playerLevel : 1) });
             setStatus("Odaya bağlanıldı! Maç bekleniyor...");
           });
         });
@@ -5759,13 +5831,86 @@
       }
     }
 
-    function showMatchStartingScreen(oppName, oppElo) {
+    let isMatchStartingCountdown = false;
+    let matchStartCountdownId = null;
+
+    function clearMatchStartCountdown() {
+      isMatchStartingCountdown = false;
+      if (matchStartCountdownId) {
+        clearInterval(matchStartCountdownId);
+        matchStartCountdownId = null;
+      }
+    }
+
+    function updateOnlineRoomUI() {
+      const oppCard = document.getElementById("onlineOppCard");
+      const oppAv = document.getElementById("onlineOppAvatar");
+      const oppName = document.getElementById("onlineOppName");
+      const oppElo = document.getElementById("onlineOppElo");
+      const oppSub = document.getElementById("onlineOppSub");
+      const ctaBtn = document.getElementById("onlinePrimaryBtn");
+      const ctaLbl = document.getElementById("onlineCtaLabel");
+
+      const connected = !!(OnlineP2P && OnlineP2P.state && OnlineP2P.state.connected);
+      const role = OnlineP2P && OnlineP2P.state ? OnlineP2P.state.role : null;
+
+      if (oppCard && oppAv && oppName && oppElo && oppSub) {
+        if (connected) {
+          const lg = getLeagueInfo(OnlineP2P.state.oppElo ?? 313);
+          const avObj = AVATARS.find(a => a.id === OnlineP2P.state.oppAvatarId) || AVATARS[0];
+          oppCard.classList.remove("is-waiting");
+          oppCard.classList.add("is-ready");
+          oppAv.classList.remove("is-question");
+          oppAv.innerHTML = avObj.svg;
+          oppName.textContent = OnlineP2P.state.oppName || "Rakip";
+          oppElo.textContent = `${lg.code} · ${OnlineP2P.state.oppElo ?? 313} ELO`;
+          oppElo.style.color = lg.color;
+          oppSub.textContent = `Sv. ${OnlineP2P.state.oppLevel || 1} · Hazır`;
+        } else {
+          oppCard.classList.add("is-waiting");
+          oppCard.classList.remove("is-ready");
+          oppAv.classList.add("is-question");
+          oppAv.textContent = "?";
+          oppName.textContent = "Rakip Bekleniyor";
+          oppElo.textContent = "--- ELO";
+          oppElo.style.color = "#94a3b8";
+          oppSub.textContent = "Katılım bekleniyor";
+        }
+      }
+
+      if (ctaLbl && ctaBtn) {
+        if (activeOnlineTab === "create") {
+          if (connected && role === "host") {
+            ctaLbl.textContent = "OYUNA BAŞLA";
+            ctaBtn.classList.add("is-start-ready");
+          } else {
+            ctaLbl.textContent = "ODA KUR";
+            ctaBtn.classList.remove("is-start-ready");
+          }
+        } else {
+          ctaBtn.classList.remove("is-start-ready");
+          if (connected && role === "guest") {
+            ctaLbl.textContent = "ODA SAHİBİ BEKLENİYOR...";
+          } else {
+            ctaLbl.textContent = "ODAYA KATIL";
+          }
+        }
+      }
+    }
+
+    function showMatchStartingScreen(oppName, oppElo, onCountdownDone) {
+      clearMatchStartCountdown();
       const myN = (typeof playerState !== "undefined" && playerState.name) ? playerState.name : "Oyuncu";
       const sMy = document.getElementById("searchMyName");
       const sOppN = document.getElementById("searchOppName");
       const sOppB = document.getElementById("searchOppBadge");
       const sOppE = document.getElementById("searchOppElo");
       const sTitle = document.getElementById("searchTitleText");
+      const sSub = document.getElementById("searchSubText");
+      const clk = document.getElementById("searchClock");
+      const timerWrap = document.querySelector("#scrSearching .search-timer");
+      const cBtn = document.getElementById("searchCancelBtn");
+
       if (sMy) sMy.textContent = myN;
       if (sOppN) sOppN.textContent = oppName || "Rakip";
       if (sOppB) sOppB.textContent = "O";
@@ -5775,7 +5920,27 @@
         sOppE.style.color = lg.color;
       }
       if (sTitle) sTitle.textContent = "Karşılaşma Başlıyor";
+      if (sSub) sSub.textContent = "Hazır ol, maç başlıyor!";
+      if (timerWrap) timerWrap.classList.add("is-countdown");
+      if (cBtn) cBtn.style.display = "none";
+
+      isMatchStartingCountdown = true;
       go("searching");
+
+      let rem = 3;
+      if (clk) clk.textContent = String(rem);
+      Sound.click();
+
+      matchStartCountdownId = setInterval(() => {
+        rem -= 1;
+        if (rem >= 1) {
+          if (clk) clk.textContent = String(rem);
+          Sound.click();
+        } else {
+          clearMatchStartCountdown();
+          if (typeof onCountdownDone === "function") onCountdownDone();
+        }
+      }, 1000);
     }
 
     function getOnlineTheme() {
@@ -5807,8 +5972,16 @@
     function onOnlinePrimaryAction() {
       Sound.click();
       if (activeOnlineTab === "create") {
-        OnlineP2P.createRoom();
+        if (OnlineP2P.state.role === "host" && OnlineP2P.state.connected) {
+          startOnlineHostMatch(false);
+        } else {
+          OnlineP2P.createRoom();
+        }
       } else {
+        if (OnlineP2P.state.role === "guest" && OnlineP2P.state.connected) {
+          showToast("Oda sahibinin oyunu başlatması bekleniyor");
+          return;
+        }
         const val = (document.getElementById("onlineJoinInput") || {}).value || "";
         OnlineP2P.joinRoom(val);
       }
@@ -5842,7 +6015,7 @@
       const cols = (msg.colIds || []).map(id => CRITERIA_POOL.find(c => c.id === id)).filter(Boolean);
       if (rows.length !== 3 || cols.length !== 3) return;
       const myStarter = (msg.starter === OnlineP2P.state.myMark) ? "me" : "opp";
-      const diffLabelMap = { easy: "Kolay", medium: "Orta", hard: "Zor", expert: "Uzman" };
+      const diffLabelMap = { easy: "Kolay", medium: "Orta", hard: "Zor", expert: "Expert" };
       matchState = {
         mode: "online",
         diffKey: msg.diffKey || "medium",
@@ -5869,9 +6042,11 @@
       syncEloUI();
       updateMatchVoteButtons();
       renderMatchBoard();
-      go("match");
-      OnlineP2P.startHeartbeat();
-      startTurnTimer();
+      showMatchStartingScreen(matchState.oppName, matchState.botElo, () => {
+        go("match");
+        OnlineP2P.startHeartbeat();
+        startTurnTimer();
+      });
     }
 
     // ===== #3 ALTIN KUTU UZATMA / EŞİTLİK BOZMA (Sudden Death) =====
@@ -6220,11 +6395,10 @@
       syncEloUI();
       updateMatchVoteButtons();
       renderMatchBoard();
-      showMatchStartingScreen(matchState.oppName, matchState.botElo);
-      setTimeout(() => {
+      showMatchStartingScreen(matchState.oppName, matchState.botElo, () => {
         go("match");
         startTurnTimer();
-      }, 1400);
+      });
     }
 
     function renderCriterionHeaderVB(c) {
