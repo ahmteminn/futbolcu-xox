@@ -4995,7 +4995,7 @@
 
         <div class="status-line" style="cursor:pointer;" onclick="openWsServerModal()">
           <span id="onlineTransportDot" class="status-dot-green"></span>
-          <span id="onlineTransportLabel">Sunucusuz P2P hazır · Sunucu bağlamak için dokun</span>
+          <span id="onlineTransportLabel">Online Sunucu Aktif (WebSocket · 4G/5G Stabil)</span>
         </div>
       </div>
     </section>
@@ -5663,7 +5663,7 @@
                     </svg>
                     <span>Online Sunucu Adresi</span>
                   </span>
-                  <span id="wsServerSettingsVal" class="set-row-val">P2P Yedek ›</span>
+                  <span id="wsServerSettingsVal" class="set-row-val" style="color:#34d399;">Bağlı · footballerxox.duckdns.org</span>
                 </button>
               </div>
             </div>
@@ -7435,9 +7435,41 @@ try {
     let activeTurnTimerId = null;
     let activeBotMoveTimerId = null;
     let activeOppTimeoutGraceId = null;
+    let activeBackfillFocusTimerId = null;
+    let activeBackfillGoldenTimerId = null;
+    let activeBackfillRematchTimerId = null;
+
+    const FX_SEEN_BOTS_KEY = "fx_seen_bots_v1";
+    function getSeenBackfillBots() {
+      try {
+        const raw = localStorage.getItem(FX_SEEN_BOTS_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return [];
+        return arr.map(x => String(x || "").trim()).filter(Boolean).slice(-40);
+      } catch (e) {
+        return [];
+      }
+    }
+    function addSeenBackfillBot(name) {
+      const clean = String(name || "").trim();
+      if (!clean) return;
+      try {
+        const list = getSeenBackfillBots().filter(n => n.toLowerCase() !== clean.toLowerCase());
+        list.push(clean);
+        localStorage.setItem(FX_SEEN_BOTS_KEY, JSON.stringify(list.slice(-40)));
+      } catch (e) {}
+    }
+
+    function clearBackfillBotTimers(includeRematch = false) {
+      if (activeBackfillFocusTimerId) { clearTimeout(activeBackfillFocusTimerId); activeBackfillFocusTimerId = null; }
+      if (activeBackfillGoldenTimerId) { clearTimeout(activeBackfillGoldenTimerId); activeBackfillGoldenTimerId = null; }
+      if (includeRematch && activeBackfillRematchTimerId) { clearTimeout(activeBackfillRematchTimerId); activeBackfillRematchTimerId = null; }
+    }
 
     function clearBotMoveTimer() {
       if (activeBotMoveTimerId) { clearTimeout(activeBotMoveTimerId); activeBotMoveTimerId = null; }
+      clearBackfillBotTimers(false);
     }
 
     function stopTurnTimer() {
@@ -8061,6 +8093,7 @@ try {
         peer: null, conn: null, role: null, roomCode: "",
         connected: false, oppName: "Rakip", oppAvatar: "👤", oppAvatarId: null, oppCardSkinId: "stadium", oppElo: 0, oppLevel: 1,
         myMark: "X", currentStarter: "X",
+        isBackfillBot: false, botDiff: null, matchTurnLimit: 30,
         hbInterval: null, oppLastSeen: 0, meTimer: null, oppTimer: null, oppDisc: false, meDisc: false,
         rematch: { active: false, myVoted: false, oppVoted: false, declined: false }
       };
@@ -8088,6 +8121,7 @@ try {
       function startHeartbeat() {
         clearDisconnectTimers();
         if (matchState.mode !== "online") return;
+        if (matchState.isBackfillBot || state.isBackfillBot) return;
         state.oppLastSeen = Date.now();
         state.hbInterval = setInterval(() => {
           if (matchState.mode !== "online" || matchState.over) { clearDisconnectTimers(); return; }
@@ -8128,8 +8162,10 @@ try {
 
       function cleanup() {
         clearDisconnectTimers();
+        if (typeof clearBackfillBotTimers === "function") clearBackfillBotTimers(true);
         const pc = state.conn, pp = state.peer;
         state.conn = null; state.peer = null; state.connected = false;
+        state.isBackfillBot = false; state.botDiff = null; state.matchTurnLimit = 30;
         state.oppName = "Rakip"; state.oppAvatarId = null; state.oppElo = 0; state.oppLevel = 1;
         try { if (pc) pc.close(); } catch (e) {}
         try { if (pp) pp.destroy(); } catch (e) {}
@@ -8313,6 +8349,7 @@ try {
           } else {
             const st = document.getElementById("fxGoldenStatus");
             if (st) st.textContent = `${state.oppName} yanlış bildi! Sıra sende, doğru bilirsen kazanırsın.`;
+            renderMatchBoard();
           }
           return;
         }
@@ -8477,7 +8514,7 @@ try {
         btn.textContent = `Rövanş (${cnt}/2)`;
       }
 
-      return { state, genCode, createRoom, joinRoom, send, cleanup, startHeartbeat, clearDisconnectTimers, startRematchOffer, triggerRematchVote, updateRematchBtnUI, handleMsg };
+      return { state, genCode, createRoom, joinRoom, send, cleanup, startHeartbeat, clearDisconnectTimers, startRematchOffer, triggerRematchVote, updateRematchBtnUI, handleMsg: handleData };
     })();
 
     function ensureOnlineCodeReady() {
@@ -8686,14 +8723,15 @@ try {
     }
 
     function startOnlineHostMatch(alternateStarter = false) {
-      const diffKey = getOnlineDiffKey();
-      const lim = getOnlineTurnLimit();
+      const isBf = !!(OnlineP2P.state && OnlineP2P.state.isBackfillBot);
+      const diffKey = (isBf && OnlineP2P.state.botDiff) ? OnlineP2P.state.botDiff : getOnlineDiffKey();
+      const lim = isBf ? Number(OnlineP2P.state.matchTurnLimit || 30) : getOnlineTurnLimit();
       if (alternateStarter) {
         OnlineP2P.state.currentStarter = OnlineP2P.state.currentStarter === "X" ? "O" : "X";
       } else {
         OnlineP2P.state.currentStarter = "X";
       }
-      const themeKey = getOnlineTheme();
+      const themeKey = isBf ? "mixed" : getOnlineTheme();
       const gen = generateSolvableBoard(themeKey, diffKey, "online");
       const payload = {
         type: "start_match",
@@ -8711,14 +8749,19 @@ try {
     function applyOnlineMatchPayload(msg) {
       stopTurnTimer();
       clearBotMoveTimer();
+      clearBackfillBotTimers(true);
       if (matchState && matchState.wrongTimeout) clearTimeout(matchState.wrongTimeout);
       const rows = (msg.rowIds || []).map(id => CRITERIA_POOL.find(c => c.id === id)).filter(Boolean);
       const cols = (msg.colIds || []).map(id => CRITERIA_POOL.find(c => c.id === id)).filter(Boolean);
       if (rows.length !== 3 || cols.length !== 3) return;
       const myStarter = (msg.starter === OnlineP2P.state.myMark) ? "me" : "opp";
       const diffLabelMap = { easy: "Kolay", medium: "Orta", hard: "Zor", expert: "Expert" };
+      const isBf = !!(OnlineP2P.state && OnlineP2P.state.isBackfillBot);
+      const bfDiff = (OnlineP2P.state && OnlineP2P.state.botDiff) || msg.diffKey || "medium";
       matchState = {
         mode: "online",
+        isBackfillBot: isBf,
+        botDiff: bfDiff,
         diffKey: msg.diffKey || "medium",
         rows, cols,
         board: new Array(9).fill(null),
@@ -8747,6 +8790,9 @@ try {
         go("match");
         OnlineP2P.startHeartbeat();
         startTurnTimer();
+        if (matchState.isBackfillBot && matchState.turn === "opp" && !matchState.over) {
+          scheduleBackfillBotMove();
+        }
       });
     }
 
@@ -8918,6 +8964,9 @@ try {
         if (goldenTimerId) clearInterval(goldenTimerId);
         matchState.golden.left = 30;
         matchState.golden.deadline = Date.now() + 30000;
+        if (matchState.mode === "online" && matchState.isBackfillBot && typeof scheduleBackfillGoldenMove === "function") {
+          scheduleBackfillGoldenMove();
+        }
         const updateGoldenClockUI = () => {
           const txt = `${Math.max(0, matchState.golden ? matchState.golden.left : 0)}s`;
           const c2 = document.getElementById("matchTurnClock");
@@ -9042,6 +9091,7 @@ try {
 
     function closeGoldenModal() {
       if (goldenTimerId) { clearInterval(goldenTimerId); goldenTimerId = null; }
+      if (typeof clearBackfillBotTimers === "function") clearBackfillBotTimers(false);
       const m = document.getElementById("fxGoldenBackdrop");
       if (m) m.classList.remove("is-open");
     }
@@ -9108,6 +9158,7 @@ try {
       Sound.click();
       stopTurnTimer();
       clearBotMoveTimer();
+      clearBackfillBotTimers(true);
       if (matchState && matchState.wrongTimeout) clearTimeout(matchState.wrongTimeout);
       OnlineP2P.clearDisconnectTimers();
       closeGoldenModal();
@@ -9484,7 +9535,200 @@ try {
           activeBotMoveTimerId = null;
           runBotMove();
         }, delay);
+      } else if (next === "opp" && matchState.mode === "online" && matchState.isBackfillBot) {
+        scheduleBackfillBotMove();
       }
+    }
+
+    // ===== BACKFILL BOT — HUMAN MEMORY (MARKET VALUE) PSYCHOLOGICAL AI =====
+    function calcBackfillKnowProb(maxMV, diff, myScore, oppScore) {
+      let knowProb;
+      if (maxMV >= 100) {
+        knowProb = 0.94 + Math.random() * 0.03; // %94-%97 in all ELOs
+      } else if (maxMV >= 30) {
+        knowProb = ({ easy: 0.76, medium: 0.84, hard: 0.90, expert: 0.95 })[diff] ?? 0.84;
+      } else if (maxMV >= 10) {
+        knowProb = ({ easy: 0.38, medium: 0.52, hard: 0.68, expert: 0.80 })[diff] ?? 0.52;
+      } else {
+        knowProb = ({ easy: 0.10, medium: 0.18, hard: 0.34, expert: 0.52 })[diff] ?? 0.18;
+      }
+      // Score psychology (rubber-banding)
+      if (oppScore - myScore >= 2) knowProb -= 0.18;
+      if (myScore - oppScore >= 2) knowProb += 0.10;
+      return Math.min(0.98, Math.max(0.03, knowProb));
+    }
+
+    function pickWeightedTopStar(pool) {
+      const topN = Math.min(pool.length, 5);
+      const weights = [40, 26, 16, 11, 7];
+      let total = 0;
+      for (let i = 0; i < topN; i++) total += weights[i];
+      let r = Math.random() * total;
+      for (let i = 0; i < topN; i++) {
+        r -= weights[i];
+        if (r <= 0) return pool[i];
+      }
+      return pool[0];
+    }
+
+    function findNearMissPlayer(rowCrit, colCrit) {
+      const candidates = REAL_PLAYERS.filter(p => {
+        if (matchState.used.has(p.idx)) return false;
+        if ((p.valM || 0) < 25) return false;
+        const mRow = playerMatchesCrit(p, rowCrit);
+        const mCol = playerMatchesCrit(p, colCrit);
+        return (mRow && !mCol) || (!mRow && mCol);
+      });
+      if (!candidates.length) return null;
+      candidates.sort((a, b) => ((b.valM || 0) - (a.valM || 0)) || ((b.caps || 0) - (a.caps || 0)));
+      const sliceLen = Math.min(candidates.length, 12);
+      return candidates[Math.floor(Math.random() * sliceLen)];
+    }
+
+    function scheduleBackfillBotMove() {
+      clearBotMoveTimer();
+      if (!matchState || matchState.over || matchState.golden) return;
+      if (matchState.mode !== "online" || !matchState.isBackfillBot || matchState.turn !== "opp") return;
+
+      const empties = [];
+      for (let i = 0; i < 9; i++) {
+        if (!matchState.board[i]) {
+          const r = Math.floor(i / 3), c = i % 3;
+          const pool = getMatchingPlayers(matchState.rows[r], matchState.cols[c])
+            .filter(p => !matchState.used.has(p.idx))
+            .sort((a, b) => ((b.valM || 0) - (a.valM || 0)) || ((b.caps || 0) - (a.caps || 0)));
+          empties.push({ cell: i, pool, maxMV: pool.length ? (pool[0].valM || 0) : 0 });
+        }
+      }
+      if (!empties.length) return;
+
+      // 1. Tactical cell selection: win first, then block, else weight by highest market value
+      let chosenEntry = null;
+      for (const target of ["opp", "me"]) {
+        const tactical = [];
+        for (const line of WIN_LINES) {
+          const filled = line.filter(i => matchState.board[i] && matchState.board[i].owner === target).length;
+          const emptyIdx = line.find(i => !matchState.board[i]);
+          if (filled === 2 && emptyIdx !== undefined) {
+            const e = empties.find(x => x.cell === emptyIdx);
+            if (e && e.pool.length > 0) tactical.push(e);
+          }
+        }
+        if (tactical.length) {
+          tactical.sort((a, b) => b.maxMV - a.maxMV);
+          chosenEntry = tactical[0];
+          break;
+        }
+      }
+      if (!chosenEntry) {
+        let totalW = 0;
+        const weights = empties.map(e => {
+          const w = e.pool.length > 0 ? (Math.max(1, e.maxMV) + 5) : 1;
+          totalW += w;
+          return w;
+        });
+        let rw = Math.random() * totalW;
+        for (let i = 0; i < empties.length; i++) {
+          rw -= weights[i];
+          if (rw <= 0) { chosenEntry = empties[i]; break; }
+        }
+        if (!chosenEntry) chosenEntry = empties[0];
+      }
+
+      const chosenCell = chosenEntry.cell;
+      const pool = chosenEntry.pool;
+      const maxMV = chosenEntry.maxMV;
+      const diff = matchState.botDiff || matchState.diffKey || "medium";
+      const myScore = matchState.board.filter(x => x && x.owner === "me").length;
+      const oppScore = matchState.board.filter(x => x && x.owner === "opp").length;
+
+      const knowProb = calcBackfillKnowProb(maxMV, diff, myScore, oppScore);
+      const willKnow = pool.length > 0 && Math.random() < knowProb;
+
+      // Natural thinking delay clamped within remaining turn time
+      let thinkMs;
+      if (willKnow && maxMV >= 100) {
+        thinkMs = 2200 + Math.random() * 3000; // 2.2 - 5.2s
+      } else if (willKnow && maxMV >= 30) {
+        thinkMs = 4500 + Math.random() * 5000; // 4.5 - 9.5s
+      } else {
+        thinkMs = 8500 + Math.random() * 8000; // 8.5 - 16.5s
+      }
+      if (matchState.turnLimit > 0) {
+        const leftSec = matchState.turnLeft > 0 ? matchState.turnLeft : matchState.turnLimit;
+        const maxAllowedMs = Math.max(1500, leftSec * 1000 - 1500);
+        thinkMs = Math.min(thinkMs, maxAllowedMs);
+      }
+
+      const focusDelay = Math.min(Math.max(450, thinkMs * 0.3), 600 + Math.random() * 800);
+      activeBackfillFocusTimerId = setTimeout(() => {
+        activeBackfillFocusTimerId = null;
+        if (!matchState || matchState.over || matchState.golden || !matchState.isBackfillBot || matchState.turn !== "opp") return;
+        OnlineP2P.handleMsg({ type: "search_focus", cell: chosenCell });
+      }, focusDelay);
+
+      activeBotMoveTimerId = setTimeout(() => {
+        activeBotMoveTimerId = null;
+        if (!matchState || matchState.over || matchState.golden || !matchState.isBackfillBot || matchState.turn !== "opp") return;
+        OnlineP2P.handleMsg({ type: "search_focus", cell: null });
+
+        if (willKnow) {
+          const pick = pickWeightedTopStar(pool);
+          if (pick) {
+            OnlineP2P.handleMsg({ type: "move_ok", cellIdx: chosenCell, pIdx: pick.idx });
+            return;
+          }
+        }
+
+        // Human-like miss: 60% near-miss star, 40% pass turn
+        if (Math.random() < 0.60) {
+          const r = Math.floor(chosenCell / 3), c = chosenCell % 3;
+          const wrongPick = findNearMissPlayer(matchState.rows[r], matchState.cols[c]);
+          if (wrongPick) {
+            OnlineP2P.handleMsg({ type: "move_wrong", cellIdx: chosenCell, pIdx: wrongPick.idx });
+            return;
+          }
+        }
+        OnlineP2P.handleMsg({ type: "pass_turn" });
+      }, thinkMs);
+    }
+
+    function scheduleBackfillGoldenMove() {
+      if (activeBackfillGoldenTimerId) { clearTimeout(activeBackfillGoldenTimerId); activeBackfillGoldenTimerId = null; }
+      if (!matchState || matchState.over || !matchState.golden || matchState.golden.phase !== "play") return;
+      if (matchState.mode !== "online" || !matchState.isBackfillBot) return;
+
+      const thinkMs = 6000 + Math.random() * 8000; // 6 - 14s
+      const focusDelay = 1000 + Math.random() * 1000;
+      activeBackfillFocusTimerId = setTimeout(() => {
+        activeBackfillFocusTimerId = null;
+        if (!matchState || matchState.over || !matchState.golden || matchState.golden.phase !== "play" || matchState.golden.attempts.opp !== null) return;
+        OnlineP2P.handleMsg({ type: "search_focus", cell: "golden" });
+      }, focusDelay);
+
+      activeBackfillGoldenTimerId = setTimeout(() => {
+        activeBackfillGoldenTimerId = null;
+        if (!matchState || matchState.over || !matchState.golden || matchState.golden.phase !== "play" || matchState.golden.attempts.opp !== null) return;
+        OnlineP2P.handleMsg({ type: "search_focus", cell: null });
+
+        const rc = matchState.golden.rowCrit;
+        const cc = matchState.golden.colCrit;
+        const pool = getMatchingPlayers(rc, cc)
+          .filter(p => !matchState.used.has(p.idx))
+          .sort((a, b) => ((b.valM || 0) - (a.valM || 0)) || ((b.caps || 0) - (a.caps || 0)));
+        const maxMV = pool.length ? (pool[0].valM || 0) : 0;
+        const diff = matchState.botDiff || matchState.diffKey || "medium";
+        const knowProb = calcBackfillKnowProb(maxMV, diff, 0, 0);
+        if (pool.length > 0 && Math.random() < knowProb) {
+          const pick = pickWeightedTopStar(pool);
+          if (pick) {
+            OnlineP2P.handleMsg({ type: "golden_ok", pIdx: pick.idx });
+            return;
+          }
+        }
+        const wrongPick = findNearMissPlayer(rc, cc);
+        OnlineP2P.handleMsg({ type: "golden_wrong", pIdx: wrongPick ? wrongPick.idx : -1 });
+      }, thinkMs);
     }
 
     // ===== #2 ADVANCED BOT AI (scheduleAiMove logic) =====
@@ -9858,6 +10102,7 @@ try {
       clearLocalDisconnectTimer();
       stopTurnTimer();
       clearBotMoveTimer();
+      clearBackfillBotTimers(true);
       closePicker();
       closeGoldenModal();
       clearTimeout(matchState.wrongTimeout);
@@ -10804,8 +11049,8 @@ try {
         <span class="admin-pin-title">Online Oyun Sunucusu</span>
         <button type="button" onclick="closeWsServerModal()" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;padding:2px 6px;">✕</button>
       </div>
-      <div class="admin-pin-sub">Render.com veya Railway'de açtığın sunucu adresini gir (ör. <code>wss://futbolcu-xox-server.onrender.com</code>). Boş bırakırsan P2P yedek mod kullanılır.</div>
-      <input id="wsServerInput" class="admin-pin-input" style="font-size:13px;letter-spacing:0;text-align:left;" type="url" autocomplete="off" placeholder="wss://futbolcu-xox-server.onrender.com" />
+      <div class="admin-pin-sub">Render.com veya Railway'de açtığın sunucu adresini gir (ör. <code>wss://footballerxox.duckdns.org</code>). Boş bırakırsan P2P yedek mod kullanılır.</div>
+      <input id="wsServerInput" class="admin-pin-input" style="font-size:13px;letter-spacing:0;text-align:left;" type="url" autocomplete="off" placeholder="wss://footballerxox.duckdns.org" />
       <div id="wsServerTestMsg" style="font-size:12px;font-weight:600;color:#9aa3b5;min-height:18px;"></div>
       <div class="admin-pin-actions" style="justify-content:space-between;">
         <button type="button" class="admin-pin-btn" onclick="clearWsServerUrl()">Sıfırla (P2P)</button>
@@ -10842,9 +11087,16 @@ try {
         return wsUrl + "/health";
       }
 
+      const DEFAULT_WS_URL = "wss://footballerxox.duckdns.org";
+      window.FX_WS_SERVER_URL = window.FX_WS_SERVER_URL || DEFAULT_WS_URL;
+
       function getWsUrl() {
-        if (window.FX_WS_SERVER_URL) return normalizeWsUrl(window.FX_WS_SERVER_URL);
-        try { return normalizeWsUrl(localStorage.getItem(WS_STORE_KEY) || ""); } catch (e) { return ""; }
+        try {
+          const saved = localStorage.getItem(WS_STORE_KEY);
+          if (saved === "__P2P__") return "";
+          if (saved && saved.trim()) return normalizeWsUrl(saved);
+        } catch (e) {}
+        return normalizeWsUrl(window.FX_WS_SERVER_URL || DEFAULT_WS_URL);
       }
 
       function getMyProfilePayload() {
@@ -10891,7 +11143,7 @@ try {
       };
 
       window.clearWsServerUrl = function clearWsServerUrl() {
-        try { localStorage.removeItem(WS_STORE_KEY); } catch (e) {}
+        try { localStorage.setItem(WS_STORE_KEY, "__P2P__"); } catch (e) {}
         closeWsSocket(false);
         syncWsTransportUI();
         window.closeWsServerModal();
@@ -10990,13 +11242,20 @@ try {
             const opp = msg.opponent || {};
             OnlineP2P.state.connected = true;
             OnlineP2P.state.role = msg.role;
+            OnlineP2P.state.myMark = (msg.role === "host" ? "X" : "O");
             OnlineP2P.state.roomCode = msg.code;
+            OnlineP2P.state.isBackfillBot = !!msg.isBackfillBot;
+            OnlineP2P.state.botDiff = msg.botDiff || null;
+            OnlineP2P.state.matchTurnLimit = Number(msg.turnLimit || 30);
             OnlineP2P.state.oppName = opp.name || "Rakip";
             OnlineP2P.state.oppElo = Number(opp.elo ?? 0);
             OnlineP2P.state.oppLevel = Number(opp.level || 1);
             OnlineP2P.state.oppAvatarId = opp.avatarId || "kit_fb";
             OnlineP2P.state.oppCardSkinId = opp.cardSkinId || "stadium";
             OnlineP2P.state.oppDisc = false;
+            if (msg.isBackfillBot && opp.name && typeof addSeenBackfillBot === "function") {
+              addSeenBackfillBot(opp.name);
+            }
             if (typeof syncOnlineRoomUI === "function") syncOnlineRoomUI();
             const qn = document.getElementById("quickQueueLiveNote");
             if (qn) qn.textContent = `Rakip bulundu: ${OnlineP2P.state.oppName}! Maç başlıyor...`;
@@ -11078,6 +11337,25 @@ try {
         };
 
         OnlineP2P.send = function(payload) {
+          if (OnlineP2P.state && OnlineP2P.state.isBackfillBot) {
+            if (payload && payload.type === "rematch_vote") {
+              if (activeBackfillRematchTimerId) clearTimeout(activeBackfillRematchTimerId);
+              const rmDelay = 1800 + Math.random() * 2400; // 1.8 - 4.2s
+              activeBackfillRematchTimerId = setTimeout(() => {
+                activeBackfillRematchTimerId = null;
+                if (!OnlineP2P.state || !OnlineP2P.state.isBackfillBot) return;
+                if (Math.random() < 0.65) {
+                  if (OnlineP2P.state.rematch && OnlineP2P.state.rematch.active && !OnlineP2P.state.rematch.oppVoted) {
+                    OnlineP2P.handleMsg({ type: "rematch_vote" });
+                  }
+                } else {
+                  OnlineP2P.state.connected = false;
+                  if (OnlineP2P.state.rematch) OnlineP2P.state.rematch.declined = true;
+                }
+              }, rmDelay);
+            }
+            return;
+          }
           if (ws && ws.readyState === 1 && OnlineP2P.state.connected) {
             try { ws.send(JSON.stringify({ type: "relay", payload })); } catch (e) {}
             return;
@@ -11114,6 +11392,7 @@ try {
             ws.send(JSON.stringify({
               type: "quick_match_join",
               profile: getMyProfilePayload(),
+              seenBots: typeof getSeenBackfillBots === "function" ? getSeenBackfillBots() : [],
               diff: "any",
               pool: "Karışık",
               turnLimit: 30
