@@ -8509,7 +8509,9 @@ try {
       function updateRematchBtnUI() {
         const btn = document.getElementById("btnResRematch");
         if (!btn) return;
-        if (matchState.mode !== "online") { btn.textContent = "Rövanş"; return; }
+        if (matchState.mode !== "online") { btn.disabled = false; btn.textContent = "Rövanş"; return; }
+        if (state.rematch.declined) { btn.disabled = true; btn.textContent = "Rakip ayrıldı"; return; }
+        btn.disabled = false;
         const cnt = (state.rematch.myVoted ? 1 : 0) + (state.rematch.oppVoted ? 1 : 0);
         btn.textContent = `Rövanş (${cnt}/2)`;
       }
@@ -9544,7 +9546,7 @@ try {
     function calcBackfillKnowProb(maxMV, diff, myScore, oppScore) {
       let knowProb;
       if (maxMV >= 100) {
-        knowProb = 0.94 + Math.random() * 0.03; // %94-%97 in all ELOs
+        knowProb = 0.94 + Math.random() * 0.03;
       } else if (maxMV >= 30) {
         knowProb = ({ easy: 0.76, medium: 0.84, hard: 0.90, expert: 0.95 })[diff] ?? 0.84;
       } else if (maxMV >= 10) {
@@ -9552,7 +9554,6 @@ try {
       } else {
         knowProb = ({ easy: 0.10, medium: 0.18, hard: 0.34, expert: 0.52 })[diff] ?? 0.18;
       }
-      // Score psychology (rubber-banding)
       if (oppScore - myScore >= 2) knowProb -= 0.18;
       if (myScore - oppScore >= 2) knowProb += 0.10;
       return Math.min(0.98, Math.max(0.03, knowProb));
@@ -9602,7 +9603,6 @@ try {
       }
       if (!empties.length) return;
 
-      // 1. Tactical cell selection: win first, then block, else weight by highest market value
       let chosenEntry = null;
       for (const target of ["opp", "me"]) {
         const tactical = [];
@@ -9645,14 +9645,13 @@ try {
       const knowProb = calcBackfillKnowProb(maxMV, diff, myScore, oppScore);
       const willKnow = pool.length > 0 && Math.random() < knowProb;
 
-      // Natural thinking delay clamped within remaining turn time
       let thinkMs;
       if (willKnow && maxMV >= 100) {
-        thinkMs = 2200 + Math.random() * 3000; // 2.2 - 5.2s
+        thinkMs = 2200 + Math.random() * 3000;
       } else if (willKnow && maxMV >= 30) {
-        thinkMs = 4500 + Math.random() * 5000; // 4.5 - 9.5s
+        thinkMs = 4500 + Math.random() * 5000;
       } else {
-        thinkMs = 8500 + Math.random() * 8000; // 8.5 - 16.5s
+        thinkMs = 8500 + Math.random() * 8000;
       }
       if (matchState.turnLimit > 0) {
         const leftSec = matchState.turnLeft > 0 ? matchState.turnLeft : matchState.turnLimit;
@@ -9680,7 +9679,6 @@ try {
           }
         }
 
-        // Human-like miss: 60% near-miss star, 40% pass turn
         if (Math.random() < 0.60) {
           const r = Math.floor(chosenCell / 3), c = chosenCell % 3;
           const wrongPick = findNearMissPlayer(matchState.rows[r], matchState.cols[c]);
@@ -9698,7 +9696,7 @@ try {
       if (!matchState || matchState.over || !matchState.golden || matchState.golden.phase !== "play") return;
       if (matchState.mode !== "online" || !matchState.isBackfillBot) return;
 
-      const thinkMs = 6000 + Math.random() * 8000; // 6 - 14s
+      const thinkMs = 6000 + Math.random() * 8000;
       const focusDelay = 1000 + Math.random() * 1000;
       activeBackfillFocusTimerId = setTimeout(() => {
         activeBackfillFocusTimerId = null;
@@ -11340,7 +11338,7 @@ try {
           if (OnlineP2P.state && OnlineP2P.state.isBackfillBot) {
             if (payload && payload.type === "rematch_vote") {
               if (activeBackfillRematchTimerId) clearTimeout(activeBackfillRematchTimerId);
-              const rmDelay = 1800 + Math.random() * 2400; // 1.8 - 4.2s
+              const rmDelay = 1800 + Math.random() * 2400;
               activeBackfillRematchTimerId = setTimeout(() => {
                 activeBackfillRematchTimerId = null;
                 if (!OnlineP2P.state || !OnlineP2P.state.isBackfillBot) return;
@@ -11351,6 +11349,8 @@ try {
                 } else {
                   OnlineP2P.state.connected = false;
                   if (OnlineP2P.state.rematch) OnlineP2P.state.rematch.declined = true;
+                  if (typeof OnlineP2P.updateRematchBtnUI === "function") OnlineP2P.updateRematchBtnUI();
+                  if (typeof showToast === "function") showToast(`${OnlineP2P.state.oppName} odadan ayrıldı`);
                 }
               }, rmDelay);
             }
