@@ -7209,6 +7209,8 @@ try {
       const AUTH_KEY = "fx_auth_account_v1";
       const VAULT_KEY = "fx_cloud_vault_v1";
       const REDIRECT_FLAG_KEY = "fx_oauth_redirect_v1";
+      const REDIRECT_INTENT_KEY = "fx_oauth_intent_v1";
+      const REDIRECT_PREV_UID_KEY = "fx_oauth_prev_uid_v1";
       const DATA_KEYS = [
         "fx_player",
         "fx_settings",
@@ -7296,30 +7298,112 @@ try {
 
       function collectSnapshot() {
         const snap = { savedAt: Date.now(), data: {} };
+        const fallbacks = {
+          fx_player: () => JSON.stringify(typeof playerState !== "undefined" ? playerState : { name: "Guest", avatarId: "kit_fb", cardSkinId: "stadium", cardFrameId: "classic" }),
+          fx_settings: () => JSON.stringify(typeof appSettings !== "undefined" ? appSettings : { sfx: true, music: true, haptic: true }),
+          fxox_elo: () => String(typeof myElo !== "undefined" ? myElo : 0),
+          fxox_level: () => String(typeof playerLevel !== "undefined" ? playerLevel : 1),
+          fxox_level_matches: () => String(typeof levelMatches !== "undefined" ? levelMatches : 0),
+          fxox_match_history_v1: () => JSON.stringify(typeof fxMatchHistory !== "undefined" && Array.isArray(fxMatchHistory) ? fxMatchHistory : []),
+          fxox_player_id: () => String(typeof playerId !== "undefined" ? playerId : "")
+        };
         DATA_KEYS.forEach(k => {
           try {
             const v = localStorage.getItem(k);
             if (v !== null) snap.data[k] = v;
-          } catch (e) {}
+            else if (fallbacks[k]) snap.data[k] = fallbacks[k]();
+          } catch (e) {
+            if (fallbacks[k]) {
+              try { snap.data[k] = fallbacks[k](); } catch (e2) {}
+            }
+          }
         });
         return snap;
       }
 
+      function refreshEditProfileInputs() {
+        try {
+          const nameInp = document.getElementById("editNameInput");
+          if (nameInp && typeof playerState !== "undefined") {
+            nameInp.value = playerState.name || "Guest";
+          }
+          if (typeof draftAvatarId !== "undefined" && typeof playerState !== "undefined") {
+            draftAvatarId = playerState.avatarId || "kit_fb";
+          }
+          if (typeof draftCardSkinId !== "undefined" && typeof playerState !== "undefined") {
+            draftCardSkinId = playerState.cardSkinId || "stadium";
+          }
+          if (typeof onEditNameInput === "function" && nameInp) onEditNameInput();
+          if (typeof renderAvatarGrid === "function") renderAvatarGrid();
+          if (typeof renderCardSkinGrid === "function") renderCardSkinGrid();
+        } catch (e) {}
+      }
+
+      function resetLocalProgressToFresh() {
+        const freshPlayer = { name: "Guest", avatarId: "kit_fb", cardSkinId: "stadium", cardFrameId: "classic" };
+        const freshPid = String(Math.floor(100000 + Math.random() * 900000));
+        try {
+          localStorage.setItem("fx_player", JSON.stringify(freshPlayer));
+          localStorage.setItem("fxox_elo", "0");
+          localStorage.setItem("fxox_level", "1");
+          localStorage.setItem("fxox_level_matches", "0");
+          localStorage.setItem("fxox_match_history_v1", "[]");
+          localStorage.setItem("fxox_player_id", freshPid);
+          localStorage.removeItem(VAULT_KEY);
+        } catch (e) {}
+        playerState = Object.assign({}, freshPlayer);
+        myElo = 0;
+        playerLevel = 1;
+        levelMatches = 0;
+        fxMatchHistory = [];
+        playerId = freshPid;
+        try {
+          if (typeof getMyEloArenaKey === "function") activeArenaKey = getMyEloArenaKey();
+        } catch (e) {}
+        document.querySelectorAll(".js-player-id").forEach(el => { el.textContent = `ID: ${playerId}`; });
+        if (typeof syncPlayerUI === "function") syncPlayerUI();
+        if (typeof syncPlayerBannersMeta === "function") syncPlayerBannersMeta();
+        if (typeof syncEloUI === "function") syncEloUI();
+        if (typeof renderProfileProgression === "function") renderProfileProgression();
+        if (typeof renderArenas === "function") renderArenas();
+        refreshEditProfileInputs();
+      }
+
       function applySnapshot(snap) {
         if (!snap || !snap.data) return;
-        DATA_KEYS.forEach(k => {
+        const freshPlayer = { name: "Guest", avatarId: "kit_fb", cardSkinId: "stadium", cardFrameId: "classic" };
+        const defaults = {
+          fx_player: JSON.stringify(freshPlayer),
+          fxox_elo: "0",
+          fxox_level: "1",
+          fxox_level_matches: "0",
+          fxox_match_history_v1: "[]",
+          fxox_player_id: String(Math.floor(100000 + Math.random() * 900000))
+        };
+        Object.keys(defaults).forEach(k => {
           try {
-            if (snap.data[k] !== undefined && snap.data[k] !== null) {
+            if (snap.data[k] !== undefined && snap.data[k] !== null && String(snap.data[k]).trim() !== "") {
               localStorage.setItem(k, String(snap.data[k]));
+            } else {
+              localStorage.setItem(k, defaults[k]);
             }
           } catch (e) {}
         });
         try {
-          const savedP = JSON.parse(localStorage.getItem("fx_player") || "null");
-          if (savedP && savedP.name) {
-            playerState = Object.assign({ name: "Guest", avatarId: "kit_fb", cardSkinId: "stadium", cardFrameId: "classic" }, savedP);
+          if (snap.data.fx_settings !== undefined && snap.data.fx_settings !== null) {
+            localStorage.setItem("fx_settings", String(snap.data.fx_settings));
           }
         } catch (e) {}
+        try {
+          const savedP = JSON.parse(localStorage.getItem("fx_player") || "null");
+          if (savedP && savedP.name) {
+            playerState = Object.assign({}, freshPlayer, savedP);
+          } else {
+            playerState = Object.assign({}, freshPlayer);
+          }
+        } catch (e) {
+          playerState = Object.assign({}, freshPlayer);
+        }
         try {
           const savedS = JSON.parse(localStorage.getItem("fx_settings") || "null");
           if (savedS && typeof savedS === "object") {
@@ -7332,32 +7416,34 @@ try {
         } catch (e) {}
         try {
           const svElo = parseInt(localStorage.getItem("fxox_elo") || "0", 10);
-          if (Number.isFinite(svElo) && svElo >= 0) myElo = svElo;
-        } catch (e) {}
+          myElo = (Number.isFinite(svElo) && svElo >= 0) ? svElo : 0;
+        } catch (e) { myElo = 0; }
         try {
           const svL = parseInt(localStorage.getItem("fxox_level") || "1", 10);
-          if (Number.isFinite(svL) && svL >= 1) playerLevel = svL;
-        } catch (e) {}
+          playerLevel = (Number.isFinite(svL) && svL >= 1) ? svL : 1;
+        } catch (e) { playerLevel = 1; }
         try {
           const svM = parseInt(localStorage.getItem("fxox_level_matches") || "0", 10);
-          if (Number.isFinite(svM) && svM >= 0) levelMatches = svM;
-        } catch (e) {}
+          levelMatches = (Number.isFinite(svM) && svM >= 0) ? svM : 0;
+        } catch (e) { levelMatches = 0; }
         try {
           const svH = JSON.parse(localStorage.getItem("fxox_match_history_v1") || "[]");
-          if (Array.isArray(svH)) fxMatchHistory = svH;
-        } catch (e) {}
+          fxMatchHistory = Array.isArray(svH) ? svH : [];
+        } catch (e) { fxMatchHistory = []; }
         try {
           const svPid = (localStorage.getItem("fxox_player_id") || "").trim();
-          if (svPid) playerId = svPid;
-        } catch (e) {}
+          playerId = svPid || defaults.fxox_player_id;
+        } catch (e) { playerId = defaults.fxox_player_id; }
         try {
           if (typeof getMyEloArenaKey === "function") activeArenaKey = getMyEloArenaKey();
         } catch (e) {}
+        document.querySelectorAll(".js-player-id").forEach(el => { el.textContent = `ID: ${playerId}`; });
         if (typeof syncPlayerUI === "function") syncPlayerUI();
         if (typeof syncPlayerBannersMeta === "function") syncPlayerBannersMeta();
         if (typeof syncEloUI === "function") syncEloUI();
         if (typeof renderProfileProgression === "function") renderProfileProgression();
         if (typeof renderArenas === "function") renderArenas();
+        refreshEditProfileInputs();
       }
 
       function progressMetrics(snap) {
@@ -7429,7 +7515,7 @@ try {
         }
       }
 
-      async function runGoogleOAuth(provider) {
+      async function runGoogleOAuth(provider, intent, prevUid) {
         if (provider === "facebook") {
           toast("Facebook girişi yakında eklenecek");
           return null;
@@ -7454,6 +7540,9 @@ try {
           if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
             try {
               sessionStorage.setItem(REDIRECT_FLAG_KEY, "1");
+              sessionStorage.setItem(REDIRECT_INTENT_KEY, intent || "link");
+              if (prevUid) sessionStorage.setItem(REDIRECT_PREV_UID_KEY, String(prevUid));
+              else sessionStorage.removeItem(REDIRECT_PREV_UID_KEY);
               await auth.signInWithRedirect(prov);
               return { redirected: true };
             } catch (rErr) {
@@ -7476,23 +7565,43 @@ try {
         }
       }
 
-      async function completeGoogleLogin(user, showSuccessToast) {
+      async function completeGoogleLogin(user, showSuccessToast, intent, prevUid) {
         if (!user || !user.uid) return;
-        const localSnap = collectSnapshot();
+        const effectivePrevUid = prevUid || (state && state.mode === "linked" ? state.uid : null);
+        const isSwitchingAccount = !!(effectivePrevUid && !String(effectivePrevUid).startsWith("guest_") && effectivePrevUid !== user.uid);
+
         const cloudRes = await pullCloudIfConfigured(user.uid);
         let usedCloud = false;
         let synced = false;
+        let switchedToFresh = false;
 
-        if (cloudRes && cloudRes.exists && cloudRes.data) {
-          if (shouldPreferCloud(localSnap, cloudRes.data)) {
+        if (isSwitchingAccount) {
+          if (!cloudRes) {
+            toast("Yeni hesabın verisi yüklenemedi, internetini kontrol et");
+            return;
+          }
+          if (cloudRes.exists && cloudRes.data) {
             applySnapshot(cloudRes.data);
             usedCloud = true;
             synced = true;
           } else {
+            resetLocalProgressToFresh();
+            switchedToFresh = true;
+            synced = await pushCloudIfConfigured(user.uid, collectSnapshot());
+          }
+        } else {
+          const localSnap = collectSnapshot();
+          if (cloudRes && cloudRes.exists && cloudRes.data) {
+            if (shouldPreferCloud(localSnap, cloudRes.data)) {
+              applySnapshot(cloudRes.data);
+              usedCloud = true;
+              synced = true;
+            } else {
+              synced = await pushCloudIfConfigured(user.uid, localSnap);
+            }
+          } else if (cloudRes && !cloudRes.exists) {
             synced = await pushCloudIfConfigured(user.uid, localSnap);
           }
-        } else if (cloudRes && !cloudRes.exists) {
-          synced = await pushCloudIfConfigured(user.uid, localSnap);
         }
 
         const latestSnap = collectSnapshot();
@@ -7512,9 +7621,14 @@ try {
         if (window.FXSocial) window.FXSocial.onAuthChanged(user);
 
         if (showSuccessToast) {
-          if (usedCloud) toast("Google hesabındaki daha yüksek ilerleme yüklendi");
-          else if (synced) toast("Google bağlandı ve ilerlemen buluta yedeklendi");
-          else toast("Google hesabına bağlandı (çevrimdışı, sonra yedeklenecek)");
+          if (isSwitchingAccount) {
+            if (switchedToFresh) toast("Yeni Google hesabına geçildi (sıfır profil)");
+            else toast(`Hesap değiştirildi: ${user.email || "Google"}`);
+          } else {
+            if (usedCloud) toast("Google hesabındaki daha yüksek ilerleme yüklendi");
+            else if (synced) toast("Google bağlandı ve ilerlemen buluta yedeklendi");
+            else toast("Google hesabına bağlandı (çevrimdışı, sonra yedeklenecek)");
+          }
         }
       }
 
@@ -7522,9 +7636,10 @@ try {
         if (authBusy) return;
         authBusy = true;
         try {
-          const res = await runGoogleOAuth(provider);
+          const prevUid = state ? state.uid : null;
+          const res = await runGoogleOAuth(provider, "link", prevUid);
           if (!res || res.redirected || !res.user) return;
-          await completeGoogleLogin(res.user, true);
+          await completeGoogleLogin(res.user, true, "link", prevUid);
         } finally {
           authBusy = false;
         }
@@ -7565,21 +7680,40 @@ try {
         if (authBusy) return;
         authBusy = true;
         try {
-          const res = await runGoogleOAuth(provider);
+          const prevMode = state ? state.mode : "guest";
+          const prevUid = state ? state.uid : null;
+          if (prevMode === "linked" && prevUid && ensureFirebaseReady()) {
+            const cur = window.firebase.auth().currentUser;
+            if (cur && cur.uid === prevUid) {
+              try { await pushCloudIfConfigured(prevUid, collectSnapshot()); } catch (e) {}
+            }
+          }
+          const intent = (prevMode === "linked") ? "switch" : "link";
+          const res = await runGoogleOAuth(provider, intent, prevUid);
           if (!res || res.redirected || !res.user) return;
-          await completeGoogleLogin(res.user, true);
+          await completeGoogleLogin(res.user, true, intent, prevUid);
         } finally {
           authBusy = false;
         }
       }
 
-      function signOutToGuest() {
-        if (ensureFirebaseReady()) {
-          window.firebase.auth().signOut().catch(() => {});
+      async function signOutToGuest() {
+        if (state && state.mode === "linked" && state.uid && ensureFirebaseReady()) {
+          const cur = window.firebase.auth().currentUser;
+          if (cur && cur.uid === state.uid) {
+            try { await pushCloudIfConfigured(state.uid, collectSnapshot()); } catch (e) {}
+            if (window.FXSocial) {
+              try { await window.FXSocial.publishPublicProfile("offline"); } catch (e) {}
+            }
+          }
+          try { await window.firebase.auth().signOut(); } catch (e) {}
+        } else if (ensureFirebaseReady()) {
+          try { await window.firebase.auth().signOut(); } catch (e) {}
         }
         handledAuthUid = null;
         state = makeGuestState();
         saveState();
+        resetLocalProgressToFresh();
         closeSwitchModal();
         renderUI();
         if (window.FXSocial) window.FXSocial.onAuthChanged(null);
@@ -7632,16 +7766,22 @@ try {
         const auth = window.firebase.auth();
 
         let fromRedirect = false;
+        let redirectIntent = "link";
+        let redirectPrevUid = null;
         try {
           if (sessionStorage.getItem(REDIRECT_FLAG_KEY) === "1") {
             fromRedirect = true;
+            redirectIntent = sessionStorage.getItem(REDIRECT_INTENT_KEY) || "link";
+            redirectPrevUid = sessionStorage.getItem(REDIRECT_PREV_UID_KEY) || null;
             sessionStorage.removeItem(REDIRECT_FLAG_KEY);
+            sessionStorage.removeItem(REDIRECT_INTENT_KEY);
+            sessionStorage.removeItem(REDIRECT_PREV_UID_KEY);
           }
         } catch (e) {}
 
         auth.getRedirectResult().then(res => {
           if (res && res.user && res.user.uid && handledAuthUid !== res.user.uid) {
-            return completeGoogleLogin(res.user, fromRedirect);
+            return completeGoogleLogin(res.user, fromRedirect, redirectIntent, redirectPrevUid);
           }
         }).catch(err => {
           console.warn("[FXAccount] getRedirectResult failed:", err);
@@ -7651,7 +7791,7 @@ try {
         auth.onAuthStateChanged(user => {
           if (user && user.uid) {
             if (handledAuthUid === user.uid || authBusy) return;
-            completeGoogleLogin(user, false);
+            completeGoogleLogin(user, fromRedirect, redirectIntent, redirectPrevUid);
           } else {
             handledAuthUid = null;
             if (window.FXSocial) window.FXSocial.onAuthChanged(null);
@@ -7690,13 +7830,14 @@ try {
     const FXSocial = (() => {
       const HEARTBEAT_MS = 35000;
       const ONLINE_TTL_MS = 110000;
-      const INVITE_TTL_MS = 90000;
+      const INVITE_TTL_MS = 30000;
 
       let activeUid = null;
       let activeTab = "friends";
       let currentPresenceStatus = "online";
       let heartbeatTimer = null;
       let inviteExpireTimer = null;
+      let inviteCountdownTimer = null;
       let unsubFriendships = null;
       let unsubRequests = null;
       let unsubInvites = null;
@@ -7830,6 +7971,7 @@ try {
       function teardownListeners() {
         if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
         if (inviteExpireTimer) { clearTimeout(inviteExpireTimer); inviteExpireTimer = null; }
+        if (inviteCountdownTimer) { clearInterval(inviteCountdownTimer); inviteCountdownTimer = null; }
         if (unsubFriendships) { try { unsubFriendships(); } catch (e) {} unsubFriendships = null; }
         if (unsubRequests) { try { unsubRequests(); } catch (e) {} unsubRequests = null; }
         if (unsubInvites) { try { unsubInvites(); } catch (e) {} unsubInvites = null; }
@@ -7988,11 +8130,22 @@ try {
         if (av) av.innerHTML = sanitizeAvatarSvg(inv.fromAvatarId);
         nm.textContent = `${inv.fromName || "Arkadaş"} seni maça davet ediyor!`;
         const lg = typeof getLeagueInfo === "function" ? getLeagueInfo(inv.fromElo || 0) : { code: "KL" };
-        mt.textContent = `${lg.code} · ${Number(inv.fromElo || 0)} ELO · Oda ${inv.roomCode}`;
+        const updateMeta = () => {
+          const secsLeft = Math.max(0, Math.ceil(((Number(inv.expiresAt) || 0) - Date.now()) / 1000));
+          mt.textContent = `${lg.code} · ${Number(inv.fromElo || 0)} ELO · Oda ${inv.roomCode} · ${secsLeft} sn`;
+          if (secsLeft <= 0) {
+            if (activeInvite && activeInvite.id === inv.id) activeInvite = null;
+            hideInviteToast();
+          }
+        };
+        if (inviteCountdownTimer) { clearInterval(inviteCountdownTimer); inviteCountdownTimer = null; }
+        updateMeta();
+        inviteCountdownTimer = setInterval(updateMeta, 1000);
         el.classList.add("is-open");
       }
 
       function hideInviteToast() {
+        if (inviteCountdownTimer) { clearInterval(inviteCountdownTimer); inviteCountdownTimer = null; }
         const el = document.getElementById("fxInviteToast");
         if (el) el.classList.remove("is-open");
       }
