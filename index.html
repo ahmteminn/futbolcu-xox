@@ -3213,6 +3213,24 @@
     .fx-sb-v59 .sb-clock-sub.is-opp {
       color: #fbbf24;
     }
+    .fx-sb-v59 .sb-clock-sub.is-finish-win,
+    .fx-sb-v59 .sb-clock-sub.is-finish-loss,
+    .fx-sb-v59 .sb-clock-sub.is-finish-draw {
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      padding: 0 3px;
+    }
+    .fx-sb-v59 .sb-clock-sub.is-finish-win {
+      color: #60a5fa;
+    }
+    .fx-sb-v59 .sb-clock-sub.is-finish-loss {
+      color: #fbbf24;
+    }
+    .fx-sb-v59 .sb-clock-sub.is-finish-draw {
+      color: #cbd5e1;
+    }
     @media (max-width: 380px) {
       .fx-sb-v59 .sb-card-me { padding: 0 34px 0 7px; gap: 5px; }
       .fx-sb-v59 .sb-card-opp { padding: 0 7px 0 34px; gap: 5px; }
@@ -3227,6 +3245,9 @@
       .fx-sb-v59 .sb-ring-pod, .fx-sb-v59 .sb-ring-svg { width: 60px; height: 60px; }
       .fx-sb-v59 .sb-clock-txt { font-size: 11px; }
       .fx-sb-v59 .sb-clock-sub { font-size: 7px; }
+      .fx-sb-v59 .sb-clock-sub.is-finish-win,
+      .fx-sb-v59 .sb-clock-sub.is-finish-loss,
+      .fx-sb-v59 .sb-clock-sub.is-finish-draw { font-size: 8px; }
     }
 
     /* === FX_DEV_MODE_AND_NOTES_V59 (Admin PIN + Redesigned Note Mode) === */
@@ -3851,6 +3872,55 @@
       0%   { transform: scale(1); }
       55%  { transform: scale(1.08); }
       100% { transform: scale(1.04); }
+    }
+    /* FX_GOLDEN_UNMERGE_V73 */
+    .golden-unmerge-cell {
+      border-color: rgba(251, 191, 36, 0.9) !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.65), 0 0 20px rgba(245, 158, 11, 0.45) !important;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.58), rgba(245, 158, 11, 0.24)) !important;
+      animation: goldenMergeToCenter 0.65s cubic-bezier(0.22, 1, 0.36, 1) reverse forwards;
+    }
+    .golden-unmerge-center {
+      border-color: rgba(251, 191, 36, 1) !important;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.85), 0 0 28px rgba(245, 158, 11, 0.65) !important;
+      background: linear-gradient(135deg, rgba(146, 64, 14, 0.75), rgba(251, 191, 36, 0.28)) !important;
+      animation: goldenCenterGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) reverse forwards;
+      z-index: 4;
+    }
+    .golden-remerge-cell {
+      border-color: rgba(251, 191, 36, 0.95) !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.75), 0 0 22px rgba(245, 158, 11, 0.55) !important;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.65), rgba(245, 158, 11, 0.28)) !important;
+      animation: goldenMergeToCenter 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .golden-remerge-center {
+      border-color: rgba(251, 191, 36, 1) !important;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.9), 0 0 32px rgba(245, 158, 11, 0.75) !important;
+      background: linear-gradient(135deg, rgba(146, 64, 14, 0.8), rgba(251, 191, 36, 0.32)) !important;
+      animation: goldenCenterGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 4;
+    }
+    .golden-header-unmerge {
+      border-color: rgba(251, 191, 36, 0.78) !important;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.45), rgba(245, 158, 11, 0.18)) !important;
+      animation: goldenHeaderMergeSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) reverse forwards;
+    }
+    .golden-header-unmerge-anchor {
+      border-color: rgba(251, 191, 36, 0.92) !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55), 0 0 22px rgba(245, 158, 11, 0.4) !important;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.55), rgba(30, 41, 59, 0.9)) !important;
+      animation: goldenHeaderAnchorSettle 0.65s cubic-bezier(0.22, 1, 0.36, 1) reverse forwards;
+    }
+    .golden-header-remerge {
+      border-color: rgba(251, 191, 36, 0.78) !important;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.45), rgba(245, 158, 11, 0.18)) !important;
+      animation: goldenHeaderMergeSlide 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .golden-header-remerge-anchor {
+      border-color: rgba(251, 191, 36, 0.92) !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55), 0 0 22px rgba(245, 158, 11, 0.4) !important;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.55), rgba(30, 41, 59, 0.9)) !important;
+      animation: goldenHeaderAnchorSettle 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .golden-slot-settle {
       animation: goldenSlotSettle 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -5338,7 +5408,7 @@
       <!-- FX_MATCH_MUSIC_AND_BOARD_REPLAY_V35 -->
       <div class="top-bar">
         <div style="display:flex;align-items:center;gap:6px;">
-          <button class="icon-btn" onclick="go((typeof matchState !== 'undefined' && matchState.isReplayReview) ? 'profile' : 'bot')">
+          <button class="icon-btn" onclick="onMatchBackClick()">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m15 18-6-6 6-6"></path>
             </svg>
@@ -5801,18 +5871,6 @@
                     <span>Önbelleği Temizle</span>
                   </span>
                   <span class="set-row-val">›</span>
-                </button>
-                <button class="set-row" type="button" onclick="openWsServerModal()">
-                  <span class="set-row-left">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                      <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                      <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                      <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                    </svg>
-                    <span>Online Sunucu Adresi</span>
-                  </span>
-                  <span id="wsServerSettingsVal" class="set-row-val" style="color:#34d399;">Bağlı · footballerxox.duckdns.org</span>
                 </button>
               </div>
             </div>
@@ -7356,7 +7414,7 @@ try {
 
     let matchState = {
       rows: [], cols: [], board: new Array(9).fill(null), used: new Set(),
-      turn: "me", over: false, winLine: [], botLabel: "Orta", botElo: 460,
+      turn: "me", over: false, outcome: null, winLine: [], botLabel: "Orta", botElo: 460,
       turnLimit: 0, turnLeft: 0, timerId: null
     };
     let pickerState = { cellIdx: -1, selectedIdx: -1, hintPlayer: null, hintUsed: false };
@@ -7742,8 +7800,8 @@ try {
     }
 
     const Music = (() => {
-      const VOL_OUT = 0.50;
-      const VOL_MATCH = 0.25;
+      const VOL_OUT = 0.25;
+      const VOL_MATCH = 0.125;
       let started = false;
       let inMatch = false;
       let fadeId = null;
@@ -8050,6 +8108,7 @@ try {
       if (clkEl) clkEl.textContent = "—";
       const oppNameEl = document.getElementById("matchBotName");
       if (oppNameEl) oppNameEl.textContent = matchState.oppName;
+      matchState.outcome = (m.outcome === "W") ? "win" : (m.outcome === "L" ? "loss" : "draw");
       if (typeof syncEloUI === "function") syncEloUI();
 
       renderMatchBoard();
@@ -8083,15 +8142,38 @@ try {
       document.getElementById("fxReplayBackdrop").classList.remove("is-open");
     }
 
+    let goldenToggleAnimTimer = null;
     function toggleReplayGoldenView() {
-      if (!matchState.isReplayReview || !matchState.replayGoldenData) return;
-      Sound.click();
-      if (matchState.golden) {
-        matchState.golden = null;
-      } else {
-        matchState.golden = Object.assign({}, matchState.replayGoldenData);
+      if (!matchState || !matchState.over) return;
+      const gData = matchState.savedGolden || matchState.replayGoldenData || (matchState.golden ? Object.assign({}, matchState.golden) : null);
+      if (!gData) return;
+      if (!matchState.savedGolden && !matchState.isReplayReview) {
+        matchState.savedGolden = Object.assign({}, gData, { phase: "done", criteriaRevealed: true });
       }
-      renderMatchBoard();
+      const targetData = matchState.savedGolden || matchState.replayGoldenData || gData;
+      if (goldenToggleAnimTimer) { clearTimeout(goldenToggleAnimTimer); goldenToggleAnimTimer = null; }
+      Sound.click();
+      if (matchState.golden && matchState.golden.phase !== "unmerge") {
+        // Reverse merge animation: Golden Box expands back into 3x3 board
+        matchState.golden = Object.assign({}, targetData, { phase: "unmerge" });
+        renderMatchBoard();
+        goldenToggleAnimTimer = setTimeout(() => {
+          goldenToggleAnimTimer = null;
+          if (!matchState || !matchState.over) return;
+          matchState.golden = null;
+          renderMatchBoard();
+        }, 660);
+      } else {
+        // Forward merge animation: 3x3 board merges back into Golden Box
+        matchState.golden = Object.assign({}, targetData, { phase: "remerge" });
+        renderMatchBoard();
+        goldenToggleAnimTimer = setTimeout(() => {
+          goldenToggleAnimTimer = null;
+          if (!matchState || !matchState.over) return;
+          matchState.golden = Object.assign({}, targetData, { phase: "done", criteriaRevealed: true });
+          renderMatchBoard();
+        }, 660);
+      }
     }
 
     function syncMatchOverActionsUI() {
@@ -8101,6 +8183,8 @@ try {
       const overPlay = document.getElementById("btnMatchOverPlayAgain");
       const overRem = document.getElementById("btnMatchOverRematch");
       const repGold = document.getElementById("btnReplayGolden");
+      const hasGolden = !!(matchState.savedGolden || matchState.replayGoldenData || matchState.golden);
+      const isShowingGolden = !!(matchState.golden && !["unmerge", "remerge"].includes(matchState.golden.phase));
       if (matchState.over) {
         if (passBtn) passBtn.style.display = "none";
         if (bActs) bActs.style.display = "none";
@@ -8109,9 +8193,9 @@ try {
           if (overPlay) overPlay.style.display = "none";
           if (overRem) overRem.style.display = "none";
           if (repGold) {
-            if (matchState.replayGoldenData) {
+            if (hasGolden) {
               repGold.style.display = "";
-              repGold.textContent = matchState.golden ? "← Tahtaya Dön" : "✨ Altın Kutuyu Gör";
+              repGold.textContent = isShowingGolden ? "3×3 Tahta" : "✨ Altın Kutu";
             } else {
               repGold.style.display = "none";
             }
@@ -8119,13 +8203,21 @@ try {
         } else {
           if (overPlay) overPlay.style.display = "";
           if (overRem) overRem.style.display = matchState.wasForfeit ? "none" : "";
-          if (repGold) repGold.style.display = "none";
+          if (repGold) {
+            if (hasGolden) {
+              repGold.style.display = "";
+              repGold.textContent = isShowingGolden ? "3×3 Tahta" : "✨ Altın Kutu";
+            } else {
+              repGold.style.display = "none";
+            }
+          }
         }
       } else {
         if (passBtn) passBtn.style.display = "";
         if (bActs) bActs.style.display = "";
         if (overActs) overActs.style.display = "none";
         if (repGold) repGold.style.display = "none";
+        if (typeof updateMatchVoteButtons === "function") updateMatchVoteButtons();
       }
     }
 
@@ -8234,9 +8326,15 @@ try {
         const dc = (v.myDraw ? 1 : 0) + (v.oppDraw ? 1 : 0);
         btnDraw.textContent = isOnline ? `Beraberlik İste (${dc}/2)` : "Beraberlik İste";
       }
+      const isQuick = !!(matchState.isQuickMatch || (typeof OnlineP2P !== "undefined" && OnlineP2P.state && OnlineP2P.state.isQuickMatch));
       if (btnNb) {
-        const nc = (v.myNewBoard ? 1 : 0) + (v.oppNewBoard ? 1 : 0);
-        btnNb.textContent = isOnline ? `Yeni Tahta (${nc}/2)` : "Yeni Tahta";
+        if (isQuick) {
+          btnNb.style.display = "none";
+        } else {
+          btnNb.style.display = "";
+          const nc = (v.myNewBoard ? 1 : 0) + (v.oppNewBoard ? 1 : 0);
+          btnNb.textContent = isOnline ? `Yeni Tahta (${nc}/2)` : "Yeni Tahta";
+        }
       }
     }
 
@@ -8941,6 +9039,7 @@ try {
         hintsLeft: getHintsForMode(msg.diffKey || "medium"),
         turn: myStarter,
         over: false,
+        outcome: null,
         winLine: [],
         botLabel: diffLabelMap[msg.diffKey] || "Orta",
         botElo: OnlineP2P.state.oppElo ?? 0,
@@ -9347,6 +9446,7 @@ try {
         hintsLeft: getHintsForMode(cfg.key),
         turn: "me",
         over: false,
+        outcome: null,
         winLine: [],
         botLabel: cfg.label,
         botElo: cfg.elo,
@@ -9422,9 +9522,11 @@ try {
       matchState.cols.forEach((c, ci) => {
         let hCls = "", hStyle = "";
         if (gPhase === "flash") hCls = "golden-header-text-out";
-        else if (gPhase === "merge") {
+        else if (gPhase === "merge" || gPhase === "remerge" || gPhase === "unmerge") {
           const hx = (1 - ci) * 108;
-          hCls = ci === 1 ? "golden-header-anchor" : "golden-header-merged-away";
+          if (gPhase === "unmerge") hCls = ci === 1 ? "golden-header-unmerge-anchor" : "golden-header-unmerge";
+          else if (gPhase === "remerge") hCls = ci === 1 ? "golden-header-remerge-anchor" : "golden-header-remerge";
+          else hCls = ci === 1 ? "golden-header-anchor" : "golden-header-merged-away";
           hStyle = ci === 1 ? "" : `style="--hx:${hx}%;--hy:0%"`;
         }
         html += `<div ${hStyle} class="vb-head ${hCls}">${renderCriterionHeaderVB(c)}</div>`;
@@ -9433,9 +9535,11 @@ try {
         const rc = matchState.rows[r];
         let rCls = "", rStyle = "";
         if (gPhase === "flash") rCls = "golden-header-text-out";
-        else if (gPhase === "merge") {
+        else if (gPhase === "merge" || gPhase === "remerge" || gPhase === "unmerge") {
           const hy = (1 - r) * 108;
-          rCls = r === 1 ? "golden-header-anchor" : "golden-header-merged-away";
+          if (gPhase === "unmerge") rCls = r === 1 ? "golden-header-unmerge-anchor" : "golden-header-unmerge";
+          else if (gPhase === "remerge") rCls = r === 1 ? "golden-header-remerge-anchor" : "golden-header-remerge";
+          else rCls = r === 1 ? "golden-header-anchor" : "golden-header-merged-away";
           rStyle = r === 1 ? "" : `style="--hx:0%;--hy:${hy}%"`;
         }
         html += `<div ${rStyle} class="vb-head is-row ${rCls}">${renderCriterionHeaderVB(rc)}</div>`;
@@ -9446,7 +9550,7 @@ try {
           const isFlash = matchState.lastCorrectCell === i;
           const solCount = (matchState.rows[r] && matchState.cols[c]) ? countValidPlayers(matchState.rows[r], matchState.cols[c]) : 0;
 
-          if (gPhase && ["draw-text", "flash", "merge"].includes(gPhase)) {
+          if (gPhase && ["draw-text", "flash", "merge", "unmerge", "remerge"].includes(gPhase)) {
             /* FX_GOLDEN_ANIM_PRIORITY_V25 */
             const gx = (1 - c) * 108, gy = (1 - r) * 108;
             let animCls = "", styleAttr = "";
@@ -9454,8 +9558,16 @@ try {
             else if (gPhase === "merge") {
               animCls = i === 4 ? "golden-merge-center" : "golden-merge-cell";
               styleAttr = i === 4 ? "" : `style="--gx:${gx}%;--gy:${gy}%"`;
+            } else if (gPhase === "unmerge") {
+              animCls = i === 4 ? "golden-unmerge-center" : "golden-unmerge-cell";
+              styleAttr = i === 4 ? "" : `style="--gx:${gx}%;--gy:${gy}%"`;
+            } else if (gPhase === "remerge") {
+              animCls = i === 4 ? "golden-remerge-center" : "golden-remerge-cell";
+              styleAttr = i === 4 ? "" : `style="--gx:${gx}%;--gy:${gy}%"`;
             }
-            html += `<button type="button" disabled ${styleAttr} class="vb-cell ${animCls}"><span class="${gPhase === 'draw-text' ? 'draw-text-anim' : ''}" style="font-size:11px;font-weight:900;color:${gPhase === 'merge' ? '#fde68a' : '#f1f5f9'};">${gPhase === 'merge' && i === 4 ? '✨ Altın Kutu' : 'Berabere...'}</span></button>`;
+            const isGoldPhase = (gPhase === "merge" || gPhase === "unmerge" || gPhase === "remerge");
+            const lblTxt = (isGoldPhase && i === 4) ? "✨ Altın Kutu" : (gPhase === "unmerge" ? "3×3" : "Berabere...");
+            html += `<button type="button" disabled ${styleAttr} class="vb-cell ${animCls}"><span class="${gPhase === 'draw-text' ? 'draw-text-anim' : ''}" style="font-size:11px;font-weight:900;color:${isGoldPhase ? '#fde68a' : '#f1f5f9'};">${lblTxt}</span></button>`;
           } else if (cell) {
             const isMine = cell.owner === "me";
             const meta = formatCellPlayerMeta(cell.idx);
@@ -9540,6 +9652,7 @@ try {
     function finishMatch(outcome, reason) {
       if (matchState.over) return;
       matchState.over = true;
+      matchState.outcome = outcome;
       stopTurnTimer();
       clearBotMoveTimer();
       OnlineP2P.clearDisconnectTimers();
@@ -9588,6 +9701,9 @@ try {
       const lvEl = document.getElementById("resLvSub");
       if (lvEl) lvEl.textContent = `Sv. ${playerLevel} · ${levelMatches}/${getMatchesRequiredForLevel(playerLevel)}`;
 
+      if (matchState.golden) {
+        matchState.savedGolden = Object.assign({}, matchState.golden, { phase: "done", criteriaRevealed: true });
+      }
       /* FX_FORFEIT_RESULT_UI_V25 */
       const _rLow = String(reason || "").toLowerCase();
       const isForfeitRes = _rLow.includes("rakip ayrıldı") || _rLow.includes("bağlantı kesildi") || _rLow.includes("ayrıldın") || _rLow.includes("teslim");
@@ -9611,6 +9727,27 @@ try {
 
       renderMatchBoard();
       setTimeout(() => go("result"), 3500);
+    }
+
+    function onMatchBackClick() {
+      Sound.click();
+      if (typeof matchState !== "undefined" && matchState.isReplayReview) {
+        go("profile");
+        return;
+      }
+      const isQuick = !!(typeof matchState !== "undefined" && (matchState.isQuickMatch || (typeof OnlineP2P !== "undefined" && OnlineP2P.state && OnlineP2P.state.isQuickMatch)));
+      if (isQuick) {
+        if (matchState.over && typeof OnlineP2P !== "undefined" && typeof OnlineP2P.cleanup === "function") {
+          OnlineP2P.cleanup();
+        }
+        go("quick");
+        return;
+      }
+      if (typeof matchState !== "undefined" && matchState.mode === "online") {
+        go("online");
+        return;
+      }
+      go("bot");
     }
 
     function onPlayAgainClick() {
@@ -9689,6 +9826,7 @@ try {
     }
 
     function onNewBoardClick() {
+      if (matchState.isQuickMatch || (typeof OnlineP2P !== "undefined" && OnlineP2P.state && OnlineP2P.state.isQuickMatch)) return;
       Sound.click();
       if (matchState.mode === "online") {
         matchState.votes.myNewBoard = true;
@@ -10679,60 +10817,81 @@ try {
         const oppDot = document.getElementById("matchOppDot");
         const myScoreEl = document.getElementById("matchMyScore");
         const oppScoreEl = document.getElementById("matchOppScore");
+        const clockEl = document.getElementById("matchTurnClock");
         const subEl = document.getElementById("matchTurnSub");
         const ringEl = document.getElementById("matchClockRing");
         if (!myCard || !oppCard || typeof matchState === "undefined") return;
 
         const isReplay = !!matchState.isReplayReview;
-        const isGolden = !!(matchState.golden && matchState.golden.phase === "play");
-        const isMyTurn = !isReplay && !matchState.over && matchState.turn === "me";
-        const isOppTurn = !isReplay && !matchState.over && matchState.turn === "opp";
+        const isFinished = !!(matchState.over || isReplay);
+        const outcome = matchState.outcome || null;
+        const isGolden = !isFinished && !!(matchState.golden && matchState.golden.phase === "play");
+        const isMyTurn = !isFinished && matchState.turn === "me";
+        const isOppTurn = !isFinished && matchState.turn === "opp";
 
+        if (isFinished) {
+          const myWon = outcome === "win";
+          const oppWon = outcome === "loss";
+          myCard.classList.toggle("is-turn", myWon);
+          oppCard.classList.toggle("is-turn", oppWon);
+          if (myScoreEl) myScoreEl.classList.toggle("is-active", myWon);
+          if (oppScoreEl) oppScoreEl.classList.toggle("is-active", oppWon);
+
+          if (myDot) myDot.classList.toggle("is-on", myWon);
+          if (oppDot) oppDot.classList.toggle("is-on", oppWon);
+          if (mySt) {
+            mySt.classList.toggle("is-active", myWon);
+            mySt.textContent = myWon ? "Kazandın" : (oppWon ? "Kaybettin" : "Berabere");
+            mySt.style.color = myWon ? "#bfdbfe" : "";
+          }
+          if (oppSt) {
+            oppSt.classList.toggle("is-active", oppWon);
+            oppSt.textContent = oppWon ? "Kazandı" : (myWon ? "Kaybetti" : "Berabere");
+            oppSt.style.color = oppWon ? "#fbbf24" : "";
+          }
+          if (clockEl) clockEl.style.display = "none";
+          if (subEl) {
+            subEl.classList.remove("is-me", "is-opp", "is-finish-win", "is-finish-loss", "is-finish-draw");
+            if (myWon) {
+              subEl.innerHTML = "Sen<br>Kazandın!";
+              subEl.classList.add("is-finish-win");
+            } else if (oppWon) {
+              subEl.innerHTML = "Rakip<br>Kazandı!";
+              subEl.classList.add("is-finish-loss");
+            } else {
+              subEl.innerHTML = "Berabere!";
+              subEl.classList.add("is-finish-draw");
+            }
+          }
+          if (ringEl) {
+            ringEl.style.stroke = myWon ? "#3b82f6" : (oppWon ? "#f59e0b" : "#94a3b8");
+          }
+          return;
+        }
+
+        if (clockEl) clockEl.style.display = "";
         myCard.classList.toggle("is-turn", isMyTurn || isGolden);
         oppCard.classList.toggle("is-turn", isOppTurn && !isGolden);
 
         if (myScoreEl) myScoreEl.classList.toggle("is-active", isMyTurn || isGolden);
         if (oppScoreEl) oppScoreEl.classList.toggle("is-active", isOppTurn && !isGolden);
 
-        if (!isReplay && !matchState.over) {
-          if (mySt) {
-            mySt.classList.toggle("is-active", isMyTurn);
-            if (isMyTurn) {
-              mySt.textContent = "Sıra sende";
-              mySt.style.color = "";
-            } else {
-              mySt.textContent = "Bekliyor";
-              mySt.style.color = "";
-            }
-          }
-          if (oppSt) {
-            oppSt.classList.toggle("is-active", isOppTurn);
-            if (isOppTurn) {
-              oppSt.textContent = "Düşünüyor";
-              oppSt.style.color = "";
-            } else {
-              oppSt.textContent = "Bekliyor";
-              oppSt.style.color = "";
-            }
-          }
-          if (myDot) myDot.classList.toggle("is-on", isMyTurn);
-          if (oppDot) oppDot.classList.toggle("is-on", isOppTurn);
-        } else {
-          if (myDot) myDot.classList.remove("is-on");
-          if (oppDot) oppDot.classList.remove("is-on");
-          if (mySt) mySt.classList.remove("is-active");
-          if (oppSt) oppSt.classList.remove("is-active");
+        if (mySt) {
+          mySt.classList.toggle("is-active", isMyTurn);
+          mySt.textContent = isMyTurn ? "Sıra sende" : "Bekliyor";
+          mySt.style.color = "";
         }
+        if (oppSt) {
+          oppSt.classList.toggle("is-active", isOppTurn);
+          oppSt.textContent = isOppTurn ? "Düşünüyor" : "Bekliyor";
+          oppSt.style.color = "";
+        }
+        if (myDot) myDot.classList.toggle("is-on", isMyTurn);
+        if (oppDot) oppDot.classList.toggle("is-on", isOppTurn);
 
         if (subEl) {
-          subEl.classList.remove("is-me", "is-opp");
-          if (isReplay) {
-            subEl.innerHTML = "Maç<br>özeti";
-            subEl.classList.add("is-me");
-          } else if (matchState.over) {
-            subEl.innerHTML = "Maç<br>bitti";
-            subEl.classList.add("is-me");
-          } else if (isGolden) {
+          subEl.classList.remove("is-me", "is-opp", "is-finish-win", "is-finish-loss", "is-finish-draw");
+          if (isGolden) {
             subEl.innerHTML = "Altın<br>kutu";
             subEl.classList.add("is-opp");
           } else if (isMyTurn) {
@@ -10752,11 +10911,14 @@ try {
         const ringEl = document.getElementById("matchClockRing");
         if (!ringEl || typeof matchState === "undefined") return;
         let pct = 1;
-        if (matchState.golden && matchState.golden.phase === "play") {
+        if (matchState.over || matchState.isReplayReview) {
+          pct = 1;
+          ringEl.style.stroke = matchState.outcome === "win" ? "#3b82f6" : (matchState.outcome === "loss" ? "#f59e0b" : "#94a3b8");
+        } else if (matchState.golden && matchState.golden.phase === "play") {
           const left = Math.max(0, Number(matchState.golden.left || 0));
           pct = Math.max(0, Math.min(1, left / 30));
           ringEl.style.stroke = "#f59e0b";
-        } else if (matchState.turnLimit > 0 && !matchState.over && !matchState.isReplayReview) {
+        } else if (matchState.turnLimit > 0) {
           const leftMs = matchState.turnDeadline ? Math.max(0, matchState.turnDeadline - Date.now()) : (Math.max(0, matchState.turnLeft) * 1000);
           pct = Math.max(0, Math.min(1, leftMs / (matchState.turnLimit * 1000)));
           ringEl.style.stroke = matchState.turn === "opp" ? "#f59e0b" : "#3b82f6";
