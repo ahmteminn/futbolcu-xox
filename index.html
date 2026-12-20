@@ -4573,6 +4573,207 @@
       gap: 6px;
       flex-shrink: 0;
     }
+
+    /* FX_DAILY_GRID_V86 */
+    .daily-lobby-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #bae6fd;
+    }
+    .daily-lobby-badge.is-done {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.44);
+      color: #a7f3d0;
+    }
+    .daily-lobby-badge.is-fail {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.38);
+      color: #fde68a;
+    }
+    .lobby-boost-pill {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fef3c7;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+    #scrDaily .sub-body {
+      padding: 10px 16px max(24px, env(safe-area-inset-bottom));
+      max-width: 416px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .daily-date-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .daily-hud-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .daily-hud-chip {
+      border-radius: 12px;
+      padding: 7px 6px;
+      background: rgba(14, 18, 28, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .daily-hud-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+    }
+    .daily-hud-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .daily-reward-strip {
+      border-radius: 12px;
+      padding: 7px 10px;
+      background: rgba(14, 18, 28, 0.50);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .daily-boost-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-radius: 14px;
+      padding: 9px 12px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .daily-boost-banner.is-show {
+      display: flex;
+    }
+    .daily-boost-text {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fef3c7;
+      line-height: 1.25;
+    }
+    .daily-boost-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: #fde68a;
+      opacity: 0.9;
+    }
+    .daily-boost-cta {
+      border: 0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      background: #fbbf24;
+      color: #0b0d14;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .daily-done-card {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(14, 18, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      text-align: center;
+    }
+    .daily-done-card.is-show {
+      display: flex;
+    }
+    .daily-done-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .daily-done-reward {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+      line-height: 1.4;
+    }
+    .daily-done-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .daily-stat-box {
+      border-radius: 12px;
+      padding: 8px 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .daily-stat-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .daily-stat-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .daily-next-timer {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .vb-cell.daily-wrong-cell {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.12);
+    }
         /* FX_CARD_THEME_BORDER_V27 */
     .fx-shield-wrap {
       --elo-color: #34d399;
@@ -5178,6 +5379,7 @@
             <span id="lobbyPillDot" class="hud-pill-dot"></span>
             <span id="lobbyLeagueText">Konferans Ligi · 0 ELO</span>
           </button>
+          <button id="lobbyDailyBoostPill" type="button" class="lobby-boost-pill" style="display:none;" onclick="go('daily')"></button>
         </div>
 
         <button class="cta-primary" onclick="go('quick')">
@@ -5215,17 +5417,20 @@
             </svg>
           </button>
 
-          <button class="mode-card is-soon" onclick="showToast('2 Oyuncu modu yakında')">
-            <span class="soon-badge">Yakında</span>
+          <button id="lobbyDailyCard" class="mode-card" onclick="go('daily')">
+            <span id="lobbyDailyBadge" class="daily-lobby-badge">Yeni</span>
             <div>
-              <div class="mode-card-title">2 Oyuncu</div>
-              <span class="mode-card-tag">Yerel Karşılıklı</span>
+              <div class="mode-card-title">Günlük Tahta</div>
+              <span id="lobbyDailyTag" class="mode-card-tag">00:00'da Yenilenir</span>
             </div>
             <svg class="mode-card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <line x1="9" y1="10" x2="9" y2="21"></line>
+              <line x1="15" y1="10" x2="15" y2="21"></line>
+              <line x1="3" y1="15.5" x2="21" y2="15.5"></line>
             </svg>
           </button>
 
@@ -5364,6 +5569,80 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         2C. GÜNLÜK TAHTA (FX_DAILY_GRID_V86)
+         =================================================== -->
+    <section id="scrDaily" class="screen">
+      <div class="top-bar">
+        <button class="icon-btn" type="button" onclick="go('lobby')" aria-label="Geri">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+        <div class="sub-header-title">Günlük Tahta</div>
+        <span id="dailyDateBadge" class="daily-date-badge">--.--</span>
+      </div>
+
+      <div class="sub-body">
+        <div class="daily-hud-bar">
+          <div class="daily-hud-chip">
+            <span class="daily-hud-lbl">Seri</span>
+            <span id="dailyStreakVal" class="daily-hud-val">🔥 0</span>
+          </div>
+          <div class="daily-hud-chip">
+            <span class="daily-hud-lbl">Doğru</span>
+            <span id="dailyScoreVal" class="daily-hud-val">0/9</span>
+          </div>
+          <div class="daily-hud-chip">
+            <span class="daily-hud-lbl">Hak</span>
+            <span id="dailyLeftVal" class="daily-hud-val">11</span>
+          </div>
+          <div class="daily-hud-chip">
+            <span class="daily-hud-lbl">İpucu</span>
+            <span id="dailyHintVal" class="daily-hud-val">1</span>
+          </div>
+        </div>
+
+        <div id="dailyBoostBanner" class="daily-boost-banner">
+          <div>
+            <div id="dailyBoostTitle" class="daily-boost-text">⚡ Bonus Aktif</div>
+            <div id="dailyBoostSub" class="daily-boost-sub">Kalan süre: 15:00</div>
+          </div>
+          <button type="button" class="daily-boost-cta" onclick="go('quick')">Hızlı Maç</button>
+        </div>
+
+        <div class="daily-reward-strip">
+          <b>9/9</b>: +10 ELO &amp; 15 dk (+10 ELO / galibiyet) · <b>7–8/9</b>: 10 dk (+1 seviye puanı)
+        </div>
+
+        <div id="dailyGrid" class="grid-board"></div>
+
+        <div id="dailyDoneCard" class="daily-done-card">
+          <div id="dailyDoneTitle" class="daily-done-title">Günlük Tahta Tamamlandı!</div>
+          <div id="dailyDoneReward" class="daily-done-reward"></div>
+          <div class="daily-done-stats">
+            <div class="daily-stat-box">
+              <div id="dailyStatStreak" class="daily-stat-num">0</div>
+              <div class="daily-stat-lbl">Güncel Seri</div>
+            </div>
+            <div class="daily-stat-box">
+              <div id="dailyStatBest" class="daily-stat-num">0</div>
+              <div class="daily-stat-lbl">En İyi Seri</div>
+            </div>
+            <div class="daily-stat-box">
+              <div id="dailyStatPerfect" class="daily-stat-num">0</div>
+              <div class="daily-stat-lbl">9/9 Sayısı</div>
+            </div>
+          </div>
+          <div id="dailyNextTimer" class="daily-next-timer">Yeni tahtaya kalan: --:--:--</div>
+          <button id="dailyDoneQuickBtn" type="button" class="cta-primary" style="display:none;margin-top:2px;" onclick="go('quick')">
+            <span>HIZLI MAÇA GİT</span>
+          </button>
+          <div style="font-size:10.5px;color:#94a3b8;">Herhangi bir kareye dokunarak tüm geçerli cevapları görebilirsin.</div>
         </div>
       </div>
     </section>
@@ -6824,6 +7103,7 @@ try {
     const SCREEN_MAP = {
       lobby: "scrLobby",
       social: "scrSocial",
+      daily: "scrDaily",
       arenas: "scrArenas",
       profile: "scrProfile",
       quick: "scrQuickMatch",
@@ -6864,6 +7144,8 @@ try {
       if (name === "profile" && typeof renderProfileProgression === "function") renderProfileProgression();
       if (name === "arenas" && typeof renderArenas === "function") renderArenas();
       if (window.FXSocial) window.FXSocial.onScreenChange(name);
+      if (name === "daily" && window.FXDaily) window.FXDaily.onOpen();
+      if (name === "lobby" && window.FXDaily) window.FXDaily.syncLobbyUI();
       if (name !== "quick" && name !== "searching" && name !== "match" && typeof OnlineP2P !== "undefined" && typeof OnlineP2P.cancelQuickMatch === "function") {
         OnlineP2P.cancelQuickMatch(true);
       }
@@ -6894,6 +7176,8 @@ try {
         animateArenaBackground(mKey, true);
       } else if (name === "social") {
         animateArenaBackground("el", true);
+      } else if (name === "daily") {
+        animateArenaBackground("al", true);
       } else if (name === "profile" || name === "editProfile" || name === "search" || name === "settings") {
         animateArenaBackground(activeArenaKey, true);
       }
@@ -6941,7 +7225,7 @@ try {
       } else if (name === "match" || name === "result") {
         setArenaBgVisible(true);
         bgMatchScrim.style.display = "block";
-      } else if (name === "social" || name === "profile" || name === "quick" || name === "online" || name === "bot" || name === "editProfile" || name === "search" || name === "settings") {
+      } else if (name === "social" || name === "daily" || name === "profile" || name === "quick" || name === "online" || name === "bot" || name === "editProfile" || name === "search" || name === "settings") {
         setArenaBgVisible(true);
         bgArenaScrim.style.display = "block";
       }
@@ -7219,7 +7503,8 @@ try {
         "fxox_level",
         "fxox_level_matches",
         "fxox_match_history_v1",
-        "fxox_player_id"
+        "fxox_player_id",
+        "fxox_daily_v1"
       ];
 
       let firebaseReady = false;
@@ -7331,7 +7616,8 @@ try {
           fxox_level: () => String(typeof playerLevel !== "undefined" ? playerLevel : 1),
           fxox_level_matches: () => String(typeof levelMatches !== "undefined" ? levelMatches : 0),
           fxox_match_history_v1: () => JSON.stringify(typeof fxMatchHistory !== "undefined" && Array.isArray(fxMatchHistory) ? fxMatchHistory : []),
-          fxox_player_id: () => String(typeof playerId !== "undefined" ? playerId : "")
+          fxox_player_id: () => String(typeof playerId !== "undefined" ? playerId : ""),
+          fxox_daily_v1: () => localStorage.getItem("fxox_daily_v1") || "{}"
         };
         DATA_KEYS.forEach(k => {
           try {
@@ -7375,6 +7661,7 @@ try {
           localStorage.setItem("fxox_level_matches", "0");
           localStorage.setItem("fxox_match_history_v1", "[]");
           localStorage.setItem("fxox_player_id", freshPid);
+          localStorage.removeItem("fxox_daily_v1");
           localStorage.setItem(OWNER_KEY, "guest");
           localStorage.removeItem(LEGACY_VAULT_KEY);
         } catch (e) {}
@@ -7394,6 +7681,7 @@ try {
         if (typeof renderProfileProgression === "function") renderProfileProgression();
         if (typeof renderArenas === "function") renderArenas();
         refreshEditProfileInputs();
+        if (window.FXDaily) window.FXDaily.reloadFromStorage();
       }
 
       function applySnapshot(snap) {
@@ -7405,7 +7693,8 @@ try {
           fxox_level: "1",
           fxox_level_matches: "0",
           fxox_match_history_v1: "[]",
-          fxox_player_id: String(Math.floor(100000 + Math.random() * 900000))
+          fxox_player_id: String(Math.floor(100000 + Math.random() * 900000)),
+          fxox_daily_v1: "{}"
         };
         Object.keys(defaults).forEach(k => {
           try {
@@ -7473,6 +7762,7 @@ try {
         if (typeof renderProfileProgression === "function") renderProfileProgression();
         if (typeof renderArenas === "function") renderArenas();
         refreshEditProfileInputs();
+        if (window.FXDaily) window.FXDaily.reloadFromStorage();
       }
 
       function progressMetrics(snap) {
@@ -9884,11 +10174,15 @@ try {
       fxMatchHistory.forEach((m, i) => { if (i >= 5 && m.snapshot) delete m.snapshot; });
       try { localStorage.setItem("fxox_match_history_v1", JSON.stringify(fxMatchHistory)); } catch (e) {}
 
-      levelMatches += 1;
-      const req = getMatchesRequiredForLevel(playerLevel);
-      if (levelMatches >= req) {
+      let lvGain = 1;
+      if (outcome === "win" && window.FXDaily && typeof window.FXDaily.hasActiveBoost === "function" && window.FXDaily.hasActiveBoost("level_1")) {
+        lvGain += 1;
+        if (typeof showToast === "function") showToast("⚡ Günlük seviye bonusu: +1 ekstra maç puanı!");
+      }
+      levelMatches += lvGain;
+      while (levelMatches >= getMatchesRequiredForLevel(playerLevel)) {
+        levelMatches -= getMatchesRequiredForLevel(playerLevel);
         playerLevel += 1;
-        levelMatches = 0;
         showToast(`Seviye atladın! Artık Sv. ${playerLevel}`);
       }
       try {
@@ -10112,6 +10406,669 @@ try {
       document.getElementById("fxSolutionsBackdrop").classList.remove("is-open");
     }
 
+    /* FX_DAILY_GRID_V86 — Solo 9/9 Daily Grid (TR 00:00 deterministic Medium board, 11 guesses, 1 hint, streak, timed boosts) */
+    const FXDaily = (() => {
+      const DAILY_KEY = "fxox_daily_v1";
+      const TR_OFFSET_MS = 3 * 3600 * 1000;
+      const MAX_GUESSES = 11;
+      const MAX_HINTS = 1;
+      const ELO_BOOST_MS = 15 * 60 * 1000;
+      const LEVEL_BOOST_MS = 10 * 60 * 1000;
+
+      let dailyTimerId = null;
+      let wrongFlashCell = -1;
+      let wrongFlashName = "";
+      let wrongFlashFlag = "";
+      let wrongFlashTimeout = null;
+      let cachedBoardKey = null;
+      let cachedBoard = null;
+
+      function getTrDateKey(ts) {
+        const d = new Date((Number(ts) || Date.now()) + TR_OFFSET_MS);
+        const y = d.getUTCFullYear();
+        const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+        const day = String(d.getUTCDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function getPrevTrDateKey(dateKey) {
+        const parts = String(dateKey || "").split("-").map(Number);
+        if (parts.length !== 3) return "";
+        const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]) - 86400000);
+        return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+      }
+
+      function getMsUntilNextTrMidnight(ts) {
+        const now = Number(ts) || Date.now();
+        const trNow = new Date(now + TR_OFFSET_MS);
+        const nextTrUtc = Date.UTC(trNow.getUTCFullYear(), trNow.getUTCMonth(), trNow.getUTCDate() + 1, 0, 0, 0) - TR_OFFSET_MS;
+        return Math.max(0, nextTrUtc - now);
+      }
+
+      function formatTrDateShort(dateKey) {
+        const parts = String(dateKey || "").split("-");
+        if (parts.length !== 3) return "--.--";
+        return `${parts[2]}.${parts[1]}`;
+      }
+
+      function formatMMSS(ms) {
+        const s = Math.max(0, Math.ceil(ms / 1000));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      }
+
+      function formatHHMMSS(ms) {
+        const s = Math.max(0, Math.ceil(ms / 1000));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const rem = s % 60;
+        return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      }
+
+      function hashSeed(str) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function() {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function seededShuffle(arr, rng) {
+        const out = arr.slice();
+        for (let i = out.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+        }
+        return out;
+      }
+
+      function generateDailyBoard(dateKey) {
+        if (cachedBoardKey === dateKey && cachedBoard) return cachedBoard;
+        const rng = mulberry32(hashSeed(String(dateKey) + "_fx_daily_v1"));
+        const MEDIUM_CORE_CLUBS = new Set([
+          "Real Madrid","FC Barcelona","Bayern Munich","Chelsea FC","Arsenal FC","Manchester United","Manchester City","Inter Milan"
+        ]);
+        const MEDIUM_CLUB_NAMES = new Set([
+          ...MEDIUM_CORE_CLUBS,"Liverpool FC","AC Milan","Juventus","Paris Saint-Germain","Atlético Madrid","Borussia Dortmund",
+          "Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor"
+        ]);
+        const pool = CRITERIA_POOL.filter(c => {
+          if (!c.theme.includes("Karışık")) return false;
+          if (c.type === "club" && !MEDIUM_CLUB_NAMES.has(c.label)) return false;
+          if (c.type === "nat" || c.type === "era" || c.type === "height" || c.id.startsWith("foot_")) return false;
+          return true;
+        });
+        const minPerCell = 5;
+        let bestBoard = null, bestScore = Infinity;
+
+        for (let attempt = 0; attempt < 900; attempt++) {
+          const byType = {
+            club: seededShuffle(pool.filter(c => c.type === "club"), rng),
+            region: seededShuffle(pool.filter(c => c.type === "region"), rng),
+            mv: seededShuffle(pool.filter(c => c.type === "mv"), rng),
+            trophy: seededShuffle(pool.filter(c => c.type === "trophy"), rng),
+            league: seededShuffle(pool.filter(c => c.type === "league"), rng),
+            pos: seededShuffle(pool.filter(c => c.type === "pos"), rng),
+            stat: seededShuffle(pool.filter(c => c.type === "stat"), rng)
+          };
+          const picked = [];
+          const usedLgs = new Set();
+          const canAddClub = cl => !picked.includes(cl)
+            && !(cl.id === "club_22" && picked.some(x => x.id === "club_30"))
+            && !(cl.id === "club_30" && picked.some(x => x.id === "club_22"));
+          const coreCands = byType.club.filter(c => MEDIUM_CORE_CLUBS.has(c.label) && canAddClub(c));
+          const coreNeed = rng() < 0.55 ? 3 : 2;
+          for (const cl of coreCands) {
+            if (picked.length < coreNeed && canAddClub(cl)) { picked.push(cl); usedLgs.add(cl.lg); }
+          }
+          for (const cl of byType.club) {
+            if (picked.length < 4 && !usedLgs.has(cl.lg) && canAddClub(cl)) { picked.push(cl); usedLgs.add(cl.lg); }
+          }
+          if (picked.length < 4) {
+            for (const cl of byType.club) {
+              if (canAddClub(cl)) { picked.push(cl); if (picked.length === 4) break; }
+            }
+          }
+          if (picked.length < 4) continue;
+
+          const pickedFeatTypes = new Set();
+          const featCands = seededShuffle([
+            ...byType.pos.slice(0, 1), ...byType.league.slice(0, 1),
+            ...byType.mv.slice(0, 1), ...byType.trophy.slice(0, 1),
+            ...byType.region.slice(0, 1), ...byType.stat.slice(0, 1)
+          ], rng);
+          for (const cand of featCands) {
+            if (picked.length === 6) break;
+            if (!pickedFeatTypes.has(cand.type)) { picked.push(cand); pickedFeatTypes.add(cand.type); }
+          }
+          if (picked.length < 6) continue;
+
+          const clubsP = seededShuffle(picked.filter(c => c.type === "club"), rng);
+          const featsP = seededShuffle(picked.filter(c => c.type !== "club"), rng);
+          let rows, cols;
+          if (rng() < 0.65) {
+            const axisA = clubsP.slice(0, 3);
+            const axisB = seededShuffle([clubsP[3], featsP[0], featsP[1]], rng);
+            if (rng() < 0.5) { rows = axisA; cols = axisB; } else { rows = axisB; cols = axisA; }
+          } else {
+            rows = seededShuffle([clubsP[0], clubsP[1], featsP[0]], rng);
+            cols = seededShuffle([clubsP[2], clubsP[3], featsP[1]], rng);
+          }
+
+          let badCross = false;
+          for (const r of rows) {
+            for (const c of cols) {
+              if (r.type !== "club" && r.type === c.type) { badCross = true; break; }
+              if (r.type === "club" && c.type === "league" && ("lg_" + r.lg) === c.id) { badCross = true; break; }
+              if (c.type === "club" && r.type === "league" && ("lg_" + c.lg) === r.id) { badCross = true; break; }
+            }
+            if (badCross) break;
+          }
+          if (badCross) continue;
+
+          let valid = true, hardCount = 0, starDeficit = 0;
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+              const st = countValidWithStars(rows[r], cols[c]);
+              if (st.total < minPerCell) { valid = false; break; }
+              if (st.medStars < 3) {
+                if (attempt < 650 || st.medStars < 2) { valid = false; break; }
+                starDeficit += (3 - st.medStars);
+              }
+              if (st.total <= 14) hardCount++;
+            }
+            if (!valid) break;
+          }
+          if (valid) {
+            const outOfRange = hardCount < 1 ? (1 - hardCount) : (hardCount > 2 ? (hardCount - 2) : 0);
+            const dist = (starDeficit * 200) + (outOfRange * 10);
+            if (dist === 0) {
+              cachedBoardKey = dateKey;
+              cachedBoard = { rows, cols };
+              return cachedBoard;
+            }
+            if (dist < bestScore) { bestScore = dist; bestBoard = { rows, cols }; }
+          }
+        }
+
+        if (!bestBoard) {
+          bestBoard = {
+            rows: [CRITERIA_POOL.find(c => c.id === "club_0"), CRITERIA_POOL.find(c => c.id === "club_1"), CRITERIA_POOL.find(c => c.id === "club_12")],
+            cols: [CRITERIA_POOL.find(c => c.id === "club_8"), CRITERIA_POOL.find(c => c.id === "ucl_win"), CRITERIA_POOL.find(c => c.id === "pos_FV")]
+          };
+        }
+        cachedBoardKey = dateKey;
+        cachedBoard = bestBoard;
+        return cachedBoard;
+      }
+
+      function defaultData() {
+        return {
+          streak: 0,
+          bestStreak: 0,
+          playedDays: 0,
+          perfectDays: 0,
+          lastPlayedDate: "",
+          today: null,
+          boost: null
+        };
+      }
+
+      function loadData() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(DAILY_KEY) || "null");
+          if (raw && typeof raw === "object") {
+            return Object.assign(defaultData(), raw);
+          }
+        } catch (e) {}
+        return defaultData();
+      }
+
+      let data = loadData();
+
+      function saveData() {
+        try { localStorage.setItem(DAILY_KEY, JSON.stringify(data)); } catch (e) {}
+      }
+
+      function reloadFromStorage() {
+        data = loadData();
+        cachedBoardKey = null;
+        cachedBoard = null;
+        syncLobbyUI();
+        const scr = document.getElementById("scrDaily");
+        if (scr && scr.classList.contains("is-active")) renderDailyUI();
+      }
+
+      function ensureTodayState() {
+        const key = getTrDateKey();
+        if (!data.today || data.today.date !== key) {
+          data.today = {
+            date: key,
+            board: Array(9).fill(null),
+            used: [],
+            guessesLeft: MAX_GUESSES,
+            hintsLeft: MAX_HINTS,
+            cellHints: {},
+            completed: false,
+            rewardClaimed: false,
+            rewardText: "",
+            correctCount: 0
+          };
+          saveData();
+        }
+        if (!Array.isArray(data.today.board) || data.today.board.length !== 9) data.today.board = Array(9).fill(null);
+        if (!Array.isArray(data.today.used)) data.today.used = [];
+        if (!data.today.cellHints || typeof data.today.cellHints !== "object") data.today.cellHints = {};
+        return data.today;
+      }
+
+      function getActiveBoost() {
+        if (!data.boost || !data.boost.type) return null;
+        const left = (Number(data.boost.expiresAt) || 0) - Date.now();
+        if (left <= 0) return null;
+        return Object.assign({}, data.boost, { remainingMs: left });
+      }
+
+      function hasActiveBoost(type) {
+        const b = getActiveBoost();
+        return !!(b && b.type === type);
+      }
+
+      function getUsedSet() {
+        const t = ensureTodayState();
+        return new Set(t.used);
+      }
+
+      function getHintsLeft() {
+        const t = ensureTodayState();
+        return Math.max(0, Number(t.hintsLeft || 0));
+      }
+
+      function getCellHints(cellIdx) {
+        const t = ensureTodayState();
+        const arr = t.cellHints[String(cellIdx)] || [];
+        return arr.map(idx => REAL_PLAYERS[idx]).filter(Boolean);
+      }
+
+      function revealHint(cellIdx) {
+        const t = ensureTodayState();
+        if (t.completed || typeof cellIdx !== "number" || cellIdx < 0 || cellIdx > 8) return;
+        if (getHintsLeft() <= 0) {
+          if (typeof showToast === "function") showToast("Bugünkü ipucu hakkın bitti");
+          return;
+        }
+        const board = generateDailyBoard(t.date);
+        const r = Math.floor(cellIdx / 3), c = cellIdx % 3;
+        const rowCrit = board.rows[r], colCrit = board.cols[c];
+        if (!rowCrit || !colCrit) return;
+        const key = String(cellIdx);
+        const existing = Array.isArray(t.cellHints[key]) ? t.cellHints[key] : [];
+        const usedSet = getUsedSet();
+        const shownSet = new Set(existing);
+        const valid = getMatchingPlayers(rowCrit, colCrit)
+          .filter(p => !usedSet.has(p.idx) && !shownSet.has(p.idx))
+          .sort((a, b) => ((b.valM || 0) - (a.valM || 0)) || ((b.caps || 0) - (a.caps || 0)));
+        if (!valid.length) {
+          if (typeof showToast === "function") showToast("Bu kare için başka ipucu kalmadı");
+          return;
+        }
+        t.hintsLeft = Math.max(0, getHintsLeft() - 1);
+        existing.push(valid[0].idx);
+        t.cellHints[key] = existing;
+        saveData();
+        if (typeof Sound !== "undefined") Sound.click();
+        renderCellHintsInPicker(cellIdx);
+        updateHintButtonUI(cellIdx);
+        renderDailyHud();
+        if (window.FXAccount) window.FXAccount.syncNow(false);
+      }
+
+      function openDailyPicker(cellIdx) {
+        const t = ensureTodayState();
+        if (t.completed || t.board[cellIdx]) {
+          openSolutions(cellIdx);
+          return;
+        }
+        if (wrongFlashCell >= 0) return;
+        if (typeof Sound !== "undefined") Sound.click();
+        const board = generateDailyBoard(t.date);
+        const r = Math.floor(cellIdx / 3), c = cellIdx % 3;
+        const rc = board.rows[r], cc = board.cols[c];
+        pickerState = { cellIdx, selectedIdx: -1, hintCount: getCellHints(cellIdx).length, dailyMode: true };
+        document.getElementById("pickerCritPill").textContent = `${rc.label} × ${cc.label}`;
+        document.getElementById("pickerSearchInput").value = "";
+        renderCellHintsInPicker(cellIdx);
+        updateHintButtonUI(cellIdx);
+        renderPickerList();
+        document.getElementById("pickerBackdrop").classList.add("is-open");
+        setTimeout(() => document.getElementById("pickerSearchInput").focus(), 120);
+      }
+
+      function finalizeToday(t) {
+        if (t.completed) return;
+        t.completed = true;
+        const correct = t.board.filter(Boolean).length;
+        t.correctCount = correct;
+
+        const prevKey = getPrevTrDateKey(t.date);
+        if (data.lastPlayedDate !== t.date) {
+          data.playedDays = (Number(data.playedDays) || 0) + 1;
+          if (correct >= 7) {
+            data.streak = (data.lastPlayedDate === prevKey) ? ((Number(data.streak) || 0) + 1) : 1;
+            if (data.streak > (Number(data.bestStreak) || 0)) data.bestStreak = data.streak;
+          } else {
+            data.streak = 0;
+          }
+          data.lastPlayedDate = t.date;
+        }
+
+        if (!t.rewardClaimed) {
+          t.rewardClaimed = true;
+          if (correct === 9) {
+            data.perfectDays = (Number(data.perfectDays) || 0) + 1;
+            myElo = Math.max(0, (Number(myElo) || 0) + 10);
+            try { localStorage.setItem("fxox_elo", String(myElo)); } catch (e) {}
+            data.boost = { type: "elo_10", expiresAt: Date.now() + ELO_BOOST_MS, date: t.date };
+            t.rewardText = "🏆 9/9 Kusursuz! +10 ELO eklendi · 15 dk boyunca her galibiyette +10 ekstra ELO!";
+            if (typeof syncEloUI === "function") syncEloUI();
+            if (typeof Sound !== "undefined") Sound.win();
+            if (typeof showToast === "function") showToast("🏆 9/9! +10 ELO ve 15 dk ELO bonusu aktif!");
+          } else if (correct >= 7) {
+            data.boost = { type: "level_1", expiresAt: Date.now() + LEVEL_BOOST_MS, date: t.date };
+            t.rewardText = `⚡ ${correct}/9 Harika! 10 dk boyunca her galibiyette +1 ekstra seviye puanı!`;
+            if (typeof Sound !== "undefined") Sound.win();
+            if (typeof showToast === "function") showToast(`⚡ ${correct}/9! 10 dk seviye bonusu aktif!`);
+          } else {
+            t.rewardText = `${correct}/9 tamamlandı. Ödül için en az 7/9 gerekiyor, yarın tekrar dene!`;
+            if (typeof Sound !== "undefined") Sound.click();
+          }
+        }
+
+        saveData();
+        renderDailyUI();
+        syncLobbyUI();
+        ensureTimer();
+        if (window.FXAccount) window.FXAccount.syncNow(false);
+        if (window.FXSocial) window.FXSocial.publishPublicProfile();
+      }
+
+      function submitGuess(cellIdx, pIdx) {
+        const t = ensureTodayState();
+        if (t.completed || t.board[cellIdx]) return;
+        const p = REAL_PLAYERS[pIdx];
+        if (!p) return;
+        const usedSet = getUsedSet();
+        if (usedSet.has(p.idx)) {
+          if (typeof showToast === "function") showToast("Bu futbolcu bugün zaten kullanıldı");
+          return;
+        }
+        const board = generateDailyBoard(t.date);
+        const r = Math.floor(cellIdx / 3), c = cellIdx % 3;
+        const ok = playerMatchesCrit(p, board.rows[r]) && playerMatchesCrit(p, board.cols[c]);
+        closePicker();
+
+        if (!ok) {
+          t.guessesLeft = Math.max(0, Number(t.guessesLeft) - 1);
+          if (typeof Sound !== "undefined") Sound.wrong();
+          wrongFlashCell = cellIdx;
+          wrongFlashName = String(p.name || "").replace(/\s*\([^)]*\)\s*$/, "");
+          wrongFlashFlag = p.flag || "";
+          if (typeof triggerWrongMatchShake === "function") triggerWrongMatchShake();
+          saveData();
+          renderDailyUI();
+          if (typeof showToast === "function") showToast(`Yanlış! ${p.name} şartı sağlamıyor (${t.guessesLeft} hak kaldı)`);
+          clearTimeout(wrongFlashTimeout);
+          wrongFlashTimeout = setTimeout(() => {
+            wrongFlashCell = -1;
+            wrongFlashName = "";
+            wrongFlashFlag = "";
+            if (t.guessesLeft <= 0) {
+              finalizeToday(t);
+            } else {
+              renderDailyUI();
+            }
+          }, 950);
+          if (window.FXAccount) window.FXAccount.syncNow(false);
+          return;
+        }
+
+        t.board[cellIdx] = { idx: p.idx, name: p.name };
+        t.used.push(p.idx);
+        t.guessesLeft = Math.max(0, Number(t.guessesLeft) - 1);
+        t.correctCount = t.board.filter(Boolean).length;
+        if (typeof Sound !== "undefined") Sound.correct();
+        saveData();
+
+        if (t.correctCount >= 9 || t.guessesLeft <= 0) {
+          finalizeToday(t);
+        } else {
+          renderDailyUI();
+          syncLobbyUI();
+          if (window.FXAccount) window.FXAccount.syncNow(false);
+        }
+      }
+
+      function openSolutions(cellIdx) {
+        const t = ensureTodayState();
+        const board = generateDailyBoard(t.date);
+        const r = Math.floor(cellIdx / 3), c = cellIdx % 3;
+        const rc = board.rows[r], cc = board.cols[c];
+        if (!rc || !cc) return;
+        if (typeof Sound !== "undefined") Sound.click();
+        const valid = getMatchingPlayers(rc, cc);
+        document.getElementById("fxSolutionsTitle").textContent = `${rc.label} × ${cc.label}`;
+        document.getElementById("fxSolutionsSub").textContent = `${valid.length} geçerli futbolcu bulundu`;
+        const list = document.getElementById("fxSolutionsList");
+        list.innerHTML = valid.slice(0, 60).map(p => `
+          <div class="fx-sol-row">
+            <div style="min-width:0;">
+              <div class="fx-sol-name">${p.flag} ${p.name}</div>
+              <div class="fx-sol-meta">${POS_TR_MAP[p.pos] || p.pos} · ${p.year || "—"} · ${p.nat}</div>
+            </div>
+            <div class="fx-sol-val">${p.valTxt || "—"}</div>
+          </div>
+        `).join("") + (valid.length > 60 ? `<div style="text-align:center;font-size:11px;color:#94a3b8;padding:6px;">ve ${valid.length - 60} futbolcu daha…</div>` : "");
+        document.getElementById("fxSolutionsBackdrop").classList.add("is-open");
+      }
+
+      function renderDailyHud() {
+        const t = ensureTodayState();
+        const dateEl = document.getElementById("dailyDateBadge");
+        const stEl = document.getElementById("dailyStreakVal");
+        const scEl = document.getElementById("dailyScoreVal");
+        const lfEl = document.getElementById("dailyLeftVal");
+        const hnEl = document.getElementById("dailyHintVal");
+        if (dateEl) dateEl.textContent = formatTrDateShort(t.date);
+        if (stEl) stEl.textContent = `🔥 ${Number(data.streak) || 0}`;
+        if (scEl) scEl.textContent = `${t.board.filter(Boolean).length}/9`;
+        if (lfEl) lfEl.textContent = String(t.guessesLeft);
+        if (hnEl) hnEl.textContent = String(getHintsLeft());
+      }
+
+      function renderDailyUI() {
+        const t = ensureTodayState();
+        const board = generateDailyBoard(t.date);
+        renderDailyHud();
+
+        const grid = document.getElementById("dailyGrid");
+        if (grid) {
+          grid.className = "grid-board";
+          let html = `
+            <div class="vb-corner">
+              <span style="font-size:14px;line-height:1;">📅</span>
+              <span style="font-size:10px;font-weight:900;color:#cbd5e1;">${formatTrDateShort(t.date)}</span>
+            </div>`;
+          board.cols.forEach(c => {
+            html += `<div class="vb-head">${renderCriterionHeaderVB(c)}</div>`;
+          });
+          for (let r = 0; r < 3; r++) {
+            html += `<div class="vb-head is-row">${renderCriterionHeaderVB(board.rows[r])}</div>`;
+            for (let c = 0; c < 3; c++) {
+              const i = r * 3 + c;
+              const cell = t.board[i];
+              const solCount = countValidPlayers(board.rows[r], board.cols[c]);
+              if (wrongFlashCell === i) {
+                html += `
+                  <button type="button" disabled class="vb-cell is-filled wrong-flash">
+                    <div class="vb-flag-row"><span>${wrongFlashFlag}</span></div>
+                    <div class="vb-pname">${wrongFlashName}</div>
+                    <div class="vb-pmeta" style="color:#fecdd3;">✕ Yanlış</div>
+                  </button>`;
+              } else if (cell) {
+                const meta = formatCellPlayerMeta(cell.idx);
+                const cleanName = String(cell.name || "").replace(/\s*\([^)]*\)\s*$/, "");
+                html += `
+                  <button type="button" class="vb-cell is-filled is-me" onclick="FXDaily.openSolutions(${i})">
+                    <div class="vb-flag-row"><span>${meta.flag}</span></div>
+                    <div class="vb-pname">${cleanName}</div>
+                    <div class="vb-pmeta">${meta.mvH}</div>
+                    ${t.completed ? `<div class="vb-sol-lbl">Cevaplar (${solCount})</div>` : ""}
+                  </button>`;
+              } else {
+                html += `
+                  <button type="button" class="vb-cell ${t.completed ? "is-over-empty" : "is-empty"}" onclick="${t.completed ? `FXDaily.openSolutions(${i})` : `FXDaily.openDailyPicker(${i})`}">
+                    ${t.completed
+                      ? `<span class="vb-sol-lbl" style="font-size:10px;">Cevaplar (${solCount})</span>`
+                      : `<span class="vb-plus">+</span><span class="vb-seclbl">Seç</span>`}
+                  </button>`;
+              }
+            }
+          }
+          grid.innerHTML = html;
+        }
+
+        const doneCard = document.getElementById("dailyDoneCard");
+        const boost = getActiveBoost();
+        if (doneCard) {
+          doneCard.classList.toggle("is-show", !!t.completed);
+          if (t.completed) {
+            const titleEl = document.getElementById("dailyDoneTitle");
+            const rewEl = document.getElementById("dailyDoneReward");
+            const s1 = document.getElementById("dailyStatStreak");
+            const s2 = document.getElementById("dailyStatBest");
+            const s3 = document.getElementById("dailyStatPerfect");
+            const qBtn = document.getElementById("dailyDoneQuickBtn");
+            if (titleEl) titleEl.textContent = t.correctCount === 9 ? "Kusursuz! 9/9 🎉" : `Günlük Tahta Bitti (${t.correctCount}/9)`;
+            if (rewEl) rewEl.textContent = t.rewardText || "";
+            if (s1) s1.textContent = String(Number(data.streak) || 0);
+            if (s2) s2.textContent = String(Number(data.bestStreak) || 0);
+            if (s3) s3.textContent = String(Number(data.perfectDays) || 0);
+            if (qBtn) qBtn.style.display = boost ? "inline-flex" : "none";
+          }
+        }
+        updateLiveTimersUI();
+      }
+
+      function updateLiveTimersUI() {
+        const boost = getActiveBoost();
+        const banner = document.getElementById("dailyBoostBanner");
+        const bTitle = document.getElementById("dailyBoostTitle");
+        const bSub = document.getElementById("dailyBoostSub");
+        const lobbyPill = document.getElementById("lobbyDailyBoostPill");
+
+        if (boost) {
+          const isElo = boost.type === "elo_10";
+          const txt = isElo ? "⚡ +10 ELO Bonusu Aktif" : "⚡ +1 Seviye Bonusu Aktif";
+          const leftStr = formatMMSS(boost.remainingMs);
+          if (banner) banner.classList.add("is-show");
+          if (bTitle) bTitle.textContent = txt;
+          if (bSub) bSub.textContent = `Her galibiyette • Kalan ${leftStr}`;
+          if (lobbyPill) {
+            lobbyPill.style.display = "inline-flex";
+            lobbyPill.textContent = `${isElo ? "⚡ +10 ELO" : "⚡ +1 Seviye"} · ${leftStr}`;
+          }
+        } else {
+          if (banner) banner.classList.remove("is-show");
+          if (lobbyPill) lobbyPill.style.display = "none";
+        }
+
+        const nextEl = document.getElementById("dailyNextTimer");
+        if (nextEl) {
+          nextEl.textContent = `Yeni tahtaya kalan: ${formatHHMMSS(getMsUntilNextTrMidnight())}`;
+        }
+      }
+
+      function syncLobbyUI() {
+        const t = ensureTodayState();
+        const badge = document.getElementById("lobbyDailyBadge");
+        const tag = document.getElementById("lobbyDailyTag");
+        if (badge) {
+          badge.classList.remove("is-done", "is-fail");
+          if (t.completed) {
+            badge.textContent = `${t.correctCount}/9 ✓`;
+            badge.classList.add(t.correctCount >= 7 ? "is-done" : "is-fail");
+          } else {
+            const filled = t.board.filter(Boolean).length;
+            badge.textContent = filled > 0 ? `${filled}/9` : (data.streak > 0 ? `🔥 ${data.streak}` : "Bugün");
+          }
+        }
+        if (tag) {
+          tag.textContent = t.completed ? "Yarın 00:00 Yeni" : "9/9 · 11 Hak";
+        }
+        updateLiveTimersUI();
+        ensureTimer();
+      }
+
+      function ensureTimer() {
+        const scr = document.getElementById("scrDaily");
+        const needTimer = !!getActiveBoost() || (scr && scr.classList.contains("is-active"));
+        if (needTimer && !dailyTimerId) {
+          dailyTimerId = setInterval(() => {
+            const boost = getActiveBoost();
+            const isDailyOpen = scr && scr.classList.contains("is-active");
+            if (!boost && !isDailyOpen) {
+              clearInterval(dailyTimerId);
+              dailyTimerId = null;
+              updateLiveTimersUI();
+              return;
+            }
+            updateLiveTimersUI();
+          }, 1000);
+        }
+      }
+
+      function onOpen() {
+        ensureTodayState();
+        renderDailyUI();
+        ensureTimer();
+      }
+
+      window.addEventListener("load", () => {
+        syncLobbyUI();
+      });
+
+      return {
+        getTrDateKey,
+        generateDailyBoard,
+        onOpen,
+        openDailyPicker,
+        submitGuess,
+        openSolutions,
+        getUsedSet,
+        getHintsLeft,
+        getCellHints,
+        revealHint,
+        getActiveBoost,
+        hasActiveBoost,
+        syncLobbyUI,
+        reloadFromStorage
+      };
+    })();
+    window.FXDaily = FXDaily;
+
     /* FX_HINT_SYNC_V9 */
     // ===== #4 HINT LIMITS & PER-CELL HINT MEMORY (Synced with backup rules, ZERO backup visuals) =====
     function getHintsForMode(diffKey) {
@@ -10140,7 +11097,9 @@ try {
     function renderCellHintsInPicker(cellIdx) {
       const strip = document.getElementById("pickerHintStrip");
       if (!strip) return;
-      const list = (matchState.cellHints && matchState.cellHints[getCellHintKey(cellIdx)]) || [];
+      const list = (pickerState && pickerState.dailyMode && window.FXDaily)
+        ? window.FXDaily.getCellHints(cellIdx)
+        : ((matchState.cellHints && matchState.cellHints[getCellHintKey(cellIdx)]) || []);
       if (!list.length) {
         strip.innerHTML = "";
         strip.classList.remove("is-show");
@@ -10157,14 +11116,15 @@ try {
       const btn = document.getElementById("pickerHintBtn");
       const lbl = document.getElementById("pickerHintLabel");
       if (!btn || !lbl) return;
-      const cap = getHintsForMode(matchState.diffKey);
+      const isDaily = !!(pickerState && pickerState.dailyMode && window.FXDaily);
+      const cap = isDaily ? 1 : getHintsForMode(matchState.diffKey);
       if (cap <= 0) {
         btn.classList.add("is-hidden");
         btn.disabled = true;
         return;
       }
       btn.classList.remove("is-hidden");
-      const left = getCurrentHintsLeft();
+      const left = isDaily ? window.FXDaily.getHintsLeft() : getCurrentHintsLeft();
       lbl.textContent = `İpucu (${left})`;
       btn.disabled = left <= 0;
       btn.classList.toggle("is-used", left <= 0);
@@ -11541,7 +12501,21 @@ try {
       let delta = isOnlineMatch ? 5 : 0;
       let title = reason || "Berabere!";
       let color = "#fbbf24";
-      if (outcome === "win") { delta = isOnlineMatch ? 25 : 0; title = reason || "Kazandın!"; color = "#34d399"; Sound.win(); }
+      let dailyEloBonus = 0;
+      if (outcome === "win") {
+        if (isOnlineMatch) {
+          delta = 25;
+          if (window.FXDaily && typeof window.FXDaily.hasActiveBoost === "function" && window.FXDaily.hasActiveBoost("elo_10")) {
+            dailyEloBonus = 10;
+            delta += dailyEloBonus;
+          }
+        } else {
+          delta = 0;
+        }
+        title = reason || "Kazandın!";
+        color = "#34d399";
+        Sound.win();
+      }
       else if (outcome === "loss") { delta = isOnlineMatch ? -15 : 0; title = reason || "Kaybettin"; color = "#fb7185"; Sound.wrong(); }
       else { Sound.click(); }
 
@@ -11569,7 +12543,7 @@ try {
       const rOpV = document.getElementById("resOppNum"); if (rOpV) rOpV.textContent = op;
       const dEl = document.getElementById("resEloDelta");
       if (dEl) {
-        dEl.textContent = isOnlineMatch ? `${(delta > 0 ? "+" : "") + delta} ELO` : "0 ELO";
+        dEl.textContent = isOnlineMatch ? `${(delta > 0 ? "+" : "") + delta} ELO${dailyEloBonus ? " (⚡+10)" : ""}` : "0 ELO";
         dEl.style.color = isOnlineMatch ? color : "#94a3b8";
       }
       const rgEl = document.getElementById("resEloRange");
@@ -12033,6 +13007,11 @@ try {
 
     function closePicker() {
       const bd = document.getElementById("pickerBackdrop");
+      if (pickerState && pickerState.dailyMode) {
+        if (bd) bd.classList.remove("is-open");
+        pickerState.dailyMode = false;
+        return;
+      }
       if (bd && bd.classList.contains("is-open") && matchState.mode === "online") {
         OnlineP2P.send({ type: "search_focus", cell: null });
       }
@@ -12050,14 +13029,24 @@ try {
         list.innerHTML = `<div class="search-empty" style="padding:14px;">Eşleşen futbolcu yok.</div>`;
         return;
       }
+      const usedSet = (pickerState && pickerState.dailyMode && window.FXDaily) ? window.FXDaily.getUsedSet() : matchState.used;
       list.innerHTML = items.map(p => {
-        const used = matchState.used.has(p.idx);
+        const used = usedSet.has(p.idx);
         const sel = pickerState.selectedIdx === p.idx;
         return `<button type="button" class="picker-item ${sel ? "is-selected" : ""} ${used ? "is-used" : ""}" onclick="selectPickerPlayer(${p.idx})">${p.name}</button>`;
       }).join("");
     }
 
     function selectPickerPlayer(pIdx) {
+      if (pickerState && pickerState.dailyMode && window.FXDaily) {
+        if (window.FXDaily.getUsedSet().has(pIdx)) {
+          showToast("Bu futbolcu bugün zaten kullanıldı");
+          return;
+        }
+        pickerState.selectedIdx = pIdx;
+        window.FXDaily.submitGuess(pickerState.cellIdx, pIdx);
+        return;
+      }
       if (matchState.used.has(pIdx)) {
         showToast("Bu futbolcu bu maçta zaten kullanıldı");
         return;
@@ -12136,6 +13125,10 @@ try {
     }
 
     function revealPickerHint() {
+      if (pickerState && pickerState.dailyMode && window.FXDaily) {
+        window.FXDaily.revealHint(pickerState.cellIdx);
+        return;
+      }
       const isGolden = (pickerState.cellIdx === "golden");
       if (!isGolden && (typeof pickerState.cellIdx !== "number" || pickerState.cellIdx < 0)) return;
       if (matchState.diffKey === "expert" || getCurrentHintsLeft() <= 0) {
