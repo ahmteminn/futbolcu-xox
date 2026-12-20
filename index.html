@@ -1905,6 +1905,9 @@
     .icon-btn.is-muted {
       opacity: 0.45;
     }
+    .icon-btn.is-muted .sfx-wave {
+      display: none;
+    }
 
     /* Shared modal container */
     .modal-body {
@@ -4610,6 +4613,7 @@
     }
     /* FX_QUICK_MATCH_DRAWER_V68 */
     #scrQuickMatch .quick-vs-single {
+      position: relative;
       display: flex !important;
       justify-content: center;
       align-items: center;
@@ -4620,11 +4624,16 @@
       flex: 0 0 auto;
     }
     #scrQuickMatch .quick-form-badges {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
       align-items: flex-start;
       justify-content: center;
       gap: 6px;
-      margin: 10px auto 0;
+      margin: 0;
+      z-index: 3;
     }
     #scrQuickMatch .quick-form-badges .f-empty {
       background: rgba(15, 23, 42, 0.45);
@@ -4633,7 +4642,7 @@
     }
     #scrQuickMatch .quick-sheet-wrap {
       position: relative;
-      margin-top: 74px;
+      margin-top: 76px;
     }
     #scrQuickMatch .quick-search-drawer {
       position: absolute;
@@ -4741,8 +4750,10 @@
           </button>
           <button id="hudSfxBtn" class="icon-btn" title="Ses Efektleri" onclick="toggleSetting('sfx')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <polygon points="10 5 5 9 2 9 2 15 5 15 10 19 10 5"></polygon>
+              <path class="sfx-wave" d="M13.5 9.5a3.6 3.6 0 0 1 0 5"></path>
+              <path class="sfx-wave" d="M16.4 7.2a7 7 0 0 1 0 9.6"></path>
+              <path class="sfx-wave" d="M19.3 4.9a10.4 10.4 0 0 1 0 14.2"></path>
             </svg>
           </button>
           <button id="hudMusicBtn" class="icon-btn" title="Müzik" onclick="toggleSetting('music')">
@@ -4780,8 +4791,8 @@
         <div class="mode-grid">
           <button class="mode-card" onclick="go('online')">
             <div>
-              <div class="mode-card-title">Oda Kur</div>
-              <span class="mode-card-tag">Arkadaşınla Oyna!</span>
+              <div class="mode-card-title">Arkadaşınla Oyna</div>
+              <span class="mode-card-tag">Oda Kur</span>
             </div>
             <svg class="mode-card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"></circle>
@@ -5106,9 +5117,8 @@
               </div>
             </div>
           </div>
+          <div id="quickFormBadges" class="form-badges quick-form-badges" aria-label="Son 5 maç"></div>
         </div>
-
-        <div id="quickFormBadges" class="form-badges quick-form-badges" aria-label="Son 5 maç"></div>
 
         <div class="quick-sheet-wrap">
           <div id="quickSearchDrawer" class="quick-search-drawer" aria-live="polite">
@@ -5480,8 +5490,10 @@
         <div style="display:flex;align-items:center;gap:6px;">
           <button id="matchSfxBtn" class="icon-btn" title="Ses Efektleri" onclick="toggleSetting('sfx')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <polygon points="10 5 5 9 2 9 2 15 5 15 10 19 10 5"></polygon>
+              <path class="sfx-wave" d="M13.5 9.5a3.6 3.6 0 0 1 0 5"></path>
+              <path class="sfx-wave" d="M16.4 7.2a7 7 0 0 1 0 9.6"></path>
+              <path class="sfx-wave" d="M19.3 4.9a10.4 10.4 0 0 1 0 14.2"></path>
             </svg>
           </button>
           <button id="matchMusicBtn" class="icon-btn" title="Müzik" onclick="toggleSetting('music')">
