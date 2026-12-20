@@ -15,6 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
       --ink-0: #0b0d14;
@@ -5754,7 +5757,7 @@
 
           <div id="editAccountSection" class="fx-auth-panel">
             <div class="fx-auth-title">İlerlemeni Buluta Kaydet</div>
-            <div class="fx-auth-sub">Misafir ilerlemeni kaybetmemek için hesabını Google Play veya Facebook ile bağla.</div>
+            <div class="fx-auth-sub">Misafir ilerlemeni kaybetmemek için hesabını Google ile bağla.</div>
 
             <div id="fxAuthStatusBox" class="fx-auth-status">
               <span class="fx-auth-dot" aria-hidden="true"></span>
@@ -5767,11 +5770,11 @@
             <div id="fxAuthGuestActions" style="display:flex;flex-direction:column;gap:10px;">
               <button type="button" class="fx-auth-btn fx-auth-btn-gplay" onclick="FXAccount.linkProvider('google_play')">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.87v16.26c0 .89.98 1.43 1.73.96l13.38-8.13a1.12 1.12 0 0 0 0-1.92L6.73 2.91C5.98 2.44 5 2.98 5 3.87z"/></svg>
-                <span>Google Play ile Bağla</span>
+                <span>Google ile Bağla</span>
               </button>
-              <button type="button" class="fx-auth-btn fx-auth-btn-fb" onclick="FXAccount.linkProvider('facebook')">
+              <button type="button" class="fx-auth-btn fx-auth-btn-fb" style="opacity:0.55;" onclick="FXAccount.linkProvider('facebook')">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.24-1.46 1.49-1.46H16.5V4.46c-.26-.04-1.17-.11-2.22-.11-2.2 0-3.7 1.34-3.7 3.8v2.35H8.1v3h2.48V21h2.92z"/></svg>
-                <span>Facebook ile Bağla</span>
+                <span>Facebook ile Bağla (Yakında)</span>
               </button>
               <button type="button" class="fx-auth-switch-link" onclick="FXAccount.openSwitchModal()">Kayıtlı hesabın mı var? Giriş Yap</button>
               <div class="fx-auth-notes">
@@ -6745,10 +6748,21 @@ try {
       if (isAcc && window.FXAccount) window.FXAccount.renderUI();
     }
 
-    /* FX_CLOUD_AUTH_V54 — Silent Auto-Guest + Passwordless OAuth (Google Play & Facebook) + Firebase/Firestore Ready Bridge */
+    /* FX_CLOUD_AUTH_V80 — Live Firebase Google Auth + Cloud Firestore (fx_players/{uid}) */
+    window.FX_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyClWtBnu__IIeSMe-QhJa-JY3RqR_bznsU",
+      authDomain: "futbolcu-xox.firebaseapp.com",
+      projectId: "futbolcu-xox",
+      storageBucket: "futbolcu-xox.firebasestorage.app",
+      messagingSenderId: "1037772611569",
+      appId: "1:1037772611569:web:249c49faf11587b7aaae50",
+      measurementId: "G-2LCM7H5HT8"
+    };
+
     const FXAccount = (() => {
       const AUTH_KEY = "fx_auth_account_v1";
       const VAULT_KEY = "fx_cloud_vault_v1";
+      const REDIRECT_FLAG_KEY = "fx_oauth_redirect_v1";
       const DATA_KEYS = [
         "fx_player",
         "fx_settings",
@@ -6759,10 +6773,27 @@ try {
         "fxox_player_id"
       ];
 
+      let firebaseReady = false;
+      let authListenerAttached = false;
+      let authBusy = false;
+      let handledAuthUid = null;
+
       function randDigits(n) {
         let s = "";
         for (let i = 0; i < n; i++) s += Math.floor(Math.random() * 10);
         return s;
+      }
+
+      function makeGuestState() {
+        const gid = randDigits(6);
+        return {
+          mode: "guest",
+          uid: "guest_" + gid,
+          guestCode: gid,
+          email: "",
+          providers: [],
+          lastSyncTs: null
+        };
       }
 
       function loadState() {
@@ -6770,14 +6801,7 @@ try {
           const raw = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
           if (raw && raw.uid) return raw;
         } catch (e) {}
-        const gid = randDigits(6);
-        const fresh = {
-          mode: "guest",
-          uid: "guest_" + gid,
-          guestCode: gid,
-          providers: [],
-          lastSyncTs: null
-        };
+        const fresh = makeGuestState();
         try { localStorage.setItem(AUTH_KEY, JSON.stringify(fresh)); } catch (e) {}
         return fresh;
       }
@@ -6797,6 +6821,33 @@ try {
         try { localStorage.setItem(VAULT_KEY, JSON.stringify(v)); } catch (e) {}
       }
 
+      function toast(msg) {
+        if (typeof showToast === "function") showToast(msg);
+      }
+
+      function ensureFirebaseReady() {
+        if (firebaseReady && window.firebase && window.firebase.apps && window.firebase.apps.length) {
+          return true;
+        }
+        try {
+          if (!window.FX_FIREBASE_CONFIG || !window.firebase || !window.firebase.auth || !window.firebase.firestore) {
+            return false;
+          }
+          if (!window.firebase.apps || !window.firebase.apps.length) {
+            window.firebase.initializeApp(window.FX_FIREBASE_CONFIG);
+          }
+          const auth = window.firebase.auth();
+          if (window.firebase.auth.Auth && window.firebase.auth.Auth.Persistence) {
+            auth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+          }
+          firebaseReady = true;
+          return true;
+        } catch (e) {
+          console.warn("[FXAccount] Firebase init failed:", e);
+          return false;
+        }
+      }
+
       function collectSnapshot() {
         const snap = { savedAt: Date.now(), data: {} };
         DATA_KEYS.forEach(k => {
@@ -6812,7 +6863,9 @@ try {
         if (!snap || !snap.data) return;
         DATA_KEYS.forEach(k => {
           try {
-            if (snap.data[k] !== undefined) localStorage.setItem(k, snap.data[k]);
+            if (snap.data[k] !== undefined && snap.data[k] !== null) {
+              localStorage.setItem(k, String(snap.data[k]));
+            }
           } catch (e) {}
         });
         try {
@@ -6821,12 +6874,76 @@ try {
             playerState = Object.assign({ name: "Oyuncu", avatarId: "kit_fb", cardSkinId: "stadium", cardFrameId: "classic" }, savedP);
           }
         } catch (e) {}
+        try {
+          const savedS = JSON.parse(localStorage.getItem("fx_settings") || "null");
+          if (savedS && typeof savedS === "object") {
+            appSettings = Object.assign({ sfx: true, music: true, haptic: true }, savedS);
+            if (typeof syncSettingsUI === "function") syncSettingsUI();
+            if (typeof Music !== "undefined" && Music && typeof Music.setEnabled === "function") {
+              Music.setEnabled(appSettings.music);
+            }
+          }
+        } catch (e) {}
+        try {
+          const svElo = parseInt(localStorage.getItem("fxox_elo") || "0", 10);
+          if (Number.isFinite(svElo) && svElo >= 0) myElo = svElo;
+        } catch (e) {}
+        try {
+          const svL = parseInt(localStorage.getItem("fxox_level") || "1", 10);
+          if (Number.isFinite(svL) && svL >= 1) playerLevel = svL;
+        } catch (e) {}
+        try {
+          const svM = parseInt(localStorage.getItem("fxox_level_matches") || "0", 10);
+          if (Number.isFinite(svM) && svM >= 0) levelMatches = svM;
+        } catch (e) {}
+        try {
+          const svH = JSON.parse(localStorage.getItem("fxox_match_history_v1") || "[]");
+          if (Array.isArray(svH)) fxMatchHistory = svH;
+        } catch (e) {}
+        try {
+          const svPid = (localStorage.getItem("fxox_player_id") || "").trim();
+          if (svPid) playerId = svPid;
+        } catch (e) {}
+        try {
+          if (typeof getMyEloArenaKey === "function") activeArenaKey = getMyEloArenaKey();
+        } catch (e) {}
         if (typeof syncPlayerUI === "function") syncPlayerUI();
         if (typeof syncPlayerBannersMeta === "function") syncPlayerBannersMeta();
+        if (typeof syncEloUI === "function") syncEloUI();
+        if (typeof renderProfileProgression === "function") renderProfileProgression();
+        if (typeof renderArenas === "function") renderArenas();
+      }
+
+      function progressMetrics(snap) {
+        const d = (snap && snap.data) || {};
+        const elo = Math.max(0, parseInt(d.fxox_elo || "0", 10) || 0);
+        const lvl = Math.max(1, parseInt(d.fxox_level || "1", 10) || 1);
+        const lvlM = Math.max(0, parseInt(d.fxox_level_matches || "0", 10) || 0);
+        let histLen = 0;
+        try {
+          const arr = JSON.parse(d.fxox_match_history_v1 || "[]");
+          if (Array.isArray(arr)) histLen = arr.length;
+        } catch (e) {}
+        const reqFn = typeof getMatchesRequiredForLevel === "function"
+          ? getMatchesRequiredForLevel
+          : (l => l === 1 ? 5 : l === 2 ? 12 : l === 3 ? 18 : l === 4 ? 25 : 25 + (l - 4) * 10);
+        let totalMatches = lvlM;
+        for (let i = 1; i < lvl; i++) totalMatches += reqFn(i);
+        if (histLen > totalMatches) totalMatches = histLen;
+        return { elo, totalMatches };
+      }
+
+      function shouldPreferCloud(localSnap, cloudSnap) {
+        if (!cloudSnap || !cloudSnap.data) return false;
+        const l = progressMetrics(localSnap);
+        const c = progressMetrics(cloudSnap);
+        if (c.elo !== l.elo) return c.elo > l.elo;
+        if (c.totalMatches !== l.totalMatches) return c.totalMatches > l.totalMatches;
+        return (Number(cloudSnap.savedAt) || 0) > (Number(localSnap && localSnap.savedAt) || 0);
       }
 
       function providerLabel(p) {
-        return p === "google_play" ? "Google Play" : "Facebook";
+        return p === "google_play" ? "Google" : "Facebook";
       }
 
       function formatSyncTime(ts) {
@@ -6840,68 +6957,134 @@ try {
       }
 
       async function pushCloudIfConfigured(uid, snap) {
-        // Plug-and-play Firestore bridge when window.FX_FIREBASE_CONFIG & firebase.firestore are present
+        if (!uid || !ensureFirebaseReady()) return false;
         try {
-          if (window.FX_FIREBASE_CONFIG && window.firebase && window.firebase.firestore) {
-            await window.firebase.firestore().collection("fx_players").doc(uid).set(snap, { merge: true });
-            return true;
-          }
-        } catch (e) {}
-        return false;
+          const user = window.firebase.auth().currentUser;
+          if (!user || user.uid !== uid) return false;
+          await window.firebase.firestore().collection("fx_players").doc(uid).set(snap, { merge: true });
+          return true;
+        } catch (e) {
+          console.warn("[FXAccount] Cloud push failed:", e);
+          return false;
+        }
       }
 
       async function pullCloudIfConfigured(uid) {
+        if (!uid || !ensureFirebaseReady()) return null;
         try {
-          if (window.FX_FIREBASE_CONFIG && window.firebase && window.firebase.firestore) {
-            const doc = await window.firebase.firestore().collection("fx_players").doc(uid).get();
-            if (doc && doc.exists) return doc.data();
-          }
-        } catch (e) {}
-        return null;
+          const user = window.firebase.auth().currentUser;
+          if (!user || user.uid !== uid) return null;
+          const doc = await window.firebase.firestore().collection("fx_players").doc(uid).get();
+          if (doc && doc.exists) return { exists: true, data: doc.data() };
+          return { exists: false, data: null };
+        } catch (e) {
+          console.warn("[FXAccount] Cloud pull failed:", e);
+          return null;
+        }
       }
 
-      async function runNativeOrFirebaseOAuth(provider) {
-        // 1. Native Capacitor Google Play Games plugin if installed
+      async function runGoogleOAuth(provider) {
+        if (provider === "facebook") {
+          toast("Facebook girişi yakında eklenecek");
+          return null;
+        }
+        if (!ensureFirebaseReady()) {
+          toast("Bulut bağlantısı yükleniyor veya internet yok, birazdan tekrar dene");
+          return null;
+        }
+        const auth = window.firebase.auth();
+        const prov = new window.firebase.auth.GoogleAuthProvider();
+        prov.setCustomParameters({ prompt: "select_account" });
         try {
-          if (provider === "google_play" && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.GooglePlayGames) {
-            const res = await window.Capacitor.Plugins.GooglePlayGames.signIn();
-            if (res && (res.playerId || res.id)) return { uid: "gplay_" + (res.playerId || res.id) };
+          const cred = await auth.signInWithPopup(prov);
+          if (cred && cred.user && cred.user.uid) return { user: cred.user };
+          return null;
+        } catch (err) {
+          const code = (err && err.code) || "";
+          if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+            toast("Giriş iptal edildi");
+            return null;
           }
-        } catch (e) {}
-        // 2. Firebase Web Auth OAuth popup when window.FX_FIREBASE_CONFIG is active
-        try {
-          if (window.FX_FIREBASE_CONFIG && window.firebase && window.firebase.auth) {
-            const auth = window.firebase.auth();
-            const prov = provider === "google_play"
-              ? new window.firebase.auth.GoogleAuthProvider()
-              : new window.firebase.auth.FacebookAuthProvider();
-            const cred = await auth.signInWithPopup(prov);
-            if (cred && cred.user && cred.user.uid) return { uid: cred.user.uid };
+          if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+            try {
+              sessionStorage.setItem(REDIRECT_FLAG_KEY, "1");
+              await auth.signInWithRedirect(prov);
+              return { redirected: true };
+            } catch (rErr) {
+              console.warn("[FXAccount] Redirect sign-in failed:", rErr);
+              toast("Giriş penceresi açılamadı, lütfen tekrar dene");
+              return null;
+            }
           }
-        } catch (e) {}
-        // 3. Instant offline/local OAuth vault fallback so linking works immediately
-        return { uid: provider + "_local_" + state.guestCode };
+          if (code === "auth/network-request-failed") {
+            toast("İnternet bağlantısı yok, Google girişi yapılamadı");
+            return null;
+          }
+          if (code === "auth/unauthorized-domain") {
+            toast("Bu alan adı Firebase girişine yetkili değil");
+            return null;
+          }
+          console.warn("[FXAccount] OAuth error:", err);
+          toast("Google girişi tamamlanamadı, lütfen tekrar dene");
+          return null;
+        }
+      }
+
+      async function completeGoogleLogin(user, showSuccessToast) {
+        if (!user || !user.uid) return;
+        const localSnap = collectSnapshot();
+        const cloudRes = await pullCloudIfConfigured(user.uid);
+        let usedCloud = false;
+        let synced = false;
+
+        if (cloudRes && cloudRes.exists && cloudRes.data) {
+          if (shouldPreferCloud(localSnap, cloudRes.data)) {
+            applySnapshot(cloudRes.data);
+            usedCloud = true;
+            synced = true;
+          } else {
+            synced = await pushCloudIfConfigured(user.uid, localSnap);
+          }
+        } else if (cloudRes && !cloudRes.exists) {
+          synced = await pushCloudIfConfigured(user.uid, localSnap);
+        }
+
+        const latestSnap = collectSnapshot();
+        const vault = loadVault();
+        vault.google_play = { uid: user.uid, providers: ["google_play"], snap: latestSnap };
+        saveVault(vault);
+
+        state.mode = "linked";
+        state.uid = user.uid;
+        state.email = user.email || "";
+        state.providers = ["google_play"];
+        if (synced || usedCloud) state.lastSyncTs = Date.now();
+        handledAuthUid = user.uid;
+        saveState();
+        closeSwitchModal();
+        renderUI();
+
+        if (showSuccessToast) {
+          if (usedCloud) toast("Google hesabındaki daha yüksek ilerleme yüklendi");
+          else if (synced) toast("Google bağlandı ve ilerlemen buluta yedeklendi");
+          else toast("Google hesabına bağlandı (çevrimdışı, sonra yedeklenecek)");
+        }
       }
 
       async function linkProvider(provider) {
-        const res = await runNativeOrFirebaseOAuth(provider);
-        if (!state.providers.includes(provider)) state.providers.push(provider);
-        state.mode = "linked";
-        if (state.uid.startsWith("guest_")) state.uid = res.uid;
-        const snap = collectSnapshot();
-        const vault = loadVault();
-        vault[provider] = { uid: state.uid, providers: state.providers.slice(), snap };
-        saveVault(vault);
-        await pushCloudIfConfigured(state.uid, snap);
-        state.lastSyncTs = Date.now();
-        saveState();
-        renderUI();
-        if (typeof showToast === "function") showToast(`${providerLabel(provider)} bağlandı ve ilerlemen yedeklendi`);
+        if (authBusy) return;
+        authBusy = true;
+        try {
+          const res = await runGoogleOAuth(provider);
+          if (!res || res.redirected || !res.user) return;
+          await completeGoogleLogin(res.user, true);
+        } finally {
+          authBusy = false;
+        }
       }
 
       function linkSecondaryProvider() {
-        const next = state.providers.includes("google_play") ? "facebook" : "google_play";
-        linkProvider(next);
+        toast("Facebook girişi yakında eklenecek");
       }
 
       async function syncNow(showMsg) {
@@ -6912,60 +7095,47 @@ try {
           vault[p] = { uid: state.uid, providers: state.providers.slice(), snap };
         });
         saveVault(vault);
-        await pushCloudIfConfigured(state.uid, snap);
-        state.lastSyncTs = Date.now();
-        saveState();
-        renderUI();
-        if (showMsg && typeof showToast === "function") showToast("İlerlemen buluta yedeklendi");
+
+        const ok = await pushCloudIfConfigured(state.uid, snap);
+        if (ok) {
+          state.lastSyncTs = Date.now();
+          saveState();
+          renderUI();
+          if (showMsg) toast("İlerlemen buluta yedeklendi");
+        } else {
+          renderUI();
+          if (showMsg) {
+            if (!ensureFirebaseReady() || !window.firebase.auth().currentUser) {
+              toast("Yedekleme için Google oturumunu yenilemen gerekiyor");
+            } else {
+              toast("Bulut yedekleme şu an başarısız oldu, internetini kontrol et");
+            }
+          }
+        }
       }
 
       async function signInProvider(provider) {
-        const res = await runNativeOrFirebaseOAuth(provider);
-        const vault = loadVault();
-        const cloudSnap = await pullCloudIfConfigured(res.uid);
-        const entry = vault[provider];
-        if (cloudSnap) {
-          applySnapshot(cloudSnap);
-          state.mode = "linked";
-          state.uid = res.uid;
-          state.providers = [provider];
-          state.lastSyncTs = Date.now();
-          saveState();
-          closeSwitchModal();
-          renderUI();
-          if (typeof showToast === "function") showToast(`${providerLabel(provider)} hesabın yüklendi`);
-          return;
+        if (authBusy) return;
+        authBusy = true;
+        try {
+          const res = await runGoogleOAuth(provider);
+          if (!res || res.redirected || !res.user) return;
+          await completeGoogleLogin(res.user, true);
+        } finally {
+          authBusy = false;
         }
-        if (entry && entry.snap) {
-          applySnapshot(entry.snap);
-          state.mode = "linked";
-          state.uid = entry.uid || res.uid;
-          state.providers = Array.isArray(entry.providers) && entry.providers.length ? entry.providers : [provider];
-          state.lastSyncTs = entry.snap.savedAt || Date.now();
-          saveState();
-          closeSwitchModal();
-          renderUI();
-          if (typeof showToast === "function") showToast(`${providerLabel(provider)} hesabın geri yüklendi`);
-          return;
-        }
-        // No prior backup found for this provider -> link current progress cleanly
-        closeSwitchModal();
-        await linkProvider(provider);
       }
 
       function signOutToGuest() {
-        const gid = randDigits(6);
-        state = {
-          mode: "guest",
-          uid: "guest_" + gid,
-          guestCode: gid,
-          providers: [],
-          lastSyncTs: null
-        };
+        if (ensureFirebaseReady()) {
+          window.firebase.auth().signOut().catch(() => {});
+        }
+        handledAuthUid = null;
+        state = makeGuestState();
         saveState();
         closeSwitchModal();
         renderUI();
-        if (typeof showToast === "function") showToast("Misafir hesabına geçildi");
+        toast("Misafir hesabına geçildi");
       }
 
       function openSwitchModal() {
@@ -6987,26 +7157,17 @@ try {
         const guestBox = document.getElementById("fxAuthGuestActions");
         const linkedBox = document.getElementById("fxAuthLinkedActions");
         const secBtn = document.getElementById("fxAuthSecondaryBtn");
-        const secLbl = document.getElementById("fxAuthSecondaryLbl");
         if (!box || !title || !desc) return;
 
         if (state.mode === "linked" && state.providers.length) {
           box.classList.add("is-linked");
           const labels = state.providers.map(providerLabel).join(" + ");
           title.textContent = `${labels} Bağlı`;
-          desc.textContent = `Bulut yedekleme aktif • Son yedekleme: ${formatSyncTime(state.lastSyncTs)}`;
+          const mailPart = state.email ? `${state.email} • ` : "";
+          desc.textContent = `${mailPart}Bulut yedekleme aktif • Son yedekleme: ${formatSyncTime(state.lastSyncTs)}`;
           if (guestBox) guestBox.style.display = "none";
           if (linkedBox) linkedBox.style.display = "flex";
-          if (secBtn && secLbl) {
-            if (state.providers.length >= 2) {
-              secBtn.style.display = "none";
-            } else {
-              secBtn.style.display = "flex";
-              const missingFb = !state.providers.includes("facebook");
-              secBtn.className = "fx-auth-btn " + (missingFb ? "fx-auth-btn-fb-soft" : "fx-auth-btn-gplay-soft");
-              secLbl.textContent = missingFb ? "Facebook da Bağla (İsteğe bağlı)" : "Google Play de Bağla (İsteğe bağlı)";
-            }
-          }
+          if (secBtn) secBtn.style.display = "none";
         } else {
           box.classList.remove("is-linked");
           title.textContent = `Misafir Hesabı (Yedeksiz)`;
@@ -7015,6 +7176,52 @@ try {
           if (linkedBox) linkedBox.style.display = "none";
         }
       }
+
+      function initCloudAuthLifecycle() {
+        if (authListenerAttached) return;
+        if (!ensureFirebaseReady()) return;
+        authListenerAttached = true;
+        const auth = window.firebase.auth();
+
+        let fromRedirect = false;
+        try {
+          if (sessionStorage.getItem(REDIRECT_FLAG_KEY) === "1") {
+            fromRedirect = true;
+            sessionStorage.removeItem(REDIRECT_FLAG_KEY);
+          }
+        } catch (e) {}
+
+        auth.getRedirectResult().then(res => {
+          if (res && res.user && res.user.uid && handledAuthUid !== res.user.uid) {
+            return completeGoogleLogin(res.user, fromRedirect);
+          }
+        }).catch(err => {
+          console.warn("[FXAccount] getRedirectResult failed:", err);
+          if (fromRedirect) toast("Google girişi tamamlanamadı, lütfen tekrar dene");
+        });
+
+        auth.onAuthStateChanged(user => {
+          if (user && user.uid) {
+            if (handledAuthUid === user.uid || authBusy) return;
+            completeGoogleLogin(user, false);
+          } else {
+            handledAuthUid = null;
+            if (state && typeof state.uid === "string" && state.uid.includes("_local_")) {
+              state = makeGuestState();
+              saveState();
+              renderUI();
+            }
+          }
+        });
+      }
+
+      window.addEventListener("load", initCloudAuthLifecycle);
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          const bd = document.getElementById("fxAuthLoginBackdrop");
+          if (bd && bd.classList.contains("is-open")) closeSwitchModal();
+        }
+      });
 
       return {
         getState: () => state,
@@ -7219,6 +7426,7 @@ try {
     function toggleSetting(key) {
       appSettings[key] = !appSettings[key];
       try { localStorage.setItem("fx_settings", JSON.stringify(appSettings)); } catch (e) {}
+      if (window.FXAccount) window.FXAccount.syncNow(false);
       syncSettingsUI();
       const labels = { sfx: "Ses efektleri", music: "Müzik", haptic: "Titreşim" };
       if (key === "music" && typeof Music !== "undefined") Music.setEnabled(appSettings.music);
@@ -9835,6 +10043,7 @@ try {
         matchState.mode === "online" ? "👤" : "🤖"
       );
       syncEloUI();
+      if (window.FXAccount) window.FXAccount.syncNow(false);
 
       document.getElementById("resTitle").textContent = title;
       const rSub = document.getElementById("resSub");
@@ -10820,14 +11029,14 @@ try {
   <div id="fxAuthLoginBackdrop" class="fx-auth-backdrop" onclick="if(event.target===this) FXAccount.closeSwitchModal()">
     <div class="fx-auth-modal" role="dialog" aria-modal="true" aria-label="Kayıtlı Hesaba Giriş Yap">
       <div class="fx-auth-title">Kayıtlı Hesaba Giriş Yap</div>
-      <div class="fx-auth-sub">Daha önce bağladığın platformu seç; buluttaki ilerlemen anında yüklensin.</div>
+      <div class="fx-auth-sub">Google hesabınla giriş yap; buluttaki ilerlemen anında yüklensin.</div>
       <button type="button" class="fx-auth-btn fx-auth-btn-gplay" onclick="FXAccount.signInProvider('google_play')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.87v16.26c0 .89.98 1.43 1.73.96l13.38-8.13a1.12 1.12 0 0 0 0-1.92L6.73 2.91C5.98 2.44 5 2.98 5 3.87z"/></svg>
-        <span>Google Play ile Devam Et</span>
+        <span>Google ile Devam Et</span>
       </button>
-      <button type="button" class="fx-auth-btn fx-auth-btn-fb" onclick="FXAccount.signInProvider('facebook')">
+      <button type="button" class="fx-auth-btn fx-auth-btn-fb" style="opacity:0.55;" onclick="FXAccount.signInProvider('facebook')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.24-1.46 1.49-1.46H16.5V4.46c-.26-.04-1.17-.11-2.22-.11-2.2 0-3.7 1.34-3.7 3.8v2.35H8.1v3h2.48V21h2.92z"/></svg>
-        <span>Facebook ile Devam Et</span>
+        <span>Facebook ile Devam Et (Yakında)</span>
       </button>
       <button id="fxAuthLogoutGuestBtn" type="button" class="fx-auth-btn fx-auth-btn-danger" style="display:none;" onclick="FXAccount.signOutToGuest()">Çıkış Yap (Misafir Hesabına Geç)</button>
       <div class="fx-auth-modal-note">
