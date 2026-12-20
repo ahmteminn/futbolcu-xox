@@ -8467,10 +8467,11 @@ try {
         if (matchState.mode !== "online") return;
         if (matchState.isBackfillBot || state.isBackfillBot) return;
         state.oppLastSeen = Date.now();
+        if (state.connected && navigator.onLine && !document.hidden) api.send({ type: "hb" });
         state.hbInterval = setInterval(() => {
           if (matchState.mode !== "online" || matchState.over) { clearDisconnectTimers(); return; }
-          if (state.connected && navigator.onLine && !document.hidden) send({ type: "hb" });
-          if (state.oppLastSeen > 0 && !state.oppDisc && Date.now() - state.oppLastSeen > 4500) {
+          if (state.connected && navigator.onLine && !document.hidden) api.send({ type: "hb" });
+          if (state.oppLastSeen > 0 && !state.oppDisc && Date.now() - state.oppLastSeen > 8000) {
             markOppDisconnected();
           }
         }, 1500);
@@ -8500,7 +8501,7 @@ try {
       function forfeitDueToDisconnect(who) {
         if (matchState.over) return;
         clearDisconnectTimers();
-        if (state.connected) send({ type: "disconnect_forfeit", loser: who });
+        if (state.connected && who !== "opp") api.send({ type: "disconnect_forfeit", loser: who });
         finishMatch(who === "opp" ? "win" : "loss", who === "opp" ? "Rakip ayrıldı" : "Bağlantı kesildi");
       }
 
@@ -8843,7 +8844,7 @@ try {
       function triggerRematchVote() {
         if (!state.connected || !state.rematch.active || state.rematch.myVoted) return;
         state.rematch.myVoted = true;
-        send({ type: "rematch_vote" });
+        api.send({ type: "rematch_vote" });
         updateRematchBtnUI();
         if (state.rematch.myVoted && state.rematch.oppVoted && state.role === "host") {
           startOnlineHostMatch(true);
@@ -8860,7 +8861,8 @@ try {
         btn.textContent = `Rövanş (${cnt}/2)`;
       }
 
-      return { state, genCode, createRoom, joinRoom, send, cleanup, startHeartbeat, clearDisconnectTimers, startRematchOffer, triggerRematchVote, updateRematchBtnUI, handleMsg: handleData };
+      const api = { state, genCode, createRoom, joinRoom, send, cleanup, startHeartbeat, clearDisconnectTimers, startRematchOffer, triggerRematchVote, updateRematchBtnUI, handleMsg: handleData };
+      return api;
     })();
 
     function ensureOnlineCodeReady() {
@@ -11696,12 +11698,15 @@ try {
             OnlineP2P.state.role = "host";
             OnlineP2P.state.roomCode = msg.code;
             OnlineP2P.state.connected = false;
+            OnlineP2P.state.isQuickMatch = false;
+            OnlineP2P.state.isBackfillBot = false;
             const cText = document.getElementById("onlineRoomCodeText");
             const cBox = document.getElementById("onlineRoomCodeBox");
             if (cText) cText.textContent = msg.code;
             if (cBox) cBox.style.display = "flex";
             const note = document.getElementById("onlineStatusNote");
             if (note) note.textContent = `Oda hazır (${msg.code}) — Arkadaşının katılması bekleniyor...`;
+            if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI();
           } else if (msg.type === "room_error") {
             const note = document.getElementById("onlineStatusNote");
             if (note) note.textContent = msg.message || "Oda hatası";
@@ -11736,7 +11741,7 @@ try {
             if (msg.isBackfillBot && opp.name && typeof addSeenBackfillBot === "function") {
               addSeenBackfillBot(opp.name);
             }
-            if (typeof syncOnlineRoomUI === "function") syncOnlineRoomUI();
+            if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI();
             const qn = document.getElementById("quickQueueLiveNote");
             if (qn) { qn.textContent = ""; qn.style.display = "none"; }
             const qcta = document.getElementById("quickCtaLabel");
@@ -11753,8 +11758,7 @@ try {
                   ? `${OnlineP2P.state.oppName} odaya katıldı! Maçı başlatabilirsin.`
                   : `${OnlineP2P.state.oppName} odasına bağlandın! Başlatması bekleniyor...`;
               }
-              const cta = document.getElementById("onlineCtaLabel");
-              if (cta && msg.role === "host") cta.textContent = "MAÇI BAŞLAT";
+              if (typeof Sound !== "undefined" && typeof Sound.correct === "function") Sound.correct();
               if (typeof showToast === "function") showToast(`${OnlineP2P.state.oppName} bağlandı!`);
             }
           } else if (msg.type === "relay" && msg.payload) {
