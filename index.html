@@ -7310,16 +7310,6 @@ try {
       }
     } catch (e) { myElo = 0; }
 
-    function syncEloUI() {
-      const a = ARENAS.find(x => x.key === activeArenaKey) || ARENAS[2];
-      const _lh = document.getElementById("lobbyHudLeague"); if (_lh) _lh.textContent = `${a.code} ${myElo}`;
-      document.getElementById("lobbyLeagueText").textContent = `${a.name} · ${myElo} ELO`;
-      const myEloEl = document.getElementById("matchMyElo");
-      if (myEloEl) myEloEl.textContent = `${myElo} Elo`;
-      document.querySelectorAll(".js-elo-badge").forEach(el => el.textContent = el.classList.contains("fx-shield-elo") ? `${myElo}` : `${a.code} · ${myElo} ELO`);
-      document.querySelectorAll(".js-elo-short").forEach(el => el.textContent = `${a.code} ${myElo}`);
-    }
-
     // ===== 3x3 MATCH ENGINE (EXACT PORTED BACKUP DIFFICULTY & BOARD ALGORITHM) =====
     const POS_TR_MAP = { KL: "Kaleci", DF: "Defans", OS: "Orta Saha", FV: "Forvet" };
     const LEAGUE_META = {
@@ -8577,8 +8567,11 @@ try {
           return;
         }
         if (msg.type === "move_ok") {
+          if (!matchState || matchState.over) return;
           const p = REAL_PLAYERS[msg.pIdx];
           if (!p) return;
+          if (typeof msg.cellIdx !== "number" || msg.cellIdx < 0 || msg.cellIdx > 8 || matchState.board[msg.cellIdx]) return;
+          if (matchState.used && matchState.used.has(p.idx)) return;
           if (matchState.wrongTimeout) { clearTimeout(matchState.wrongTimeout); matchState.wrongTimeout = null; }
           matchState.wrongPreview = null;
           matchState.board[msg.cellIdx] = { owner: "opp", name: p.name, idx: p.idx };
@@ -8595,6 +8588,7 @@ try {
           return;
         }
         if (msg.type === "move_wrong") {
+          if (!matchState || matchState.over) return;
           const p = REAL_PLAYERS[msg.pIdx];
           if (!p) return;
           stopTurnTimer();
@@ -8613,6 +8607,7 @@ try {
           return;
         }
         if (msg.type === "timeout_turn") {
+          if (!matchState || matchState.over) return;
           stopTurnTimer();
           if (matchState.wrongTimeout) { clearTimeout(matchState.wrongTimeout); matchState.wrongTimeout = null; }
           matchState.wrongPreview = null;
@@ -9750,6 +9745,7 @@ try {
       matchState.outcome = outcome;
       stopTurnTimer();
       clearBotMoveTimer();
+      if (typeof clearBackfillBotTimers === "function") clearBackfillBotTimers(true);
       OnlineP2P.clearDisconnectTimers();
       clearTimeout(matchState.wrongTimeout);
       matchState.wrongPreview = null;
@@ -11071,6 +11067,7 @@ try {
       })();
       let editingIdx = -1;
       let pendingTarget = null;
+      let pinsIntervalId = null;
 
       const pinModal = document.getElementById("adminPinModal");
       const pinInput = document.getElementById("adminPinInput");
@@ -11111,7 +11108,10 @@ try {
           statusVal.textContent = devEnabled ? "Açık · Kapat" : "Kapalı ›";
           statusVal.classList.toggle("is-dev-on", devEnabled);
         }
-        if (!devEnabled) {
+        if (devEnabled) {
+          if (!pinsIntervalId) pinsIntervalId = setInterval(renderPins, 700);
+        } else {
+          if (pinsIntervalId) { clearInterval(pinsIntervalId); pinsIntervalId = null; }
           picking = false;
           document.body.classList.remove("nm-picking");
           if (hoverBox) hoverBox.style.display = "none";
@@ -11263,8 +11263,11 @@ try {
 
       function renderPins() {
         if (!pinsLayer) return;
+        if (!devEnabled || !notes.length) {
+          if (pinsLayer.childElementCount) pinsLayer.innerHTML = "";
+          return;
+        }
         pinsLayer.innerHTML = "";
-        if (!devEnabled || !notes.length) return;
         notes.forEach((n, idx) => {
           let el = null;
           try { el = document.querySelector(n.selector); } catch (e) {}
@@ -11469,9 +11472,8 @@ try {
         openEditor(-1, e.target);
       }, true);
 
-      window.addEventListener("scroll", renderPins, true);
-      window.addEventListener("resize", renderPins);
-      setInterval(renderPins, 700);
+      window.addEventListener("scroll", renderPins, { capture: true, passive: true });
+      window.addEventListener("resize", renderPins, { passive: true });
       syncDevModeUI();
     })();
   </script>
@@ -11504,6 +11506,7 @@ try {
       let ws = null;
       let wsConnected = false;
       let wsQueueActive = false;
+      let wsQuickConnecting = false;
         let quickDrawerInterval = null;
         let quickDrawerStartTs = 0;
 
@@ -11678,6 +11681,7 @@ try {
           return;
         }
         closeWsSocket(false);
+        let settled = false;
         try {
           ws = new WebSocket(url);
         } catch (e) {
@@ -11685,6 +11689,7 @@ try {
           return;
         }
         ws.onopen = () => {
+          settled = true;
           wsConnected = true;
           try { ws.send(JSON.stringify({ type: "hello", profile: getMyProfilePayload() })); } catch (e) {}
           if (onOpenCb) onOpenCb();
@@ -11715,6 +11720,7 @@ try {
             // Local wall-clock timer drives #quickSearchTimer smoothly without server jitter
           } else if (msg.type === "room_matched") {
             wsQueueActive = false;
+            wsQuickConnecting = false;
             if (typeof stopQuickDrawerTimer === "function") stopQuickDrawerTimer(false);
             const dt = document.getElementById("quickSearchDrawerTitle");
             if (dt && msg.isQuickMatch) dt.textContent = "Rakip bulundu!";
@@ -11769,11 +11775,36 @@ try {
         };
         ws.onerror = () => {
           wsConnected = false;
-          if (onErrCb) onErrCb("ws_error");
+          if (!settled && onErrCb) {
+            settled = true;
+            onErrCb("ws_error");
+          }
         };
         ws.onclose = () => {
+          const wasQueuing = wsQueueActive || wsQuickConnecting;
           wsConnected = false;
           wsQueueActive = false;
+          wsQuickConnecting = false;
+          if (wasQueuing) {
+            stopQuickDrawerTimer(true);
+            const qn = document.getElementById("quickQueueLiveNote");
+            const cta = document.getElementById("quickCtaLabel");
+            if (qn) { qn.textContent = "Sunucu bağlantısı kesildi. Tekrar dene."; qn.style.display = "block"; }
+            if (cta) cta.textContent = "RAKİP BUL";
+          }
+          if (typeof OnlineP2P !== "undefined" && OnlineP2P.state && OnlineP2P.state.connected && !OnlineP2P.state.isBackfillBot) {
+            OnlineP2P.state.connected = false;
+            if (typeof matchState !== "undefined" && matchState && matchState.mode === "online" && !matchState.over) {
+              if (typeof showToast === "function") showToast("Sunucu bağlantısı koptu!");
+            }
+            const note = document.getElementById("onlineStatusNote");
+            if (note) note.textContent = "Sunucu bağlantısı kesildi.";
+            if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI();
+          }
+          if (!settled && onErrCb) {
+            settled = true;
+            onErrCb("ws_closed");
+          }
         };
       }
 
@@ -11858,10 +11889,11 @@ try {
         };
 
         OnlineP2P.cancelQuickMatch = function(silent = false) {
-          stopQuickDrawerTimer(true);
-          if (!wsQueueActive) return;
+          const wasActive = wsQueueActive || wsQuickConnecting;
+          wsQuickConnecting = false;
           wsQueueActive = false;
-          if (ws && ws.readyState === 1) {
+          stopQuickDrawerTimer(true);
+          if (wasActive && ws && ws.readyState === 1) {
             try { ws.send(JSON.stringify({ type: "quick_match_cancel" })); } catch (e) {}
           }
           const qn = document.getElementById("quickQueueLiveNote");
@@ -11878,14 +11910,17 @@ try {
           }
           const qn = document.getElementById("quickQueueLiveNote");
           const cta = document.getElementById("quickCtaLabel");
-          if (wsQueueActive) {
+          if (wsQueueActive || wsQuickConnecting) {
             OnlineP2P.cancelQuickMatch(false);
             return;
           }
+          wsQuickConnecting = true;
           if (qn) { qn.textContent = ""; qn.style.display = "none"; }
           if (cta) cta.textContent = "ARAMAYI İPTAL ET";
           startQuickDrawerTimer();
           ensureWs(() => {
+            if (!wsQuickConnecting) return;
+            wsQuickConnecting = false;
             wsQueueActive = true;
             ws.send(JSON.stringify({
               type: "quick_match_join",
@@ -11896,6 +11931,7 @@ try {
               turnLimit: 30
             }));
           }, () => {
+            wsQuickConnecting = false;
             wsQueueActive = false;
             stopQuickDrawerTimer(true);
             if (qn) { qn.textContent = "Sunucuya bağlanılamadı. Adresi kontrol et."; qn.style.display = "block"; }
