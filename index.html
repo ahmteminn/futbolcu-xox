@@ -243,6 +243,14 @@
       color: var(--text-1);
       letter-spacing: -0.01em;
     }
+    .top-bar > .sub-header-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      white-space: nowrap;
+    }
 
     /* Frosted Smoked Glass Utility */
     .glass-card {
@@ -949,6 +957,9 @@
       border-radius: 99px;
       background: #34d399;
     }
+    .f-underline.f-w-line { background: #34d399; }
+    .f-underline.f-l-line { background: #fb7185; }
+    .f-underline.f-d-line { background: #fbbf24; }
     .history-list {
       display: flex;
       flex-direction: column;
@@ -1000,6 +1011,20 @@
       align-items: center;
       justify-content: center;
       font-size: 10px;
+    }
+    .mini-av.is-kit {
+      width: 20px;
+      height: 20px;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    .mini-av.is-kit img,
+    .mini-av.is-kit .fx-av-jersey {
+      width: 19px !important;
+      height: 19px !important;
+      object-fit: contain;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
     }
     .replay-btn {
       width: 30px;
@@ -4054,6 +4079,14 @@
       align-items: center;
       gap: 10px;
     }
+    #scrSocial .sub-body {
+      padding: 12px 26px max(28px, env(safe-area-inset-bottom));
+      max-width: 396px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
     .social-hero {
       border-radius: 22px;
       padding: 20px 18px;
@@ -4292,9 +4325,18 @@
       width: 100% !important;
       height: 100% !important;
     }
+    #profileAvatarBox {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
     #profileAvatarBox .fx-av-jersey {
-      width: 82%;
-      height: 82%;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
     }
     .av-option:has(svg.fx-av-full) {
       padding: 0;
@@ -4577,9 +4619,21 @@
       width: min(46%, 172px);
       flex: 0 0 auto;
     }
+    #scrQuickMatch .quick-form-badges {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px auto 0;
+    }
+    #scrQuickMatch .quick-form-badges .f-empty {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(148, 163, 184, 0.55);
+    }
     #scrQuickMatch .quick-sheet-wrap {
       position: relative;
-      margin-top: 76px;
+      margin-top: 74px;
     }
     #scrQuickMatch .quick-search-drawer {
       position: absolute;
@@ -4726,8 +4780,8 @@
         <div class="mode-grid">
           <button class="mode-card" onclick="go('online')">
             <div>
-              <div class="mode-card-title">Online Maç</div>
-              <span class="mode-card-tag">1v1 Çevrimiçi</span>
+              <div class="mode-card-title">Oda Kur</div>
+              <span class="mode-card-tag">Arkadaşınla Oyna!</span>
             </div>
             <svg class="mode-card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"></circle>
@@ -4739,7 +4793,7 @@
           <button class="mode-card" onclick="go('bot')">
             <div>
               <div class="mode-card-title">Bota Karşı</div>
-              <span class="mode-card-tag">Yapay Zeka</span>
+              <span class="mode-card-tag">Antrenman Yap</span>
             </div>
             <svg class="mode-card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="8" width="16" height="12" rx="3"></rect>
@@ -5053,6 +5107,8 @@
             </div>
           </div>
         </div>
+
+        <div id="quickFormBadges" class="form-badges quick-form-badges" aria-label="Son 5 maç"></div>
 
         <div class="quick-sheet-wrap">
           <div id="quickSearchDrawer" class="quick-search-drawer" aria-live="polite">
@@ -6287,8 +6343,14 @@ try {
       if (name !== "quick" && name !== "searching" && name !== "match" && typeof OnlineP2P !== "undefined" && typeof OnlineP2P.cancelQuickMatch === "function") {
         OnlineP2P.cancelQuickMatch(true);
       }
-      if (name === "online") { if (typeof ensureOnlineCodeReady === "function") ensureOnlineCodeReady(); if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI(); }
-      if (name === "quick") { if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI(); }
+      if (name === "online") {
+        if (typeof OnlineP2P !== "undefined" && OnlineP2P.state && (OnlineP2P.state.isQuickMatch || (typeof matchState !== "undefined" && matchState.over) || !OnlineP2P.state.roomCode)) {
+          OnlineP2P.cleanup();
+        }
+        if (typeof ensureOnlineCodeReady === "function") ensureOnlineCodeReady();
+        if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI();
+      }
+      if (name === "quick") { if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI(); if (typeof renderProfileProgression === "function") renderProfileProgression(); }
       activeArenaKey = getMyEloArenaKey();
       /* FX_MATCH_ARENA_BY_DIFF_V58 — Match & result screens use the room/bot difficulty stadium (or ELO stadium fallback) */
       if (name === "online" || name === "bot") {
@@ -6306,7 +6368,9 @@ try {
           ? diffArenaMap[matchState.diffKey]
           : activeArenaKey;
         animateArenaBackground(mKey, true);
-      } else if (name === "profile" || name === "social" || name === "editProfile" || name === "search" || name === "settings") {
+      } else if (name === "social") {
+        animateArenaBackground("el", true);
+      } else if (name === "profile" || name === "editProfile" || name === "search" || name === "settings") {
         animateArenaBackground(activeArenaKey, true);
       }
 
@@ -7936,19 +8000,25 @@ try {
       if (pCnt) pCnt.textContent = `${levelMatches}/${req}`;
       if (typeof syncPlayerBannersMeta === "function") syncPlayerBannersMeta();
 
-      const formEl = document.getElementById("profileFormBadges");
-      if (formEl) {
-        const recent5 = fxMatchHistory.slice(0, 5);
+      const recent5 = fxMatchHistory.slice(0, 5);
+      const buildFormBadgesHtml = (showPlaceholders) => {
         if (!recent5.length) {
-          formEl.innerHTML = `<span style="font-size:11px;color:#94a3b8;">Henüz maç yok</span>`;
-        } else {
-          formEl.innerHTML = recent5.map((m, idx) => {
-            const cls = m.outcome === "W" ? "f-w" : (m.outcome === "L" ? "f-l" : "f-d");
-            const txt = m.outcome === "W" ? "G" : (m.outcome === "L" ? "M" : "B");
-            return `<div class="f-badge-wrap"><div class="f-badge ${cls}">${txt}</div>${idx === 0 ? '<div class="f-underline"></div>' : ''}</div>`;
-          }).join("");
+          if (showPlaceholders) {
+            return Array.from({ length: 5 }, () => `<div class="f-badge-wrap"><div class="f-badge f-empty">–</div></div>`).join("");
+          }
+          return `<span style="font-size:11px;color:#94a3b8;">Henüz maç yok</span>`;
         }
-      }
+        return recent5.map((m, idx) => {
+          const cls = m.outcome === "W" ? "f-w" : (m.outcome === "L" ? "f-l" : "f-d");
+          const lineCls = m.outcome === "W" ? "f-w-line" : (m.outcome === "L" ? "f-l-line" : "f-d-line");
+          const txt = m.outcome === "W" ? "G" : (m.outcome === "L" ? "M" : "B");
+          return `<div class="f-badge-wrap"><div class="f-badge ${cls}">${txt}</div>${idx === 0 ? `<div class="f-underline ${lineCls}"></div>` : ''}</div>`;
+        }).join("");
+      };
+      const formEl = document.getElementById("profileFormBadges");
+      if (formEl) formEl.innerHTML = buildFormBadgesHtml(false);
+      const quickFormEl = document.getElementById("quickFormBadges");
+      if (quickFormEl) quickFormEl.innerHTML = buildFormBadgesHtml(true);
 
       const listEl = document.getElementById("profileHistoryList");
       if (listEl) {
@@ -7960,12 +8030,18 @@ try {
             const dStr = (m.eloDelta > 0 ? "+" : "") + (m.eloDelta || 0);
             const oppName = (m.opp && m.opp.name) ? m.opp.name : "Rakip";
             const oppAv = (m.opp && m.opp.avatar) ? m.opp.avatar : "🤖";
+            const oppAvId = (m.opp && m.opp.avatarId) ? m.opp.avatarId : null;
+            const useKit = !!(oppAvId || m.mode === "online" || oppAv === "👤");
+            const fallbackKitId = (typeof playerState !== "undefined" && playerState.avatarId) ? playerState.avatarId : "kit_fb";
+            const oppAvHtml = (useKit && typeof getAvatarMarkup === "function")
+              ? getAvatarMarkup(oppAvId || fallbackKitId)
+              : oppAv;
             const hasSnap = !!(m.snapshot && Array.isArray(m.snapshot.board));
             return `
               <div class="match-row">
                 <div class="match-row-players">
                   <div class="match-p-line">${m.myName || "Oyuncu"}</div>
-                  <div class="match-vs-line">vs <span class="mini-av">${oppAv}</span> ${oppName}</div>
+                  <div class="match-vs-line">vs <span class="mini-av${useKit ? ' is-kit' : ''}">${oppAvHtml}</span> ${oppName}</div>
                 </div>
                 <button class="replay-btn" title="Tekrarı Gör" ${hasSnap ? `onclick="openReplayModal(${idx})"` : 'disabled style="opacity:0.35;"'}>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -7991,7 +8067,11 @@ try {
         eloDelta: delta,
         myName: (typeof playerState !== "undefined" && playerState.name) ? playerState.name : "Oyuncu",
         mode: matchState.mode,
-        opp: { name: oppName, avatar: oppAv },
+        opp: {
+          name: oppName,
+          avatar: oppAv,
+          avatarId: (matchState.mode === "online" && typeof OnlineP2P !== "undefined" && OnlineP2P.state && OnlineP2P.state.oppAvatarId) ? OnlineP2P.state.oppAvatarId : null
+        },
         snapshot: {
           rowIds: matchState.rows.map(r => r.id),
           colIds: matchState.cols.map(c => c.id),
@@ -8802,8 +8882,8 @@ try {
       const ctaBtn = document.getElementById("onlinePrimaryBtn");
       const ctaLbl = document.getElementById("onlineCtaLabel");
 
-      const connected = !!(OnlineP2P && OnlineP2P.state && OnlineP2P.state.connected);
       const role = OnlineP2P && OnlineP2P.state ? OnlineP2P.state.role : null;
+      const connected = !!(OnlineP2P && OnlineP2P.state && OnlineP2P.state.connected && !OnlineP2P.state.isQuickMatch && (role === "host" || role === "guest") && OnlineP2P.state.roomCode);
 
       const syncOppPair = (card, bg, av, nm, el, sb) => {
         if (!card || !av || !nm || !el || !sb) return;
@@ -8828,6 +8908,7 @@ try {
           card.classList.remove("is-ready");
           card.style.setProperty("--elo-color", "#64748b");
           card.style.setProperty("--card-theme-color", "#64748b");
+          if (bg) bg.src = getCardSkinObj("stadium").img;
           av.classList.add("is-question");
           av.textContent = "?";
           nm.textContent = "Rakip Bekleniyor";
