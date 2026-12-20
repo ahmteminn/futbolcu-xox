@@ -5525,7 +5525,10 @@
             </div>
           </div>
 
-          <button id="btnResRematch" class="cta-primary" onclick="onResultRematchClick()">Rövanş</button>
+          <div id="resPrimaryPair" class="result-btn-pair" style="width:100%;">
+            <button id="btnResRematch" class="cta-primary" style="width:100%;max-width:none;" onclick="onResultRematchClick()">Rövanş</button>
+            <button id="btnResPlayAgain" class="cta-primary" style="width:100%;max-width:none;" onclick="onPlayAgainClick()">Tekrar Oyna</button>
+          </div>
 
           <div id="resBtnPairNormal" class="result-btn-pair">
             <button class="btn-ghost" onclick="go('match')">Tahtayı İncele</button>
@@ -8274,11 +8277,10 @@ try {
         if (matchState.mode !== "online") return;
         if (matchState.isBackfillBot || state.isBackfillBot) return;
         state.oppLastSeen = Date.now();
-        if (state.connected && navigator.onLine && !document.hidden) api.send({ type: "hb" });
         state.hbInterval = setInterval(() => {
           if (matchState.mode !== "online" || matchState.over) { clearDisconnectTimers(); return; }
-          if (state.connected && navigator.onLine && !document.hidden) api.send({ type: "hb" });
-          if (state.oppLastSeen > 0 && !state.oppDisc && Date.now() - state.oppLastSeen > 8000) {
+          if (state.connected && navigator.onLine && !document.hidden) send({ type: "hb" });
+          if (state.oppLastSeen > 0 && !state.oppDisc && Date.now() - state.oppLastSeen > 4500) {
             markOppDisconnected();
           }
         }, 1500);
@@ -8308,7 +8310,7 @@ try {
       function forfeitDueToDisconnect(who) {
         if (matchState.over) return;
         clearDisconnectTimers();
-        if (who !== "opp" && state.connected) api.send({ type: "disconnect_forfeit", loser: who });
+        if (state.connected) send({ type: "disconnect_forfeit", loser: who });
         finishMatch(who === "opp" ? "win" : "loss", who === "opp" ? "Rakip ayrıldı" : "Bağlantı kesildi");
       }
 
@@ -8651,7 +8653,7 @@ try {
       function triggerRematchVote() {
         if (!state.connected || !state.rematch.active || state.rematch.myVoted) return;
         state.rematch.myVoted = true;
-        api.send({ type: "rematch_vote" });
+        send({ type: "rematch_vote" });
         updateRematchBtnUI();
         if (state.rematch.myVoted && state.rematch.oppVoted && state.role === "host") {
           startOnlineHostMatch(true);
@@ -8668,8 +8670,7 @@ try {
         btn.textContent = `Rövanş (${cnt}/2)`;
       }
 
-      const api = { state, genCode, createRoom, joinRoom, send, cleanup, startHeartbeat, clearDisconnectTimers, startRematchOffer, triggerRematchVote, updateRematchBtnUI, handleMsg: handleData };
-      return api;
+      return { state, genCode, createRoom, joinRoom, send, cleanup, startHeartbeat, clearDisconnectTimers, startRematchOffer, triggerRematchVote, updateRematchBtnUI, handleMsg: handleData };
     })();
 
     function ensureOnlineCodeReady() {
@@ -8924,10 +8925,12 @@ try {
       if (rows.length !== 3 || cols.length !== 3) return;
       const myStarter = (msg.starter === OnlineP2P.state.myMark) ? "me" : "opp";
       const diffLabelMap = { easy: "Kolay", medium: "Orta", hard: "Zor", expert: "Expert" };
+      const isQm = !!(OnlineP2P.state && OnlineP2P.state.isQuickMatch);
       const isBf = !!(OnlineP2P.state && OnlineP2P.state.isBackfillBot);
       const bfDiff = (OnlineP2P.state && OnlineP2P.state.botDiff) || msg.diffKey || "medium";
       matchState = {
         mode: "online",
+        isQuickMatch: isQm,
         isBackfillBot: isBf,
         botDiff: bfDiff,
         diffKey: msg.diffKey || "medium",
@@ -9589,14 +9592,16 @@ try {
       const _rLow = String(reason || "").toLowerCase();
       const isForfeitRes = _rLow.includes("rakip ayrıldı") || _rLow.includes("bağlantı kesildi") || _rLow.includes("ayrıldın") || _rLow.includes("teslim");
       matchState.wasForfeit = isForfeitRes;
+      const primaryPair = document.getElementById("resPrimaryPair");
       const btnRem = document.getElementById("btnResRematch");
       const pairNorm = document.getElementById("resBtnPairNormal");
       const forfeitBox = document.getElementById("resForfeitActions");
       if (isForfeitRes) {
-        if (btnRem) btnRem.style.display = "none";
+        if (primaryPair) primaryPair.style.display = "none";
         if (pairNorm) pairNorm.style.display = "none";
         if (forfeitBox) forfeitBox.style.display = "flex";
       } else {
+        if (primaryPair) primaryPair.style.display = "";
         if (btnRem) btnRem.style.display = "";
         if (pairNorm) pairNorm.style.display = "";
         if (forfeitBox) forfeitBox.style.display = "none";
@@ -9611,8 +9616,16 @@ try {
     function onPlayAgainClick() {
       Sound.click();
       if (matchState.mode === "online") {
+        const wasQuick = !!(matchState.isQuickMatch || (OnlineP2P.state && OnlineP2P.state.isQuickMatch));
         OnlineP2P.cleanup();
-        go("online");
+        if (wasQuick) {
+          go("quick");
+          setTimeout(() => {
+            if (OnlineP2P && typeof OnlineP2P.startQuickMatch === "function") OnlineP2P.startQuickMatch();
+          }, 180);
+        } else {
+          go("online");
+        }
       } else {
         startNewMatch();
       }
@@ -11265,6 +11278,7 @@ try {
 
         function stopQuickDrawerTimer(hideDrawer = true) {
           if (quickDrawerInterval) { clearInterval(quickDrawerInterval); quickDrawerInterval = null; }
+          quickDrawerStartTs = 0;
           if (hideDrawer) {
             const dr = document.getElementById("quickSearchDrawer");
             if (dr) dr.classList.remove("is-open");
@@ -11438,9 +11452,7 @@ try {
             if (note) note.textContent = msg.message || "Oda hatası";
             if (typeof showToast === "function") showToast(msg.message || "Oda bulunamadı");
           } else if (msg.type === "queue_status") {
-            if (typeof syncQuickDrawerTimer === "function" && typeof msg.waitedSec === "number") {
-              syncQuickDrawerTimer(msg.waitedSec);
-            }
+            // Local wall-clock timer drives #quickSearchTimer smoothly without server jitter
           } else if (msg.type === "room_matched") {
             wsQueueActive = false;
             if (typeof stopQuickDrawerTimer === "function") stopQuickDrawerTimer(false);
