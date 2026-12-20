@@ -7430,15 +7430,11 @@ try {
         "Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor"
       ]);
 
-      /* FX_STRICT_DIFF_POOLS_V57 — Enforce Hard/Expert no-position rule in BOTH Bot & Online modes (fixing online early-return leak) */
+      /* FX_STRICT_LEAGUE_POOLS_V71 — Enforce identical strict difficulty pools across ALL modes (Bot, Online Oda, Hızlı Maç) */
       const allPool = CRITERIA_POOL.filter(c => {
         if (!c.theme.includes(effTheme)) return false;
         if (hadMvLastBoard && c.type === "mv") return false;
         if ((effDiff === "hard" || effDiff === "expert") && c.type === "pos") return false;
-        if (effMode === "online") {
-          if (effDiff === "easy" && (c.id.startsWith("foot_") || c.type === "height")) return false;
-          return true;
-        }
         if (effDiff === "easy") {
           if (c.type === "club" && !EASY_CLUB_NAMES.has(c.label)) return false;
           if (c.type === "nat" || c.type === "region" || c.type === "era" || c.type === "height" || c.id.startsWith("foot_") || c.id === "caps_50" || c.id === "mv_80") return false;
@@ -8278,10 +8274,11 @@ try {
         if (matchState.mode !== "online") return;
         if (matchState.isBackfillBot || state.isBackfillBot) return;
         state.oppLastSeen = Date.now();
+        if (state.connected && navigator.onLine && !document.hidden) api.send({ type: "hb" });
         state.hbInterval = setInterval(() => {
           if (matchState.mode !== "online" || matchState.over) { clearDisconnectTimers(); return; }
-          if (state.connected && navigator.onLine && !document.hidden) send({ type: "hb" });
-          if (state.oppLastSeen > 0 && !state.oppDisc && Date.now() - state.oppLastSeen > 4500) {
+          if (state.connected && navigator.onLine && !document.hidden) api.send({ type: "hb" });
+          if (state.oppLastSeen > 0 && !state.oppDisc && Date.now() - state.oppLastSeen > 8000) {
             markOppDisconnected();
           }
         }, 1500);
@@ -8311,7 +8308,7 @@ try {
       function forfeitDueToDisconnect(who) {
         if (matchState.over) return;
         clearDisconnectTimers();
-        if (state.connected) send({ type: "disconnect_forfeit", loser: who });
+        if (who !== "opp" && state.connected) api.send({ type: "disconnect_forfeit", loser: who });
         finishMatch(who === "opp" ? "win" : "loss", who === "opp" ? "Rakip ayrıldı" : "Bağlantı kesildi");
       }
 
@@ -8654,7 +8651,7 @@ try {
       function triggerRematchVote() {
         if (!state.connected || !state.rematch.active || state.rematch.myVoted) return;
         state.rematch.myVoted = true;
-        send({ type: "rematch_vote" });
+        api.send({ type: "rematch_vote" });
         updateRematchBtnUI();
         if (state.rematch.myVoted && state.rematch.oppVoted && state.role === "host") {
           startOnlineHostMatch(true);
@@ -8671,7 +8668,8 @@ try {
         btn.textContent = `Rövanş (${cnt}/2)`;
       }
 
-      return { state, genCode, createRoom, joinRoom, send, cleanup, startHeartbeat, clearDisconnectTimers, startRematchOffer, triggerRematchVote, updateRematchBtnUI, handleMsg: handleData };
+      const api = { state, genCode, createRoom, joinRoom, send, cleanup, startHeartbeat, clearDisconnectTimers, startRematchOffer, triggerRematchVote, updateRematchBtnUI, handleMsg: handleData };
+      return api;
     })();
 
     function ensureOnlineCodeReady() {
