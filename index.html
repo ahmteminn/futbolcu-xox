@@ -5406,8 +5406,8 @@
             </div>
             <div>
               <div class="profile-name js-player-name">Guest</div>
-              <button class="id-copy-pill" onclick="copyText('482910', 'ID kopyalandı: 482910')">
-                <span>ID: 482910</span>
+              <button class="id-copy-pill" type="button" onclick="if(window.FXSocial) FXSocial.copyMyId(); else copyText(String(playerId||''), 'ID kopyalandı: ' + String(playerId||''))">
+                <span class="js-player-id">ID: ------</span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="14" height="14" x="8" y="8" rx="2"></rect>
                   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
@@ -7207,7 +7207,8 @@ try {
 
     const FXAccount = (() => {
       const AUTH_KEY = "fx_auth_account_v1";
-      const VAULT_KEY = "fx_cloud_vault_v1";
+      const OWNER_KEY = "fx_progress_owner_uid";
+      const LEGACY_VAULT_KEY = "fx_cloud_vault_v1";
       const REDIRECT_FLAG_KEY = "fx_oauth_redirect_v1";
       const REDIRECT_INTENT_KEY = "fx_oauth_intent_v1";
       const REDIRECT_PREV_UID_KEY = "fx_oauth_prev_uid_v1";
@@ -7260,13 +7261,22 @@ try {
         try { localStorage.setItem(AUTH_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
-      function loadVault() {
-        try { return JSON.parse(localStorage.getItem(VAULT_KEY) || "{}") || {}; }
-        catch (e) { return {}; }
+      function getProgressOwnerUid() {
+        try { return (localStorage.getItem(OWNER_KEY) || "").trim(); }
+        catch (e) { return ""; }
       }
 
-      function saveVault(v) {
-        try { localStorage.setItem(VAULT_KEY, JSON.stringify(v)); } catch (e) {}
+      function setProgressOwnerUid(uid) {
+        try { localStorage.setItem(OWNER_KEY, String(uid || "guest")); } catch (e) {}
+      }
+
+      function isOtherGoogleOwner(ownerUid, targetUid) {
+        const o = String(ownerUid || "").trim();
+        return !!(o && o !== "guest" && !o.startsWith("guest_") && o !== targetUid);
+      }
+
+      function clearLegacyVault() {
+        try { localStorage.removeItem(LEGACY_VAULT_KEY); } catch (e) {}
       }
 
       function toast(msg) {
@@ -7296,8 +7306,13 @@ try {
         }
       }
 
-      function collectSnapshot() {
-        const snap = { savedAt: Date.now(), data: {} };
+      function collectSnapshot(ownerUid, ownerEmail) {
+        const snap = {
+          savedAt: Date.now(),
+          ownerUid: ownerUid || getProgressOwnerUid() || "guest",
+          email: ownerEmail !== undefined ? ownerEmail : ((state && state.email) || ""),
+          data: {}
+        };
         const fallbacks = {
           fx_player: () => JSON.stringify(typeof playerState !== "undefined" ? playerState : { name: "Guest", avatarId: "kit_fb", cardSkinId: "stadium", cardFrameId: "classic" }),
           fx_settings: () => JSON.stringify(typeof appSettings !== "undefined" ? appSettings : { sfx: true, music: true, haptic: true }),
@@ -7349,7 +7364,8 @@ try {
           localStorage.setItem("fxox_level_matches", "0");
           localStorage.setItem("fxox_match_history_v1", "[]");
           localStorage.setItem("fxox_player_id", freshPid);
-          localStorage.removeItem(VAULT_KEY);
+          localStorage.setItem(OWNER_KEY, "guest");
+          localStorage.removeItem(LEGACY_VAULT_KEY);
         } catch (e) {}
         playerState = Object.assign({}, freshPlayer);
         myElo = 0;
@@ -7567,8 +7583,10 @@ try {
 
       async function completeGoogleLogin(user, showSuccessToast, intent, prevUid) {
         if (!user || !user.uid) return;
+        const storedOwnerUid = getProgressOwnerUid();
         const effectivePrevUid = prevUid || (state && state.mode === "linked" ? state.uid : null);
-        const isSwitchingAccount = !!(effectivePrevUid && !String(effectivePrevUid).startsWith("guest_") && effectivePrevUid !== user.uid);
+        const isSwitchingAccount = isOtherGoogleOwner(storedOwnerUid, user.uid)
+          || isOtherGoogleOwner(effectivePrevUid, user.uid);
 
         const cloudRes = await pullCloudIfConfigured(user.uid);
         let usedCloud = false;
@@ -7582,15 +7600,17 @@ try {
           }
           if (cloudRes.exists && cloudRes.data) {
             applySnapshot(cloudRes.data);
+            setProgressOwnerUid(user.uid);
             usedCloud = true;
             synced = true;
           } else {
             resetLocalProgressToFresh();
+            setProgressOwnerUid(user.uid);
             switchedToFresh = true;
-            synced = await pushCloudIfConfigured(user.uid, collectSnapshot());
+            synced = await pushCloudIfConfigured(user.uid, collectSnapshot(user.uid, user.email || ""));
           }
         } else {
-          const localSnap = collectSnapshot();
+          const localSnap = collectSnapshot(user.uid, user.email || "");
           if (cloudRes && cloudRes.exists && cloudRes.data) {
             if (shouldPreferCloud(localSnap, cloudRes.data)) {
               applySnapshot(cloudRes.data);
@@ -7602,12 +7622,10 @@ try {
           } else if (cloudRes && !cloudRes.exists) {
             synced = await pushCloudIfConfigured(user.uid, localSnap);
           }
+          setProgressOwnerUid(user.uid);
         }
 
-        const latestSnap = collectSnapshot();
-        const vault = loadVault();
-        vault.google_play = { uid: user.uid, providers: ["google_play"], snap: latestSnap };
-        saveVault(vault);
+        clearLegacyVault();
 
         state.mode = "linked";
         state.uid = user.uid;
@@ -7650,13 +7668,21 @@ try {
       }
 
       async function syncNow(showMsg) {
-        if (state.mode !== "linked") return;
-        const snap = collectSnapshot();
-        const vault = loadVault();
-        state.providers.forEach(p => {
-          vault[p] = { uid: state.uid, providers: state.providers.slice(), snap };
-        });
-        saveVault(vault);
+        if (state.mode !== "linked" || !state.uid) return;
+        const ownerUid = getProgressOwnerUid();
+        if (isOtherGoogleOwner(ownerUid, state.uid)) {
+          console.warn("[FXAccount] Blocked syncNow: owner mismatch", ownerUid, state.uid);
+          return;
+        }
+        if (ensureFirebaseReady()) {
+          const cur = window.firebase.auth().currentUser;
+          if (!cur || cur.uid !== state.uid) {
+            if (showMsg) toast("Yedekleme için Google oturumunu yenilemen gerekiyor");
+            return;
+          }
+        }
+        const snap = collectSnapshot(state.uid, state.email || "");
+        clearLegacyVault();
 
         const ok = await pushCloudIfConfigured(state.uid, snap);
         if (ok) {
@@ -7685,7 +7711,7 @@ try {
           if (prevMode === "linked" && prevUid && ensureFirebaseReady()) {
             const cur = window.firebase.auth().currentUser;
             if (cur && cur.uid === prevUid) {
-              try { await pushCloudIfConfigured(prevUid, collectSnapshot()); } catch (e) {}
+              try { await pushCloudIfConfigured(prevUid, collectSnapshot(prevUid, state.email || "")); } catch (e) {}
             }
           }
           const intent = (prevMode === "linked") ? "switch" : "link";
@@ -7701,7 +7727,7 @@ try {
         if (state && state.mode === "linked" && state.uid && ensureFirebaseReady()) {
           const cur = window.firebase.auth().currentUser;
           if (cur && cur.uid === state.uid) {
-            try { await pushCloudIfConfigured(state.uid, collectSnapshot()); } catch (e) {}
+            try { await pushCloudIfConfigured(state.uid, collectSnapshot(state.uid, state.email || "")); } catch (e) {}
             if (window.FXSocial) {
               try { await window.FXSocial.publishPublicProfile("offline"); } catch (e) {}
             }
