@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0d14" />
+  <meta id="fxThemeColorMeta" name="theme-color" content="#0b0d14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -6427,7 +6427,7 @@
       overflow-x: hidden;
     }
     #scrLobby .lobby-hud-bar {
-      margin: max(12px, env(safe-area-inset-top)) 14px 0;
+      margin: max(12px, calc(env(safe-area-inset-top) + 6px)) 14px 0;
       padding: 0;
       background: transparent;
       border: none;
@@ -6872,6 +6872,12 @@
         min-height: 78px;
       }
     }
+
+    /* FX_FULLSCREEN_CHROME_V105 — HUD fullscreen toggle state */
+    #hudFsBtn[hidden] { display: none !important; }
+    #hudFsBtn.is-fs .fs-enter { display: none; }
+    #hudFsBtn.is-fs .fs-exit { display: block !important; }
+    #hudFsBtn.is-fs { color: #38bdf8; }
   </style>
 </head>
 <body>
@@ -6920,6 +6926,12 @@
           <button id="hudMusicBtn" class="icon-btn" title="Müzik" onclick="toggleSetting('music')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </button>
+          <button id="hudFsBtn" class="icon-btn" title="Tam Ekran" aria-label="Tam Ekran" aria-pressed="false" onclick="toggleGameFullscreen()" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path class="fs-enter" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+              <path class="fs-exit" d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" style="display:none;"></path>
             </svg>
           </button>
           <button class="icon-btn" title="Ayarlar" onclick="go('settings')">
@@ -9098,8 +9110,110 @@ try {
       return activeArenaKey || "kl";
     }
 
+    /* FX_FULLSCREEN_CHROME_V105 — Dynamic theme-color + Android Chrome Fullscreen API */
+    const FX_ARENA_THEME_COLORS = {
+      kl: "#223a56",
+      al: "#1d1a28",
+      sl: "#050a14",
+      el: "#080a10"
+    };
+    function updateThemeColorMeta(key) {
+      const meta = document.getElementById("fxThemeColorMeta");
+      if (!meta) return;
+      meta.setAttribute("content", FX_ARENA_THEME_COLORS[key] || "#0b0d14");
+    }
+    function isGameFsSupported() {
+      const el = document.documentElement;
+      if (!el || document.fullscreenEnabled === false) return false;
+      return !!(el.requestFullscreen || el.webkitRequestFullscreen);
+    }
+    function isGameFsActive() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+    function isPwaFullscreen() {
+      return !!(window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches);
+    }
+    function syncFsBtnUI() {
+      const btn = document.getElementById("hudFsBtn");
+      if (!btn) return;
+      if (!isGameFsSupported() || isPwaFullscreen()) {
+        btn.hidden = true;
+        return;
+      }
+      const active = isGameFsActive();
+      btn.hidden = false;
+      btn.classList.toggle("is-fs", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.setAttribute("title", active ? "Tam Ekrandan Çık" : "Tam Ekran");
+      btn.setAttribute("aria-label", active ? "Tam Ekrandan Çık" : "Tam Ekran");
+    }
+    function enterGameFullscreen() {
+      const el = document.documentElement;
+      if (!el || isGameFsActive() || isPwaFullscreen()) return Promise.resolve(false);
+      let req = null;
+      try {
+        if (el.requestFullscreen) {
+          req = el.requestFullscreen({ navigationUI: "hide" });
+        } else if (el.webkitRequestFullscreen) {
+          req = el.webkitRequestFullscreen();
+        }
+      } catch (e) {
+        try { req = el.requestFullscreen ? el.requestFullscreen() : null; } catch (_) {}
+      }
+      return Promise.resolve(req).then(() => {
+        try {
+          if (screen && screen.orientation && typeof screen.orientation.lock === "function") {
+            screen.orientation.lock("portrait").catch(() => {});
+          }
+        } catch (_) {}
+        syncFsBtnUI();
+        return true;
+      }).catch(() => false);
+    }
+    function exitGameFullscreen() {
+      try { sessionStorage.setItem("fx_fs_user_exited", "1"); } catch (_) {}
+      try {
+        if (document.exitFullscreen) return Promise.resolve(document.exitFullscreen()).catch(() => {});
+        if (document.webkitExitFullscreen) return Promise.resolve(document.webkitExitFullscreen()).catch(() => {});
+      } catch (_) {}
+      return Promise.resolve();
+    }
+    window.toggleGameFullscreen = function toggleGameFullscreen() {
+      if (isGameFsActive()) {
+        exitGameFullscreen();
+      } else {
+        try { sessionStorage.removeItem("fx_fs_user_exited"); } catch (_) {}
+        enterGameFullscreen();
+      }
+    };
+    (function initFullscreenChromeV105() {
+      try { updateThemeColorMeta(typeof activeArenaKey !== "undefined" ? activeArenaKey : "kl"); } catch (_) {}
+      syncFsBtnUI();
+      document.addEventListener("fullscreenchange", syncFsBtnUI);
+      document.addEventListener("webkitfullscreenchange", syncFsBtnUI);
+      const isCoarseMobile = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+      if (isCoarseMobile && isGameFsSupported() && !isPwaFullscreen()) {
+        function onFirstTouchFs(ev) {
+          let userExited = false;
+          try { userExited = sessionStorage.getItem("fx_fs_user_exited") === "1"; } catch (_) {}
+          if (userExited || isGameFsActive() || isPwaFullscreen()) return;
+          const t = ev && ev.target;
+          if (t && typeof t.closest === "function" && t.closest("input, textarea, select, #hudFsBtn")) return;
+          enterGameFullscreen().then((ok) => {
+            if (ok) {
+              document.removeEventListener("pointerdown", onFirstTouchFs, true);
+              document.removeEventListener("click", onFirstTouchFs, true);
+            }
+          });
+        }
+        document.addEventListener("pointerdown", onFirstTouchFs, true);
+        document.addEventListener("click", onFirstTouchFs, true);
+      }
+    })();
+
     function animateArenaBackground(key, instant = false) {
       const a = ARENAS.find(x => x.key === key) || ARENAS[0];
+      if (typeof updateThemeColorMeta === "function") updateThemeColorMeta(a.key);
       ensureBgLayers();
       if (!_bgFrontEl) return;
       if (_bgDisplayedArenaKey === a.key && !_bgCrossfadeTimer) return;
