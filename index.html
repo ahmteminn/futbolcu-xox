@@ -6492,8 +6492,8 @@
       width: 100%;
     }
     #scrLobby .chalk-logo {
-      width: min(74vw, 268px);
-      max-width: 268px;
+      width: min(88vw, 324px);
+      max-width: none;
       margin-top: 28px;
       opacity: 0.94;
       filter:
@@ -6501,11 +6501,6 @@
         saturate(0.95)
         drop-shadow(0 0 18px rgba(226, 240, 255, 0.34))
         drop-shadow(0 4px 16px rgba(8, 18, 38, 0.42));
-      animation: fxSkyFloat 6.5s ease-in-out infinite;
-    }
-    @keyframes fxSkyFloat {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -4px, 0); }
     }
     #scrLobby .league-pill {
       position: relative;
@@ -6750,9 +6745,6 @@
       pointer-events: none;
     }
     @media (prefers-reduced-motion: reduce) {
-      #scrLobby .chalk-logo {
-        animation: none;
-      }
       .fx-xox-hub-indicator,
       .fx-xox-hub-tab,
       .league-pill-prog-fill {
