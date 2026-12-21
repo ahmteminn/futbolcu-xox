@@ -7009,6 +7009,33 @@
       position: relative;
       z-index: 6;
     }
+    /* FX_LOBBY_OYNA_COMPACT_V111 — Compact centered OYNA button slightly narrower than mode cards */
+    #scrLobby .cta-primary {
+      width: 88%;
+      margin: 0 auto;
+      border-radius: 16px;
+    }
+    #scrLobby .lobby-oyna-copy {
+      gap: 2px;
+    }
+    #scrLobby .lobby-oyna-top {
+      gap: 6px;
+    }
+    #scrLobby .lobby-oyna-title {
+      font-size: 17.5px;
+    }
+    #scrLobby .lobby-oyna-elo {
+      font-size: 10px;
+      padding: 2px 6px;
+    }
+    #scrLobby .lobby-oyna-sub {
+      font-size: 10.5px;
+    }
+    #scrLobby .lobby-oyna-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+    }
     @supports (width: 1cqi) {
       #scrLobby .lobby-body {
         position: absolute;
@@ -7099,8 +7126,10 @@
         gap: clamp(10px, 1.9cqb, 17px);
       }
       #scrLobby .cta-primary {
-        min-height: clamp(62px, 9.6cqb, 86px);
-        padding: clamp(10px, 1.5cqb, 14px) clamp(11px, 1.5cqb, 14px) clamp(10px, 1.5cqb, 14px) clamp(14px, 1.8cqb, 18px);
+        width: 88%;
+        margin: 0 auto;
+        min-height: clamp(54px, 7.8cqb, 70px);
+        padding: clamp(8px, 1.15cqb, 11px) clamp(10px, 1.3cqb, 12px) clamp(8px, 1.15cqb, 11px) clamp(13px, 1.6cqb, 16px);
       }
       #scrLobby .mode-card {
         min-height: clamp(78px, 13.8cqb, 122px);
@@ -7114,7 +7143,8 @@
         padding-top: 0;
       }
       #scrLobby .cta-primary {
-        padding: 9px 11px 9px 14px;
+        min-height: 52px;
+        padding: 8px 10px 8px 13px;
       }
       #scrLobby .mode-card {
         min-height: clamp(74px, 13.2cqb, 92px);
