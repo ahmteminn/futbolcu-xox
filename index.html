@@ -658,8 +658,38 @@
       position: relative;
       z-index: 2;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+    }
+    .arena-mode-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .arena-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(11, 13, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      line-height: 1.25;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .arena-mode-pill.is-xox {
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #bae6fd;
+    }
+    .arena-mode-pill.is-c3 {
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fde68a;
     }
     .arena-code-badge {
       padding: 4px 10px;
@@ -867,8 +897,77 @@
     }
     .stats-2col {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.55fr 0.85fr;
       gap: 10px;
+    }
+    .stat-elo-split {
+      position: relative;
+      padding: 11px 10px;
+    }
+    .elo-split-arrow {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      color: var(--text-3);
+      pointer-events: none;
+    }
+    .elo-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+      align-items: stretch;
+    }
+    .elo-split-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .elo-split-col.is-right {
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      padding-left: 8px;
+      padding-right: 10px;
+    }
+    .elo-split-lbl {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .elo-split-val {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: #60a5fa;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .elo-split-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .c3-score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      color: #fde68a;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
     }
     .stat-tile {
       border-radius: 16px;
@@ -6796,14 +6895,22 @@
           <div class="divider"></div>
 
           <div class="stats-2col">
-            <button class="stat-tile" onclick="go('arenas')">
-              <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
-                <span id="profileEloBig" class="stat-big">0 / 400</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-3);">
-                  <path d="m9 18 6-6-6-6"></path>
-                </svg>
+            <button class="stat-tile stat-elo-split" type="button" onclick="go('arenas')">
+              <svg class="elo-split-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+              <div class="elo-split-grid">
+                <div class="elo-split-col">
+                  <span class="elo-split-lbl">XOX</span>
+                  <span id="profileEloBig" class="elo-split-val">0 / 400</span>
+                  <span id="profileLeagueSub" class="elo-split-sub">Konferans Ligi</span>
+                </div>
+                <div class="elo-split-col is-right">
+                  <span class="elo-split-lbl">3’ten Geriye</span>
+                  <span id="profileC3EloBig" class="elo-split-val">0 / 400</span>
+                  <span id="profileC3LeagueSub" class="elo-split-sub">Konferans Ligi</span>
+                </div>
               </div>
-              <div id="profileLeagueSub" class="stat-sub">Şampiyonlar Ligi</div>
             </button>
             <div class="stat-tile stat-clan" onclick="showToast('Klan sistemi yakında')">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -6812,6 +6919,15 @@
               <div class="stat-sub" style="color:#f1f5f9;font-weight:700;margin-top:2px;">Klan Yok</div><span class="soon-badge">Yakında</span>
             </div>
           </div>
+        </div>
+
+        <div id="profileHistoryTabs" class="fx-social-tabs" role="tablist" aria-label="Karşılaşma geçmişi modu">
+          <button type="button" id="profileHistTabXox" class="fx-social-tab" role="tab" aria-selected="true" tabindex="0" onclick="setProfileHistoryTab('xox')">
+            <span>XOX</span>
+          </button>
+          <button type="button" id="profileHistTabC3" class="fx-social-tab" role="tab" aria-selected="false" tabindex="-1" onclick="setProfileHistoryTab('countdown3')">
+            <span>3’ten Geriye</span>
+          </button>
         </div>
 
         <div class="history-card glass-card">
@@ -8024,11 +8140,15 @@ try {
     let searchTimerId = null;
     let searchSeconds = 0;
 
-    function getUnlockedArenaMaxIdx() {
-      const elo = (typeof myElo === "number" && Number.isFinite(myElo)) ? myElo : 0;
+    function getArenaIdxForElo(eloVal) {
+      const elo = (typeof eloVal === "number" && Number.isFinite(eloVal)) ? eloVal : 0;
       let idx = 0;
       ARENAS.forEach((a, i) => { if (elo >= a.minElo) idx = i; });
       return idx;
+    }
+
+    function getUnlockedArenaMaxIdx() {
+      return getArenaIdxForElo(typeof myElo === "number" ? myElo : 0);
     }
 
     /* FX_NO_FLASH_AUTO_ARENA_V40 */
@@ -8040,18 +8160,28 @@ try {
     function renderArenas() {
       const stack = document.getElementById("arenaStack");
       if (!stack) return;
-      const maxIdx = getUnlockedArenaMaxIdx();
+      const xoxIdx = getArenaIdxForElo(typeof myElo === "number" ? myElo : 0);
+      const c3Elo = (window.FXCountdown3 && typeof window.FXCountdown3.getElo === "function") ? window.FXCountdown3.getElo() : 0;
+      const c3Idx = getArenaIdxForElo(c3Elo);
+      const maxUnlocked = Math.max(xoxIdx, c3Idx);
       activeArenaKey = getMyEloArenaKey();
       stack.innerHTML = ARENAS.map((a, idx) => {
-        const unlocked = idx <= maxIdx;
-        const isCurrent = idx === maxIdx;
+        const hasXox = idx === xoxIdx;
+        const hasC3 = idx === c3Idx;
+        const unlocked = idx <= maxUnlocked;
+        let topRightHtml = "";
+        if (hasXox || hasC3) {
+          topRightHtml = `<div class="arena-mode-badges">${hasXox ? `<span class="arena-mode-pill is-xox">XOX</span>` : ""}${hasC3 ? `<span class="arena-mode-pill is-c3">3’ten Geriye</span>` : ""}</div>`;
+        } else if (!unlocked) {
+          topRightHtml = `<span class="arena-lock-pill">🔒 ${a.minElo} ELO</span>`;
+        }
         return `
-          <div class="arena-card ${isCurrent ? "is-selected" : ""} ${unlocked ? "" : "is-locked"}" style="--card-color:${a.color};cursor:default;">
+          <div class="arena-card ${(hasXox || hasC3) ? "is-selected" : ""} ${unlocked ? "" : "is-locked"}" style="--card-color:${a.color};cursor:default;">
             <div class="arena-card-bg" style="background-image:url('${a.img}');"></div>
             <div class="arena-card-scrim"></div>
             <div class="arena-card-top">
               <span class="arena-code-badge" style="background:${a.color};">${a.code}</span>
-              ${isCurrent ? `<span class="arena-current-pill">Mevcut Arena</span>` : (!unlocked ? `<span class="arena-lock-pill">🔒 ${a.minElo} ELO</span>` : `<span class="arena-lock-pill" style="color:#34d399;border-color:rgba(52,211,153,0.38);">✓ Açıldı</span>`)}
+              ${topRightHtml}
             </div>
             <div class="arena-card-bot">
               <div class="arena-tier">${a.tier}</div>
@@ -8234,7 +8364,8 @@ try {
       }
       if (typeof Music !== "undefined") Music.setMatchMode(name === "match");
       if (name === "match") { try { history.pushState({ fxMatchGuard: true }, ""); } catch (e) {} }
-      if (name === "profile" && typeof renderProfileProgression === "function") renderProfileProgression();
+      if (name === "profile" && typeof setProfileHistoryTab === "function") setProfileHistoryTab("xox", false);
+      else if (name === "profile" && typeof renderProfileProgression === "function") renderProfileProgression();
       if (name === "arenas" && typeof renderArenas === "function") renderArenas();
       if (window.FXSocial) window.FXSocial.onScreenChange(name);
       if (name === "daily" && window.FXDaily) window.FXDaily.onOpen();
@@ -11154,6 +11285,12 @@ try {
       if (pSub) pSub.textContent = lg.name;
       const pBig = document.getElementById("profileEloBig");
       if (pBig) { pBig.textContent = lg.nextElo ? `${myElo} / ${lg.nextElo}` : `${myElo} ELO`; pBig.style.color = lg.color; }
+      const c3Elo = (window.FXCountdown3 && typeof window.FXCountdown3.getElo === "function") ? window.FXCountdown3.getElo() : 0;
+      const c3Lg = getLeagueInfo(c3Elo);
+      const pC3Sub = document.getElementById("profileC3LeagueSub");
+      if (pC3Sub) pC3Sub.textContent = c3Lg.name;
+      const pC3Big = document.getElementById("profileC3EloBig");
+      if (pC3Big) { pC3Big.textContent = c3Lg.nextElo ? `${c3Elo} / ${c3Lg.nextElo}` : `${c3Elo} ELO`; pC3Big.style.color = c3Lg.color; }
       const rLg = document.getElementById("resultLeagueName");
       if (rLg) rLg.textContent = lg.name;
       const rBar = document.querySelector("#scrResult .league-prog-box .bar-fill");
@@ -11168,6 +11305,52 @@ try {
       renderProfileProgression();
     }
 
+    let profileHistoryTab = "xox";
+    let profileHistKeysBound = false;
+
+    function setProfileHistoryTab(tabKey, playClick = true) {
+      const next = tabKey === "countdown3" ? "countdown3" : "xox";
+      const changed = next !== profileHistoryTab;
+      profileHistoryTab = next;
+      const bX = document.getElementById("profileHistTabXox");
+      const bC = document.getElementById("profileHistTabC3");
+      if (bX) {
+        bX.setAttribute("aria-selected", next === "xox" ? "true" : "false");
+        bX.setAttribute("tabindex", next === "xox" ? "0" : "-1");
+      }
+      if (bC) {
+        bC.setAttribute("aria-selected", next === "countdown3" ? "true" : "false");
+        bC.setAttribute("tabindex", next === "countdown3" ? "0" : "-1");
+      }
+      if (!profileHistKeysBound) {
+        const list = document.getElementById("profileHistoryTabs");
+        if (list && typeof list.addEventListener === "function") {
+          profileHistKeysBound = true;
+          list.addEventListener("keydown", e => {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              const target = profileHistoryTab === "xox" ? "countdown3" : "xox";
+              setProfileHistoryTab(target, true);
+              const tBtn = document.getElementById(target === "countdown3" ? "profileHistTabC3" : "profileHistTabXox");
+              if (tBtn && typeof tBtn.focus === "function") tBtn.focus();
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              setProfileHistoryTab("xox", true);
+              const tBtn = document.getElementById("profileHistTabXox");
+              if (tBtn && typeof tBtn.focus === "function") tBtn.focus();
+            } else if (e.key === "End") {
+              e.preventDefault();
+              setProfileHistoryTab("countdown3", true);
+              const tBtn = document.getElementById("profileHistTabC3");
+              if (tBtn && typeof tBtn.focus === "function") tBtn.focus();
+            }
+          });
+        }
+      }
+      if (playClick && changed && typeof Sound !== "undefined") Sound.click();
+      renderProfileProgression();
+    }
+
     function renderProfileProgression() {
       const req = getMatchesRequiredForLevel(playerLevel);
       const pct = Math.min(100, Math.round((levelMatches / req) * 100));
@@ -11179,15 +11362,20 @@ try {
       if (pCnt) pCnt.textContent = `${levelMatches}/${req}`;
       if (typeof syncPlayerBannersMeta === "function") syncPlayerBannersMeta();
 
-      const recent5 = fxMatchHistory.slice(0, 5);
-      const buildFormBadgesHtml = (showPlaceholders) => {
+      const indexed = (Array.isArray(fxMatchHistory) ? fxMatchHistory : []).map((m, origIdx) => ({ m, origIdx }));
+      const xoxEntries = indexed.filter(({ m }) => m && m.mode !== "countdown3");
+      const c3Entries = indexed.filter(({ m }) => m && m.mode === "countdown3");
+      const activeEntries = profileHistoryTab === "countdown3" ? c3Entries : xoxEntries;
+
+      const buildFormBadgesHtml = (entries, showPlaceholders) => {
+        const recent5 = entries.slice(0, 5);
         if (!recent5.length) {
           if (showPlaceholders) {
             return Array.from({ length: 5 }, () => `<div class="f-badge-wrap"><div class="f-badge f-empty">–</div></div>`).join("");
           }
           return `<span style="font-size:11px;color:#94a3b8;">Henüz maç yok</span>`;
         }
-        return recent5.map((m, idx) => {
+        return recent5.map(({ m }, idx) => {
           const cls = m.outcome === "W" ? "f-w" : (m.outcome === "L" ? "f-l" : "f-d");
           const lineCls = m.outcome === "W" ? "f-w-line" : (m.outcome === "L" ? "f-l-line" : "f-d-line");
           const txt = m.outcome === "W" ? "G" : (m.outcome === "L" ? "M" : "B");
@@ -11195,19 +11383,21 @@ try {
         }).join("");
       };
       const formEl = document.getElementById("profileFormBadges");
-      if (formEl) formEl.innerHTML = buildFormBadgesHtml(false);
+      if (formEl) formEl.innerHTML = buildFormBadgesHtml(activeEntries, false);
       const quickFormEl = document.getElementById("quickFormBadges");
-      if (quickFormEl) quickFormEl.innerHTML = buildFormBadgesHtml(true);
+      if (quickFormEl) quickFormEl.innerHTML = buildFormBadgesHtml(xoxEntries, true);
 
       const listEl = document.getElementById("profileHistoryList");
       if (listEl) {
-        if (!fxMatchHistory.length) {
-          listEl.innerHTML = `<div style="padding:18px;text-align:center;font-size:12px;color:#94a3b8;">İlk maçını oynadığında geçmişin burada görünecek.</div>`;
+        if (!activeEntries.length) {
+          listEl.innerHTML = `<div style="padding:18px;text-align:center;font-size:12px;color:#94a3b8;">${profileHistoryTab === "countdown3" ? "Henüz 3’ten Geriye karşılaşması yok." : "İlk XOX maçını oynadığında geçmişin burada görünecek."}</div>`;
         } else {
-          listEl.innerHTML = fxMatchHistory.slice(0, 10).map((m, idx) => {
+          const myFallbackName = (typeof playerState !== "undefined" && playerState.name) ? playerState.name : "Guest";
+          listEl.innerHTML = activeEntries.slice(0, 10).map(({ m, origIdx }) => {
             const color = m.outcome === "W" ? "#34d399" : (m.outcome === "L" ? "#fb7185" : "#fbbf24");
             const dStr = (m.eloDelta > 0 ? "+" : "") + (m.eloDelta || 0);
-            const oppName = (m.opp && m.opp.name) ? m.opp.name : "Rakip";
+            const rawOppName = (m.opp && m.opp.name) ? m.opp.name : "Rakip";
+            const oppName = profileHistoryTab === "countdown3" ? rawOppName.replace(/\s*\(3['’]ten Geriye\)\s*$/i, "") : rawOppName;
             const oppAv = (m.opp && m.opp.avatar) ? m.opp.avatar : "🤖";
             const oppAvId = (m.opp && m.opp.avatarId) ? m.opp.avatarId : null;
             const useKit = !!(oppAvId || m.mode === "online" || oppAv === "👤");
@@ -11216,18 +11406,22 @@ try {
               ? getAvatarMarkup(oppAvId || fallbackKitId)
               : oppAv;
             const hasSnap = !!(m.snapshot && Array.isArray(m.snapshot.board));
+            const midHtml = profileHistoryTab === "countdown3"
+              ? (m.score ? `<span class="c3-score-pill">${m.score}</span>` : `<span style="width:32px;display:inline-block;"></span>`)
+              : `<button class="replay-btn" title="Tekrarı Gör" ${hasSnap ? `onclick="openReplayModal(${origIdx})"` : 'disabled style="opacity:0.35;"'}>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                </button>`;
+            const timeTxt = m.ts ? formatMatchTimeAgo(m.ts) : (m.time || "Az önce");
             return `
               <div class="match-row">
                 <div class="match-row-players">
-                  <div class="match-p-line">${m.myName || "Guest"}</div>
+                  <div class="match-p-line">${m.myName || myFallbackName}</div>
                   <div class="match-vs-line">vs <span class="mini-av${useKit ? ' is-kit' : ''}">${oppAvHtml}</span> ${oppName}</div>
                 </div>
-                <button class="replay-btn" title="Tekrarı Gör" ${hasSnap ? `onclick="openReplayModal(${idx})"` : 'disabled style="opacity:0.35;"'}>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                </button>
+                ${midHtml}
                 <div class="match-meta">
                   <div class="match-delta" style="color:${color};">${dStr}</div>
-                  <div class="match-time">${formatMatchTimeAgo(m.ts)}</div>
+                  <div class="match-time">${timeTxt}</div>
                 </div>
               </div>`;
           }).join("");
@@ -12390,6 +12584,13 @@ try {
           myEloEl.textContent = `${c3Elo} Elo`;
           myEloEl.style.color = lg.color;
         }
+        const pC3Big = document.getElementById("profileC3EloBig");
+        if (pC3Big) {
+          pC3Big.textContent = lg.nextElo ? `${c3Elo} / ${lg.nextElo}` : `${c3Elo} ELO`;
+          pC3Big.style.color = lg.color;
+        }
+        const pC3Sub = document.getElementById("profileC3LeagueSub");
+        if (pC3Sub && lg.name) pC3Sub.textContent = lg.name;
       }
 
       function loadStats() {
@@ -13574,10 +13775,13 @@ try {
           const codeOutcome = outcome === "win" ? "W" : (outcome === "loss" ? "L" : "D");
           fxMatchHistory.unshift({
             id: "c3_" + Date.now(),
+            ts: Date.now(),
             mode: "countdown3",
             outcome: codeOutcome,
             eloDelta: delta,
-            opp: { name: `${state.oppName} (3'ten Geriye)`, avatar: "⏱️" },
+            score: `${state.myScore} - ${state.oppScore}`,
+            myName: (typeof playerState !== "undefined" && playerState.name) ? playerState.name : "Guest",
+            opp: { name: state.oppName, avatar: "⏱️", avatarId: state.oppAvatarId || "kit_gs" },
             time: "Az önce"
           });
           if (fxMatchHistory.length > 20) fxMatchHistory = fxMatchHistory.slice(0, 20);

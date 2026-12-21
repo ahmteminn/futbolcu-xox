@@ -1,4 +1,4 @@
-const CACHE = 'futbolcu-xox-ui-v92';
+const CACHE = 'futbolcu-xox-ui-v93';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png', './bgm.mp3'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
