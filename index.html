@@ -6404,6 +6404,9 @@
     }
 
     /* Redesigned Concept A Main Lobby */
+    .bg-lobby-scrim {
+      background: linear-gradient(180deg, rgba(6, 10, 18, 0.68) 0%, rgba(6, 10, 18, 0.18) 38%, rgba(6, 10, 18, 0.42) 66%, rgba(6, 10, 18, 0.92) 100%);
+    }
     #scrLobby {
       overflow-y: auto;
       overflow-x: hidden;
@@ -6473,13 +6476,13 @@
       position: relative;
       inset: auto;
       flex: 1;
-      width: min(92%, 352px);
+      width: min(82%, 312px);
       min-width: 0;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      padding: 22px 0 calc(84px + env(safe-area-inset-bottom));
+      padding: 16px 0 calc(92px + env(safe-area-inset-bottom));
       pointer-events: auto;
     }
     #scrLobby .lobby-hero-center {
@@ -6524,8 +6527,12 @@
       transition: width 300ms ease, background-color 240ms ease;
     }
     .lobby-pitch-spacer {
-      flex: 1;
-      min-height: 18px;
+      flex: 0.55;
+      min-height: 14px;
+    }
+    .lobby-bottom-spacer {
+      flex: 0.45;
+      min-height: 24px;
     }
     .lobby-action-stack {
       display: flex;
@@ -6537,7 +6544,7 @@
       width: 100%;
       max-width: none;
       height: auto;
-      padding: 14px 14px 14px 18px;
+      padding: 13px 13px 13px 16px;
       border-radius: 18px;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       color: #090d14;
@@ -6568,7 +6575,7 @@
       flex-wrap: nowrap;
     }
     .lobby-oyna-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       letter-spacing: 0.04em;
       line-height: 1.05;
@@ -6578,11 +6585,11 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(9, 13, 20, 0.08);
       border: 1px solid rgba(9, 13, 20, 0.12);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #0f172a;
       font-variant-numeric: tabular-nums;
@@ -6858,6 +6865,7 @@
             </button>
           </div>
         </div>
+        <div class="lobby-bottom-spacer" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -8761,7 +8769,7 @@
     </div>
 
     <div id="fxSplash" class="fx-splash is-active" role="status" aria-live="polite" aria-label="Oyun yükleniyor">
-      <div id="fxSplashBg" class="fx-splash-bg bg-lobby"></div>
+      <div id="fxSplashBg" class="fx-splash-bg"></div>
       <div class="fx-splash-content">
         <img id="fxSplashLogo" class="fx-splash-logo" alt="Futbolcu XOX" />
         <div class="fx-splash-sub">SAHA HAZIRLANIYOR</div>
@@ -8843,6 +8851,13 @@ try {
         } catch (e) { resolve(); }
       });
     }));
+    try {
+      const _spElo = parseInt(localStorage.getItem("fxox_elo") || "0", 10) || 0;
+      let _spArena = ARENAS[0];
+      ARENAS.forEach(a => { if (_spElo >= a.minElo) _spArena = a; });
+      const _spBg = document.getElementById("fxSplashBg");
+      if (_spBg && _spArena) _spBg.style.backgroundImage = `url('${_spArena.img}')`;
+    } catch (e) {}
 
     let activeArenaKey = "kl";
     let searchTimerId = null;
@@ -9193,7 +9208,7 @@ try {
         animateArenaBackground("al", true);
       } else if (name === "countdown3") {
         animateArenaBackground(activeArenaKey, true);
-      } else if (name === "profile" || name === "editProfile" || name === "search" || name === "settings") {
+      } else if (name === "lobby" || name === "profile" || name === "editProfile" || name === "search" || name === "settings") {
         animateArenaBackground(activeArenaKey, true);
       }
 
@@ -9215,7 +9230,7 @@ try {
       bgTunnelScrim.style.display = "none";
 
       if (name === "lobby") {
-        bgLobby.style.opacity = "1";
+        setArenaBgVisible(true);
         bgLobbyScrim.style.display = "block";
       } else if (name === "searching") {
         bgTunnel.style.opacity = "1";
@@ -12145,6 +12160,11 @@ try {
       if (lobbyXoxEloText) lobbyXoxEloText.textContent = `${lg.code} · ${myElo} ELO`;
       const lobbyXoxEloDot = document.getElementById("lobbyXoxEloDot");
       if (lobbyXoxEloDot) lobbyXoxEloDot.style.background = lg.color;
+      const lobbyScr = document.getElementById("scrLobby");
+      if (lobbyScr && lobbyScr.classList.contains("is-active") && typeof getMyEloArenaKey === "function" && typeof animateArenaBackground === "function") {
+        activeArenaKey = getMyEloArenaKey();
+        animateArenaBackground(activeArenaKey, true);
+      }
       if (window.FXCountdown3 && typeof window.FXCountdown3.syncLobbyUI === "function") window.FXCountdown3.syncLobbyUI();
       if (myEloEl) { myEloEl.textContent = `${myElo} Elo`; myEloEl.style.color = lg.color; }
       if (oppEloEl && typeof matchState !== "undefined" && Number.isFinite(matchState.botElo)) {
