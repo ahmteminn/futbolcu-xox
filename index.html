@@ -5909,14 +5909,16 @@
         0 8px 20px rgba(0, 0, 0, 0.58);
     }
     /* FX_QUICK_MATCH_DRAWER_V68 */
-    #scrQuickMatch .quick-vs-single {
+    #scrQuickMatch .quick-vs-single,
+    #scrCountdown3 .quick-vs-single {
       position: relative;
       display: flex !important;
       justify-content: center;
       align-items: center;
       margin-top: 6px;
     }
-    #scrQuickMatch .quick-vs-single .fx-shield-wrap {
+    #scrQuickMatch .quick-vs-single .fx-shield-wrap,
+    #scrCountdown3 .quick-vs-single .fx-shield-wrap {
       width: min(46%, 172px);
       flex: 0 0 auto;
     }
@@ -5937,11 +5939,17 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: rgba(148, 163, 184, 0.55);
     }
-    #scrQuickMatch .quick-sheet-wrap {
+    #scrQuickMatch .quick-sheet-wrap,
+    #scrCountdown3 .quick-sheet-wrap {
       position: relative;
       margin-top: 76px;
     }
-    #scrQuickMatch .quick-search-drawer {
+    #scrCountdown3 .setup-sheet {
+      position: relative;
+      z-index: 2;
+    }
+    #scrQuickMatch .quick-search-drawer,
+    #scrCountdown3 .quick-search-drawer {
       position: absolute;
       left: 50%;
       bottom: calc(100% - 1px);
@@ -5965,19 +5973,22 @@
       transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1;
     }
-    #scrQuickMatch .quick-search-drawer.is-open {
+    #scrQuickMatch .quick-search-drawer.is-open,
+    #scrCountdown3 .quick-search-drawer.is-open {
       opacity: 1;
       transform: translate(-50%, 0) scaleY(1);
       pointer-events: auto;
     }
-    #scrQuickMatch .qsd-bar {
+    #scrQuickMatch .qsd-bar,
+    #scrCountdown3 .qsd-bar {
       width: 48px;
       height: 3px;
       border-radius: 999px;
       background: rgba(96, 165, 250, 0.78);
       margin-bottom: 4px;
     }
-    #scrQuickMatch .qsd-row {
+    #scrQuickMatch .qsd-row,
+    #scrCountdown3 .qsd-row {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -5987,7 +5998,8 @@
       color: #e2e8f0;
       letter-spacing: 0.01em;
     }
-    #scrQuickMatch .qsd-dot {
+    #scrQuickMatch .qsd-dot,
+    #scrCountdown3 .qsd-dot {
       width: 7px;
       height: 7px;
       border-radius: 999px;
@@ -5995,7 +6007,8 @@
       box-shadow: 0 0 8px rgba(96, 165, 250, 0.85);
       animation: fxQsdPulse 1.2s ease-in-out infinite;
     }
-    #scrQuickMatch .qsd-timer {
+    #scrQuickMatch .qsd-timer,
+    #scrCountdown3 .qsd-timer {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 24px;
       font-weight: 800;
@@ -6455,16 +6468,50 @@
           </div>
 
           <div id="c3PanelQuick" class="c3-tabpanel" role="tabpanel" aria-labelledby="c3TabQuick">
-            <div class="c3-room-card">
-              <div class="c3-card-title">⚡ Online 1v1 · ELO'lu Düello</div>
-              <div class="c3-card-sub">İlk 2 puana ulaşan kazanır. Galibiyet <strong>+25 ELO</strong>, beraberlik <strong>+5</strong>, mağlubiyet <strong>-15 ELO</strong>.</div>
-              <div id="c3QuickSearchBox" class="c3-search-pill">
-                <span id="c3QuickSearchTxt">Rakip aranıyor...</span>
-                <span id="c3QuickSearchTimer" class="c3-search-timer">00:00</span>
+            <div class="bot-vs-stage quick-vs-single" id="c3QuickVsStage">
+              <div class="fx-shield-wrap js-my-shield" data-frame="classic">
+                <div class="fx-shield-card">
+                  <img class="fx-shield-bg js-my-card-bg" src="" alt="" />
+                  <div class="fx-shield-foot">
+                    <div class="fx-shield-avrow">
+                      <span class="fx-shield-av js-pb-avatar"></span>
+                    </div>
+                    <div class="fx-shield-name js-player-name">Guest</div>
+                    <div class="fx-shield-meta-row">
+                      <span class="fx-shield-lv js-player-lv">Sv.1</span>
+                      <span class="fx-shield-sep" aria-hidden="true"></span>
+                      <span class="fx-shield-elo js-elo-badge">0</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <button id="c3QuickBtn" type="button" class="cta-primary" onclick="FXCountdown3.onQuickBtnClick()">
-                <span id="c3QuickBtnLabel">RAKİP BUL</span>
-              </button>
+            </div>
+
+            <div class="quick-sheet-wrap">
+              <div id="c3SearchDrawer" class="quick-search-drawer" aria-live="polite">
+                <span class="qsd-bar" aria-hidden="true"></span>
+                <div class="qsd-row">
+                  <span class="qsd-dot" aria-hidden="true"></span>
+                  <span id="c3SearchDrawerTitle">Rakip bulunuyor</span>
+                </div>
+                <div id="c3SearchTimer" class="qsd-timer">00:00</div>
+              </div>
+
+              <div class="setup-sheet glass-card" style="position:relative;z-index:2;">
+                <div style="background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.32);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;">
+                  <div style="font-size:13px;font-weight:700;color:#eef0f5;">3’ten Geriye · ELO'lu 1v1</div>
+                  <div style="font-size:12px;color:#9aa3b5;line-height:1.4;">BO3 düello: İlk 2 puana ulaşan kazanır. Galibiyet <strong>+25 ELO</strong>, beraberlik <strong>+5</strong>, mağlubiyet <strong>-15 ELO</strong>.</div>
+                </div>
+
+                <button id="c3QuickBtn" type="button" class="cta-primary" onclick="FXCountdown3.onQuickBtnClick()">
+                  <span id="c3QuickBtnLabel">RAKİP BUL</span>
+                  <span class="cta-arrow">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                  </span>
+                </button>
+              </div>
             </div>
 
             <div class="daily-rules-box">
@@ -6479,29 +6526,80 @@
           </div>
 
           <div id="c3PanelRoom" class="c3-tabpanel" role="tabpanel" aria-labelledby="c3TabRoom" hidden>
-            <div class="c3-room-card">
-              <div class="c3-card-title">Oda Kur</div>
-              <div class="c3-card-sub">4 haneli kodu arkadaşına gönder, ikiniz de katılınca maçı başlat.</div>
-              <div id="c3CodeBox" class="c3-code-box">
-                <div>
-                  <div style="font-size:9.5px;font-weight:800;color:#7dd3fc;letter-spacing:0.06em;">ODA KODU</div>
-                  <div id="c3RoomCodeVal" class="c3-code-val">----</div>
+            <div class="bot-vs-stage" id="c3RoomVsStage">
+              <div class="fx-shield-wrap js-my-shield" data-frame="classic">
+                <div class="fx-shield-card">
+                  <img class="fx-shield-bg js-my-card-bg" src="" alt="" />
+                  <div class="fx-shield-foot">
+                    <div class="fx-shield-avrow">
+                      <span class="fx-shield-av js-pb-avatar"></span>
+                    </div>
+                    <div class="fx-shield-name js-player-name">Guest</div>
+                    <div class="fx-shield-meta-row">
+                      <span class="fx-shield-lv js-player-lv">Sv.1</span>
+                      <span class="fx-shield-sep" aria-hidden="true"></span>
+                      <span class="fx-shield-elo js-elo-badge">0</span>
+                    </div>
+                  </div>
                 </div>
-                <button type="button" class="c3-btn-ghost" onclick="FXCountdown3.copyRoomCode()">Kopyala</button>
               </div>
-              <div id="c3RoomStatus" class="c3-card-sub" style="color:#cbd5e1;"></div>
-              <div class="c3-btn-row">
-                <button id="c3CreateRoomBtn" type="button" class="c3-btn-ghost" onclick="FXCountdown3.createRoom()">Oda Kur</button>
-                <button id="c3StartRoomBtn" type="button" class="cta-primary" style="height:38px;font-size:12px;" disabled onclick="FXCountdown3.startHostRoomMatch()">MAÇI BAŞLAT</button>
+
+              <div class="bot-vs-orb">VS</div>
+
+              <div class="fx-shield-wrap is-waiting" id="c3RoomOppCard" data-frame="classic">
+                <div class="fx-shield-card">
+                  <img class="fx-shield-bg" id="c3RoomOppBg" src="" alt="" />
+                  <div class="fx-shield-foot">
+                    <div class="fx-shield-avrow">
+                      <span class="fx-shield-av is-question" id="c3RoomOppAvatar">?</span>
+                    </div>
+                    <div id="c3RoomOppName" class="fx-shield-name">Rakip Bekleniyor</div>
+                    <div class="fx-shield-meta-row">
+                      <span class="fx-shield-lv" id="c3RoomOppSub">Sv.?</span>
+                      <span class="fx-shield-sep" aria-hidden="true"></span>
+                      <span id="c3RoomOppElo" class="fx-shield-elo">---</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="c3-room-card">
-              <div class="c3-card-title">Odaya Katıl</div>
-              <div class="c3-join-row">
-                <input id="c3JoinInput" class="c3-input" type="text" maxlength="6" placeholder="Oda kodu (ör. A7K2)" autocapitalize="characters" autocomplete="off" />
-                <button id="c3JoinBtn" type="button" class="c3-btn-ghost" style="background:#f8fafc;color:#0b0d14;border:0;" onclick="FXCountdown3.joinRoom()">Katıl</button>
+            <div class="setup-sheet glass-card">
+              <div class="segmented cols-2" id="c3RoomModeTabs">
+                <button type="button" id="c3RoomTabCreate" class="seg-btn is-active" onclick="FXCountdown3.switchRoomSubTab('create')">Oda Kur</button>
+                <button type="button" id="c3RoomTabJoin" class="seg-btn" onclick="FXCountdown3.switchRoomSubTab('join')">Odaya Katıl</button>
               </div>
+
+              <div id="c3RoomCreatePanel" style="display:flex;flex-direction:column;gap:12px;">
+                <div id="c3CodeBox" class="room-code-box" style="display:none;">
+                  <div>
+                    <div id="c3RoomCodeVal" class="room-code">----</div>
+                    <div style="font-size:11.5px;color:var(--text-2);margin-top:2px;">Arkadaşına bu kodu gönder</div>
+                  </div>
+                  <button type="button" class="copy-btn" onclick="FXCountdown3.copyRoomCode()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <span>Kopyala</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="c3RoomJoinPanel" style="display:none;flex-direction:column;gap:10px;padding:8px 0;">
+                <div class="section-label" style="text-align:center;">ODA KODUNU GİR</div>
+                <input id="c3JoinInput" class="join-input" type="text" placeholder="Örn. A7K9" maxlength="10" autocapitalize="characters" autocomplete="off" />
+              </div>
+
+              <div id="c3RoomStatus" class="online-status-note"></div>
+              <button id="c3RoomPrimaryBtn" type="button" class="cta-primary" onclick="FXCountdown3.onRoomPrimaryAction()">
+                <span id="c3RoomCtaLabel">ODA KUR</span>
+                <span class="cta-arrow">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </span>
+              </button>
             </div>
           </div>
         </div>
@@ -12207,6 +12305,7 @@ try {
       const BOT_SKINS = ["stadium","glacial","flare","gold"];
 
       let activeTab = "quick";
+      let roomSubTab = "create";
       let tabKeysBound = false;
       let stats = loadStats();
       let cachedCritPools = null;
@@ -12498,6 +12597,123 @@ try {
           if (btn && typeof btn.focus === "function") btn.focus();
         }
         if (playClick && changed && typeof Sound !== "undefined") Sound.click();
+        if (next === "room") {
+          if (typeof syncPlayerUI === "function") syncPlayerUI();
+          if (typeof syncEloUI === "function") syncEloUI();
+          updateRoomUI();
+        }
+      }
+
+      function switchRoomSubTab(tab, playClick = true) {
+        const next = tab === "join" ? "join" : "create";
+        roomSubTab = next;
+        const bC = document.getElementById("c3RoomTabCreate");
+        const bJ = document.getElementById("c3RoomTabJoin");
+        const pC = document.getElementById("c3RoomCreatePanel");
+        const pJ = document.getElementById("c3RoomJoinPanel");
+        if (bC) bC.classList.toggle("is-active", next === "create");
+        if (bJ) bJ.classList.toggle("is-active", next === "join");
+        if (pC) pC.style.display = next === "create" ? "flex" : "none";
+        if (pJ) pJ.style.display = next === "join" ? "flex" : "none";
+        if (playClick && typeof Sound !== "undefined") Sound.click();
+        updateRoomUI();
+      }
+
+      function updateRoomUI() {
+        const card = document.getElementById("c3RoomOppCard");
+        const bg = document.getElementById("c3RoomOppBg");
+        const av = document.getElementById("c3RoomOppAvatar");
+        const nm = document.getElementById("c3RoomOppName");
+        const el = document.getElementById("c3RoomOppElo");
+        const sb = document.getElementById("c3RoomOppSub");
+        const btn = document.getElementById("c3RoomPrimaryBtn");
+        const lbl = document.getElementById("c3RoomCtaLabel");
+
+        const connected = !!(state.oppConnected && !state.isQuick && state.roomCode);
+        if (card && av && nm && el && sb) {
+          if (connected) {
+            const lg = typeof getLeagueInfo === "function" ? getLeagueInfo(state.oppElo) : { color: "#fb923c" };
+            const skinObj = typeof getCardSkinObj === "function" ? getCardSkinObj(state.oppCardSkinId || "stadium") : { img: "", themeColor: "#60a5fa" };
+            card.classList.remove("is-waiting");
+            card.classList.add("is-ready");
+            card.style.setProperty("--elo-color", lg.color);
+            card.style.setProperty("--card-theme-color", skinObj.themeColor || "#60a5fa");
+            if (bg) bg.src = skinObj.img || "";
+            av.classList.remove("is-question");
+            av.innerHTML = getAvatarSvg(state.oppAvatarId || "kit_gs");
+            nm.textContent = state.oppName || "Rakip";
+            el.textContent = String(state.oppElo || 0);
+            el.style.color = lg.color;
+            sb.textContent = `Sv.${state.oppLevel || 1}`;
+            sb.style.color = typeof getLevelColor === "function" ? getLevelColor(state.oppLevel || 1) : "#cbd5e1";
+          } else {
+            card.classList.add("is-waiting");
+            card.classList.remove("is-ready");
+            card.style.setProperty("--elo-color", "#64748b");
+            card.style.setProperty("--card-theme-color", "#64748b");
+            if (bg && typeof getCardSkinObj === "function") bg.src = getCardSkinObj("stadium").img || "";
+            av.classList.add("is-question");
+            av.textContent = "?";
+            nm.textContent = "Rakip Bekleniyor";
+            el.textContent = "---";
+            el.style.color = "#94a3b8";
+            sb.textContent = "Sv.?";
+            sb.style.color = "#94a3b8";
+          }
+        }
+
+        if (btn && lbl) {
+          if (roomSubTab === "create") {
+            if (connected && state.role === "host") {
+              lbl.textContent = "OYUNA BAŞLA";
+              btn.classList.add("is-start-ready");
+              btn.disabled = false;
+            } else if (state.roomCode && state.role === "host") {
+              lbl.textContent = "RAKİP BEKLENİYOR...";
+              btn.classList.remove("is-start-ready");
+              btn.disabled = true;
+            } else {
+              lbl.textContent = "ODA KUR";
+              btn.classList.remove("is-start-ready");
+              btn.disabled = false;
+            }
+          } else {
+            btn.classList.remove("is-start-ready");
+            if (connected && state.role === "guest") {
+              lbl.textContent = "ODA SAHİBİ BEKLENİYOR...";
+              btn.disabled = true;
+            } else {
+              lbl.textContent = "ODAYA KATIL";
+              btn.disabled = false;
+            }
+          }
+        }
+      }
+
+      function onRoomPrimaryAction() {
+        if (roomSubTab === "create") {
+          if (state.oppConnected && state.role === "host" && !state.isQuick) {
+            startHostRoomMatch();
+          } else {
+            createRoom();
+          }
+        } else {
+          joinRoom();
+        }
+      }
+
+      function resetRoomState() {
+        state.roomCode = "";
+        state.oppConnected = false;
+        state.isBot = false;
+        state.isQuick = false;
+        const box = document.getElementById("c3CodeBox");
+        const val = document.getElementById("c3RoomCodeVal");
+        const st = document.getElementById("c3RoomStatus");
+        if (box) box.style.display = "none";
+        if (val) val.textContent = "----";
+        if (st) st.textContent = "";
+        updateRoomUI();
       }
 
       function bindTabKeyboard() {
@@ -12617,12 +12833,14 @@ try {
 
       function startSearchUI() {
         searchStartTs = Date.now();
-        const box = document.getElementById("c3QuickSearchBox");
+        const dr = document.getElementById("c3SearchDrawer");
+        const dt = document.getElementById("c3SearchDrawerTitle");
+        const tmr = document.getElementById("c3SearchTimer");
         const lbl = document.getElementById("c3QuickBtnLabel");
-        const tmr = document.getElementById("c3QuickSearchTimer");
-        if (box) box.classList.add("is-show");
-        if (lbl) lbl.textContent = "ARAMAYI İPTAL ET";
+        if (dt) dt.textContent = "Rakip bulunuyor";
         if (tmr) tmr.textContent = "00:00";
+        if (dr) dr.classList.add("is-open");
+        if (lbl) lbl.textContent = "ARAMAYI İPTAL ET";
         if (searchTimer) clearInterval(searchTimer);
         searchTimer = setInterval(() => {
           if (tmr) tmr.textContent = fmtMMSS(Date.now() - searchStartTs);
@@ -12632,9 +12850,9 @@ try {
       function stopSearchUI() {
         if (searchTimer) { clearInterval(searchTimer); searchTimer = null; }
         if (botSearchTimer) { clearTimeout(botSearchTimer); botSearchTimer = null; }
-        const box = document.getElementById("c3QuickSearchBox");
+        const dr = document.getElementById("c3SearchDrawer");
         const lbl = document.getElementById("c3QuickBtnLabel");
-        if (box) box.classList.remove("is-show");
+        if (dr) dr.classList.remove("is-open");
         if (lbl) lbl.textContent = "RAKİP BUL";
       }
 
@@ -12643,7 +12861,9 @@ try {
         botSearchTimer = setTimeout(() => {
           botSearchTimer = null;
           if (state.active) return;
-          stopSearchUI();
+          const dt = document.getElementById("c3SearchDrawerTitle");
+          if (dt) dt.textContent = "Rakip bulundu!";
+          if (searchTimer) { clearInterval(searchTimer); searchTimer = null; }
           const curElo = typeof myElo === "number" ? myElo : 0;
           const lg = typeof getDiffKeyForElo === "function" ? getDiffKeyForElo(curElo) : "easy";
           const names = BOT_POOL_BY_LEAGUE[lg] || BOT_POOL_BY_LEAGUE.easy;
@@ -12659,7 +12879,11 @@ try {
           state.oppLevel = Math.max(1, (typeof playerLevel === "number" ? playerLevel : 1) + (Math.random() < 0.5 ? 0 : 1));
           state.oppAvatarId = BOT_KITS[Math.floor(Math.random() * BOT_KITS.length)];
           state.oppCardSkinId = BOT_SKINS[Math.floor(Math.random() * BOT_SKINS.length)];
-          beginMatch();
+          phaseTimer = setTimeout(() => {
+            phaseTimer = null;
+            stopSearchUI();
+            beginMatch();
+          }, 450);
         }, waitMs);
       }
 
@@ -12719,17 +12943,17 @@ try {
         const box = document.getElementById("c3CodeBox");
         const val = document.getElementById("c3RoomCodeVal");
         const st = document.getElementById("c3RoomStatus");
-        const btn = document.getElementById("c3StartRoomBtn");
-        if (box) box.classList.add("is-show");
+        if (box) box.style.display = "flex";
         if (val) val.textContent = code;
         if (st) st.textContent = "Oda hazır — arkadaşının katılması bekleniyor...";
-        if (btn) btn.disabled = true;
+        updateRoomUI();
       }
 
       function onRoomError(msg) {
         const st = document.getElementById("c3RoomStatus");
         if (st) st.textContent = msg || "Oda hatası";
         if (typeof showToast === "function") showToast(msg || "Oda hatası");
+        updateRoomUI();
       }
 
       function onRoomMatched(msg) {
@@ -12757,13 +12981,12 @@ try {
           }
         } else {
           const st = document.getElementById("c3RoomStatus");
-          const btn = document.getElementById("c3StartRoomBtn");
           if (st) {
             st.textContent = state.role === "host"
-              ? `${state.oppName} odaya katıldı! Maçı başlatabilirsin.`
-              : `${state.oppName} odasına bağlandın! Başlatması bekleniyor...`;
+              ? `${state.oppName} odaya katıldı! Oyunu başlatabilirsin.`
+              : `${state.oppName} odasına bağlandın! Oda sahibinin başlatması bekleniyor...`;
           }
-          if (btn) btn.disabled = (state.role !== "host");
+          updateRoomUI();
           if (typeof Sound !== "undefined") Sound.correct();
         }
       }
@@ -13504,9 +13727,12 @@ try {
 
       function onOpen() {
         bindTabKeyboard();
+        if (typeof syncPlayerUI === "function") syncPlayerUI();
+        if (typeof syncEloUI === "function") syncEloUI();
         if (!state.active) {
           showLobbyView();
           switchTab(activeTab, false, false);
+          updateRoomUI();
         }
       }
 
@@ -13516,6 +13742,7 @@ try {
           clearAllTimers();
           state.active = false;
           state.phase = "idle";
+          resetRoomState();
         }
       }
 
@@ -13528,6 +13755,9 @@ try {
         onLeaveScreen,
         onBackClick,
         switchTab,
+        switchRoomSubTab,
+        onRoomPrimaryAction,
+        updateRoomUI,
         syncLobbyUI,
         reloadFromStorage,
         onQuickBtnClick,
