@@ -6471,7 +6471,7 @@
               <div class="daily-rules-title">Nasıl Oynanır?</div>
               <ul>
                 <li><strong>Tur 1:</strong> Kulüp × Ülke · <strong>Tur 2:</strong> Mevki × Kulüp (roller değişir) · <strong>Tur 3:</strong> Kulüp × Kulüp.</li>
-                <li>İki oyuncu aynı anda gizli seçim yapar (<strong>30 sn</strong>). Rakibin kartı 3D animasyonla açılır, <strong>3-2-1</strong> sayılır.</li>
+                <li>İki oyuncu aynı anda gizli seçim yapar (<strong>30 sn</strong>). Önce <strong>3-2-1</strong> sayılır; süre bitince rakibin kartı 3D açılır ve tahmin aynı anda başlar.</li>
                 <li><strong>60 sn / 2 hak:</strong> İlk doğru futbolcuyu yazan puanı alır!</li>
                 <li>İki taraf da bilemezse roller değişip el en fazla <strong>1 kez</strong> tekrarlanır (maks. 6 el).</li>
               </ul>
@@ -12869,7 +12869,7 @@ try {
         if (ff) ff.classList.toggle("is-ready", state.oppLocked);
         if (fs) fs.textContent = state.oppLocked ? "Hazır ✓" : "Seçiyor...";
 
-        const revealed = ["invalid", "reveal", "countdown", "guess", "round_end", "match_end"].includes(state.phase);
+        const revealed = ["invalid", "guess", "round_end", "match_end"].includes(state.phase);
         if (fw) fw.classList.toggle("is-revealed", revealed);
         if (state.oppCrit && revealed) {
           if (ob) {
@@ -13017,25 +13017,18 @@ try {
         }
 
         lastRoundPair = { a: state.myCrit, b: state.oppCrit };
-        state.phase = "reveal";
-        renderCritCards();
-        updateScoreboardHeader("Açılıyor...", "Açılıyor...", "Hazır", "#fbbf24");
-
-        // Slow card flip (~800ms) -> 3-2-1 countdown inside player guess box
-        phaseTimer = setTimeout(() => {
-          phaseTimer = null;
-          if (!state.active || state.phase !== "reveal") return;
-          startCountdownPhase();
-        }, 850);
+        // Start 3-2-1 while opponent's criterion stays hidden (?); reveal & guess open together at 0
+        startCountdownPhase();
       }
 
       function startCountdownPhase() {
         state.phase = "countdown";
         state.countdownVal = 3;
+        renderCritCards();
         const pairEl = document.getElementById("c3CountdownPair");
         const numEl = document.getElementById("c3CountdownNum");
-        if (pairEl && state.myCrit && state.oppCrit) {
-          pairEl.textContent = `${state.myCrit.label} × ${state.oppCrit.label}`;
+        if (pairEl && state.myCrit) {
+          pairEl.textContent = `${state.myCrit.label} × ?`;
         }
         const bump = (n) => {
           if (numEl) {
@@ -13115,6 +13108,7 @@ try {
         state.phase = "guess";
         state.myAttemptsLeft = 2;
         state.oppAttemptsLeft = 2;
+        renderCritCards();
         const inp = document.getElementById("c3GuessInput");
         const wb = document.getElementById("c3WrongBanner");
         if (inp) { inp.value = ""; inp.disabled = false; }
