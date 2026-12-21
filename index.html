@@ -6469,7 +6469,7 @@
 
           <div id="c3PanelQuick" class="c3-tabpanel" role="tabpanel" aria-labelledby="c3TabQuick">
             <div class="bot-vs-stage quick-vs-single" id="c3QuickVsStage">
-              <div class="fx-shield-wrap js-my-shield" data-frame="classic">
+              <div id="c3QuickMyShield" class="fx-shield-wrap js-my-shield" data-frame="classic">
                 <div class="fx-shield-card">
                   <img class="fx-shield-bg js-my-card-bg" src="" alt="" />
                   <div class="fx-shield-foot">
@@ -6480,7 +6480,7 @@
                     <div class="fx-shield-meta-row">
                       <span class="fx-shield-lv js-player-lv">Sv.1</span>
                       <span class="fx-shield-sep" aria-hidden="true"></span>
-                      <span class="fx-shield-elo js-elo-badge">0</span>
+                      <span id="c3QuickMyElo" class="fx-shield-elo js-c3-elo">0</span>
                     </div>
                   </div>
                 </div>
@@ -6500,7 +6500,7 @@
               <div class="setup-sheet glass-card" style="position:relative;z-index:2;">
                 <div style="background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.32);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;">
                   <div style="font-size:13px;font-weight:700;color:#eef0f5;">3’ten Geriye · ELO'lu 1v1</div>
-                  <div style="font-size:12px;color:#9aa3b5;line-height:1.4;">BO3 düello: İlk 2 puana ulaşan kazanır. Galibiyet <strong>+25 ELO</strong>, beraberlik <strong>+5</strong>, mağlubiyet <strong>-15 ELO</strong>.</div>
+                  <div style="font-size:12px;color:#9aa3b5;line-height:1.4;">BO3 düello · Ayrı 3’ten Geriye ELO'su (<strong>+25 / +5 / -15</strong>).</div>
                 </div>
 
                 <button id="c3QuickBtn" type="button" class="cta-primary" onclick="FXCountdown3.onQuickBtnClick()">
@@ -6527,7 +6527,7 @@
 
           <div id="c3PanelRoom" class="c3-tabpanel" role="tabpanel" aria-labelledby="c3TabRoom" hidden>
             <div class="bot-vs-stage" id="c3RoomVsStage">
-              <div class="fx-shield-wrap js-my-shield" data-frame="classic">
+              <div id="c3RoomMyShield" class="fx-shield-wrap js-my-shield" data-frame="classic">
                 <div class="fx-shield-card">
                   <img class="fx-shield-bg js-my-card-bg" src="" alt="" />
                   <div class="fx-shield-foot">
@@ -6538,7 +6538,7 @@
                     <div class="fx-shield-meta-row">
                       <span class="fx-shield-lv js-player-lv">Sv.1</span>
                       <span class="fx-shield-sep" aria-hidden="true"></span>
-                      <span class="fx-shield-elo js-elo-badge">0</span>
+                      <span id="c3RoomMyElo" class="fx-shield-elo js-c3-elo">0</span>
                     </div>
                   </div>
                 </div>
@@ -12360,7 +12360,36 @@ try {
       };
 
       function defaultStats() {
-        return { wins: 0, losses: 0, draws: 0, played: 0, streak: 0, bestStreak: 0 };
+        return { elo: 0, wins: 0, losses: 0, draws: 0, played: 0, streak: 0, bestStreak: 0 };
+      }
+
+      function getElo() {
+        return Math.max(0, Number(stats.elo) || 0);
+      }
+
+      function syncC3EloUI() {
+        const c3Elo = getElo();
+        const lg = typeof getLeagueInfo === "function" ? getLeagueInfo(c3Elo) : { color: "#10b981" };
+        const stEl = document.getElementById("c3StatElo");
+        if (stEl) {
+          stEl.textContent = String(c3Elo);
+          stEl.style.color = lg.color;
+        }
+        document.querySelectorAll(".js-c3-elo").forEach(node => {
+          node.textContent = String(c3Elo);
+          node.style.color = lg.color;
+        });
+        ["c3QuickMyShield", "c3RoomMyShield"].forEach(id => {
+          const sh = document.getElementById(id);
+          if (sh && sh.style && typeof sh.style.setProperty === "function") {
+            sh.style.setProperty("--elo-color", lg.color);
+          }
+        });
+        const myEloEl = document.getElementById("c3MyElo");
+        if (myEloEl) {
+          myEloEl.textContent = `${c3Elo} Elo`;
+          myEloEl.style.color = lg.color;
+        }
       }
 
       function loadStats() {
@@ -12554,7 +12583,8 @@ try {
         if (w) w.textContent = String(stats.wins || 0);
         if (st) st.textContent = `🔥 ${stats.streak || 0}`;
         if (pl) pl.textContent = String(stats.played || 0);
-        if (el) el.textContent = String(typeof myElo === "number" ? myElo : 0);
+        if (el) el.textContent = String(getElo());
+        syncC3EloUI();
       }
 
       function syncLobbyUI() {
@@ -12570,7 +12600,7 @@ try {
           }
         }
         if (tag) {
-          tag.textContent = stats.wins > 0 ? `${stats.wins}G · ELO'lu` : "ELO'lu · 1v1";
+          tag.textContent = (stats.played > 0 || getElo() > 0) ? `${getElo()} ELO · ${stats.wins}G` : "Ayrı ELO · 1v1";
         }
       }
 
@@ -12600,7 +12630,10 @@ try {
         if (next === "room") {
           if (typeof syncPlayerUI === "function") syncPlayerUI();
           if (typeof syncEloUI === "function") syncEloUI();
+          syncC3EloUI();
           updateRoomUI();
+        } else {
+          syncC3EloUI();
         }
       }
 
@@ -12771,8 +12804,8 @@ try {
         const oppArt = document.getElementById("c3OppArt");
         const oppAv = document.getElementById("c3OppAvatar");
 
-        const myE = typeof myElo === "number" ? myElo : 0;
-        const myLg = typeof getLeagueInfo === "function" ? getLeagueInfo(myE) : { color: "#34d399" };
+        const myE = getElo();
+        const myLg = typeof getLeagueInfo === "function" ? getLeagueInfo(myE) : { color: "#10b981" };
         const oppLg = typeof getLeagueInfo === "function" ? getLeagueInfo(state.oppElo) : { color: "#fb923c" };
         if (myNameEl) myNameEl.textContent = (typeof playerState !== "undefined" && playerState.name) ? playerState.name : "Guest";
         if (myEloEl) { myEloEl.textContent = `${myE} Elo`; myEloEl.style.color = myLg.color; }
@@ -12864,7 +12897,7 @@ try {
           const dt = document.getElementById("c3SearchDrawerTitle");
           if (dt) dt.textContent = "Rakip bulundu!";
           if (searchTimer) { clearInterval(searchTimer); searchTimer = null; }
-          const curElo = typeof myElo === "number" ? myElo : 0;
+          const curElo = getElo();
           const lg = typeof getDiffKeyForElo === "function" ? getDiffKeyForElo(curElo) : "easy";
           const names = BOT_POOL_BY_LEAGUE[lg] || BOT_POOL_BY_LEAGUE.easy;
           const name = names[Math.floor(Math.random() * names.length)];
@@ -13354,7 +13387,7 @@ try {
 
       function scheduleBotGuess() {
         if (!state.isBot || state.phase !== "guess" || state.oppAttemptsLeft <= 0) return;
-        const curElo = typeof myElo === "number" ? myElo : 0;
+        const curElo = getElo();
         const lg = typeof getDiffKeyForElo === "function" ? getDiffKeyForElo(curElo) : "easy";
         const baseDelay = lg === "expert" ? 6500 : lg === "hard" ? 8500 : lg === "medium" ? 11500 : 14500;
         const delay = baseDelay + Math.floor(Math.random() * 6500);
@@ -13516,9 +13549,8 @@ try {
           delta += dailyEloBonus;
         }
 
-        const oldElo = typeof myElo === "number" ? myElo : 0;
-        myElo = Math.max(0, oldElo + delta);
-        try { localStorage.setItem("fxox_elo", String(myElo)); } catch (e) {}
+        const oldC3Elo = getElo();
+        stats.elo = Math.max(0, oldC3Elo + delta);
 
         stats.played = (Number(stats.played) || 0) + 1;
         if (outcome === "win") {
@@ -13569,6 +13601,7 @@ try {
         }
 
         if (typeof syncEloUI === "function") syncEloUI();
+        syncC3EloUI();
         if (window.FXAccount) window.FXAccount.syncNow(false);
         if (window.FXSocial) window.FXSocial.publishPublicProfile("online");
 
@@ -13588,7 +13621,7 @@ try {
         const rBtn = document.getElementById("c3RematchBtn");
         if (tEl) { tEl.textContent = reason || (outcome === "win" ? "Kazandın!" : outcome === "loss" ? "Kaybettin" : "Berabere!"); tEl.style.color = color; }
         if (sEl) sEl.textContent = `${state.myScore} - ${state.oppScore}`;
-        if (eEl) eEl.textContent = `${delta > 0 ? "+" : ""}${delta} ELO${dailyEloBonus ? " (⚡+10)" : ""} · ${oldElo} → ${myElo} ELO`;
+        if (eEl) eEl.textContent = `${delta > 0 ? "+" : ""}${delta} ELO${dailyEloBonus ? " (⚡+10)" : ""} · ${oldC3Elo} → ${stats.elo} (3’ten Geriye)`;
         if (hEl) {
           hEl.innerHTML = state.roundHistory.map(r => {
             const ic = r.winner === "me" ? "🟢" : (r.winner === "opp" ? "🔴" : "⚪");
@@ -13729,6 +13762,7 @@ try {
         bindTabKeyboard();
         if (typeof syncPlayerUI === "function") syncPlayerUI();
         if (typeof syncEloUI === "function") syncEloUI();
+        syncC3EloUI();
         if (!state.active) {
           showLobbyView();
           switchTab(activeTab, false, false);
@@ -13759,6 +13793,8 @@ try {
         onRoomPrimaryAction,
         updateRoomUI,
         syncLobbyUI,
+        getElo,
+        syncC3EloUI,
         reloadFromStorage,
         onQuickBtnClick,
         startOrganicBackfillQueue,
@@ -17500,13 +17536,19 @@ try {
         return c3SupportsServerQueue;
       }
 
+      function getMyC3ProfilePayload() {
+        const base = getMyProfilePayload();
+        base.elo = (window.FXCountdown3 && typeof window.FXCountdown3.getElo === "function") ? window.FXCountdown3.getElo() : 0;
+        return base;
+      }
+
       window.FXC3Transport = {
         createRoom() {
           if (typeof OnlineP2P !== "undefined" && OnlineP2P.state) OnlineP2P.state.gameMode = "countdown3";
           ensureWs(() => {
             ws.send(JSON.stringify({
               type: "create_room",
-              profile: getMyProfilePayload(),
+              profile: getMyC3ProfilePayload(),
               diff: "easy",
               pool: "countdown3",
               turnLimit: 30
@@ -17521,7 +17563,7 @@ try {
             ws.send(JSON.stringify({
               type: "join_room",
               code,
-              profile: getMyProfilePayload()
+              profile: getMyC3ProfilePayload()
             }));
           }, () => {
             if (window.FXCountdown3) window.FXCountdown3.onRoomError("Sunucuya bağlanılamadı.");
@@ -17536,13 +17578,14 @@ try {
               if (!wsQuickConnecting) return;
               wsQuickConnecting = false;
               wsQueueActive = true;
+              const c3Elo = (window.FXCountdown3 && typeof window.FXCountdown3.getElo === "function") ? window.FXCountdown3.getElo() : 0;
               ws.send(JSON.stringify({
                 type: "quick_match_join",
                 mode: "countdown3",
                 pool: "countdown3",
-                profile: getMyProfilePayload(),
+                profile: getMyC3ProfilePayload(),
                 seenBots: typeof getSeenBackfillBots === "function" ? getSeenBackfillBots() : [],
-                diff: (typeof getDiffKeyForElo === "function" && typeof myElo !== "undefined") ? getDiffKeyForElo(myElo) : "easy",
+                diff: (typeof getDiffKeyForElo === "function") ? getDiffKeyForElo(c3Elo) : "easy",
                 turnLimit: 30
               }));
             }, () => {
