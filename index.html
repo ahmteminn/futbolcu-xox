@@ -7157,6 +7157,387 @@
         transition: none;
       }
     }
+
+    /* FX_SOCIAL_UNSLOP_V112 — Graphite/Ink dark ramp, 4px rhythm, nested radii, single-row overcast dugout */
+    .bg-social {
+      background-image: url('./social-bench.jpg');
+      background-size: cover;
+      background-position: center center;
+      transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bg-social-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 13, 18, 0.88) 0%,
+        rgba(11, 13, 18, 0.78) 38%,
+        rgba(11, 13, 18, 0.40) 54%,
+        rgba(11, 13, 18, 0.12) 72%,
+        rgba(11, 13, 18, 0.42) 90%,
+        rgba(11, 13, 18, 0.86) 100%
+      );
+    }
+    #scrSocial .top-bar {
+      padding: max(12px, calc(env(safe-area-inset-top) + 4px)) 16px 8px;
+    }
+    #scrSocial .sub-header-title {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: #eef0f5;
+    }
+    #scrSocial .sub-body {
+      padding: 8px 16px calc(88px + env(safe-area-inset-bottom));
+      max-width: 400px;
+      gap: 0;
+    }
+    #scrSocial .fx-social-tabs {
+      padding: 4px;
+      gap: 4px;
+      border-radius: 12px;
+      background: rgba(17, 19, 24, 0.84);
+      border: 1px solid rgba(238, 240, 245, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      margin-bottom: 16px;
+    }
+    #scrSocial .fx-social-tab {
+      height: 36px;
+      padding: 0 8px;
+      gap: 6px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: #7a8296;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #scrSocial .fx-social-tab[aria-selected="true"] {
+      color: #eef0f5;
+      background: rgba(34, 38, 48, 0.94);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    #scrSocial .fx-social-tab[aria-selected="true"]::after {
+      display: none;
+    }
+    #scrSocial .fx-social-tab:focus-visible {
+      outline: 2px solid rgba(238, 240, 245, 0.65);
+      outline-offset: -2px;
+    }
+    #scrSocial .fx-social-tab-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: #7a8296;
+    }
+    #scrSocial .fx-social-tab[aria-selected="true"] .fx-social-tab-count {
+      color: #a3a9b8;
+    }
+    #scrSocial .fx-social-tab-badge {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 6px;
+      background: rgba(229, 72, 77, 0.20);
+      color: #f87171;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    #scrSocial .fx-social-tab-soon {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #7a8296;
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    #scrSocial .fx-social-panel-inner {
+      gap: 12px;
+    }
+    #scrSocial .fx-social-id-bar {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(17, 19, 24, 0.84);
+      border: 1px solid rgba(238, 240, 245, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      gap: 12px;
+    }
+    #scrSocial .fx-social-id-meta {
+      gap: 2px;
+    }
+    #scrSocial .fx-social-id-lbl {
+      font-size: 12px;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #7a8296;
+    }
+    #scrSocial .fx-social-id-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      color: #eef0f5;
+      line-height: 1.2;
+    }
+    #scrSocial .fx-social-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(238, 240, 245, 0.10);
+      background: rgba(28, 31, 39, 0.88);
+      color: #eef0f5;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #scrSocial .fx-social-copy-btn:hover {
+      background: rgba(40, 44, 54, 0.94);
+      border-color: rgba(238, 240, 245, 0.18);
+    }
+    #scrSocial .fx-social-copy-btn:active {
+      transform: scale(0.98);
+    }
+    #scrSocial .fx-social-copy-btn:focus-visible {
+      outline: 2px solid rgba(238, 240, 245, 0.65);
+      outline-offset: 2px;
+    }
+    #scrSocial .fx-social-add-card {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(17, 19, 24, 0.84);
+      border: 1px solid rgba(238, 240, 245, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      gap: 12px;
+    }
+    #scrSocial .fx-social-add-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #scrSocial .fx-social-hint {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 400;
+      color: #7a8296;
+      font-variant-numeric: tabular-nums;
+    }
+    #scrSocial .fx-social-section-lbl {
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #a3a9b8;
+      padding: 4px 0 0;
+    }
+    #scrSocial .fx-social-add-row {
+      gap: 8px;
+    }
+    #scrSocial .fx-social-add-input {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(238, 240, 245, 0.10);
+      background: rgba(10, 12, 16, 0.88);
+      color: #eef0f5;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #scrSocial .fx-social-add-input::placeholder {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: #7a8296;
+    }
+    #scrSocial .fx-social-add-input:focus {
+      border-color: rgba(238, 240, 245, 0.32);
+    }
+    #scrSocial .fx-social-add-btn {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      background: #eef0f5;
+      color: #111318;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #scrSocial .fx-social-add-btn:hover {
+      background: #ffffff;
+    }
+    #scrSocial .fx-social-add-btn:active {
+      transform: scale(0.98);
+    }
+    #scrSocial .fx-social-add-btn:focus-visible {
+      outline: 2px solid rgba(238, 240, 245, 0.65);
+      outline-offset: 2px;
+    }
+    #scrSocial .fx-social-list {
+      gap: 8px;
+    }
+    #scrSocial .fx-friend-card,
+    #scrSocial .fx-req-card {
+      min-height: 60px;
+      padding: 12px;
+      border-radius: 12px;
+      gap: 12px;
+      background: rgba(17, 19, 24, 0.84);
+      border: 1px solid rgba(238, 240, 245, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    #scrSocial .fx-friend-av {
+      width: 36px;
+      height: 36px;
+    }
+    #scrSocial .fx-friend-av svg {
+      width: 32px;
+      height: 32px;
+    }
+    #scrSocial .fx-presence-dot {
+      width: 8px;
+      height: 8px;
+      border: 2px solid #111318;
+      background: #7a8296;
+    }
+    #scrSocial .fx-presence-dot.is-online { background: #4cc38a; }
+    #scrSocial .fx-presence-dot.is-inmatch { background: #38bdf8; }
+    #scrSocial .fx-presence-dot.is-offline { background: #7a8296; }
+    #scrSocial .fx-friend-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #eef0f5;
+      letter-spacing: 0;
+    }
+    #scrSocial .fx-friend-meta {
+      font-size: 12px;
+      font-weight: 400;
+      color: #7a8296;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    #scrSocial .fx-friend-status {
+      font-size: 12px;
+      font-weight: 400;
+    }
+    #scrSocial .fx-friend-status.is-online { color: #4cc38a; }
+    #scrSocial .fx-friend-status.is-inmatch { color: #38bdf8; }
+    #scrSocial .fx-friend-status.is-offline { color: #7a8296; }
+    #scrSocial .fx-friend-actions {
+      gap: 8px;
+    }
+    #scrSocial .fx-btn-sm {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(238, 240, 245, 0.10);
+      background: rgba(28, 31, 39, 0.88);
+      color: #eef0f5;
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #scrSocial .fx-btn-sm:active {
+      transform: scale(0.98);
+    }
+    #scrSocial .fx-btn-invite,
+    #scrSocial .fx-btn-accept {
+      background: #eef0f5;
+      border-color: #eef0f5;
+      color: #111318;
+    }
+    #scrSocial .fx-btn-invite:disabled {
+      background: rgba(28, 31, 39, 0.70);
+      border-color: rgba(238, 240, 245, 0.08);
+      color: #7a8296;
+      opacity: 1;
+    }
+    #scrSocial .fx-btn-danger-ghost {
+      background: transparent;
+      border-color: rgba(238, 240, 245, 0.08);
+      color: #a3a9b8;
+    }
+    #scrSocial .fx-btn-danger-ghost.is-confirm {
+      background: rgba(229, 72, 77, 0.18);
+      border-color: rgba(229, 72, 77, 0.45);
+      color: #fca5a5;
+    }
+    #scrSocial .fx-social-empty {
+      padding: 20px 16px;
+      border-radius: 12px;
+      background: rgba(17, 19, 24, 0.78);
+      border: 1px solid rgba(238, 240, 245, 0.08);
+      color: #a3a9b8;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      text-align: left;
+    }
+    #scrSocial .social-hero {
+      padding: 20px 16px;
+      border-radius: 14px;
+      background: rgba(17, 19, 24, 0.86);
+      border: 1px solid rgba(238, 240, 245, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      gap: 8px;
+      align-items: flex-start;
+      text-align: left;
+    }
+    #scrSocial .social-hero-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(28, 31, 39, 0.90);
+      border: 1px solid rgba(238, 240, 245, 0.08);
+      color: #a3a9b8;
+      margin-bottom: 4px;
+    }
+    #scrSocial .social-hero-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #eef0f5;
+      letter-spacing: 0;
+    }
+    #scrSocial .social-hero-desc {
+      font-size: 13px;
+      font-weight: 400;
+      color: #a3a9b8;
+      line-height: 1.5;
+      max-width: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-social,
+      #scrSocial .fx-social-tab,
+      #scrSocial .fx-social-copy-btn,
+      #scrSocial .fx-social-add-input,
+      #scrSocial .fx-social-add-btn,
+      #scrSocial .fx-btn-sm {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -7172,6 +7553,9 @@
 
     <div id="bgTunnel" class="bg-layer bg-tunnel" style="opacity:0;"></div>
     <div id="bgTunnelScrim" class="bg-tunnel-scrim" style="display:none;"></div>
+
+    <div id="bgSocial" class="bg-layer bg-social" style="opacity:0;"></div>
+    <div id="bgSocialScrim" class="bg-social-scrim" style="display:none;"></div>
 
     <!-- ===================================================
          1. ANA MENÜ / LOBİ
@@ -7345,7 +7729,7 @@
     <section id="scrSocial" class="screen">
       <div class="top-bar">
         <button class="icon-btn" type="button" onclick="go('lobby')" aria-label="Geri">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m15 18-6-6 6-6"></path>
           </svg>
         </button>
@@ -7356,7 +7740,7 @@
       <div class="sub-body">
         <div id="socialGuestGate" class="social-hero">
           <div class="social-hero-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
               <circle cx="9" cy="7" r="4"></circle>
               <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -7364,8 +7748,8 @@
             </svg>
           </div>
           <div class="social-hero-title">Sosyal Merkez</div>
-          <div class="social-hero-desc">6 haneli Oyuncu ID ile arkadaş eklemek, çevrimiçi durumu görmek ve tek tıkla maça davet göndermek için Google hesabını bağla.</div>
-          <button type="button" class="fx-auth-btn fx-auth-btn-gplay" style="width:100%;margin-top:6px;" onclick="FXAccount.linkProvider('google_play')">
+          <div class="social-hero-desc">6 haneli Oyuncu ID ile arkadaş ekle, çevrimiçi durumu gör ve tek dokunuşla maça davet et.</div>
+          <button type="button" class="fx-auth-btn fx-auth-btn-gplay" style="width:100%;margin-top:8px;" onclick="FXAccount.linkProvider('google_play')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.87v16.26c0 .89.98 1.43 1.73.96l13.38-8.13a1.12 1.12 0 0 0 0-1.92L6.73 2.91C5.98 2.44 5 2.98 5 3.87z"/></svg>
             <span>Google ile Bağlan</span>
           </button>
@@ -7391,28 +7775,37 @@
             <div class="fx-social-panel-inner">
               <div class="fx-social-id-bar">
                 <div class="fx-social-id-meta">
-                  <span class="fx-social-id-lbl">Senin Oyuncu ID</span>
+                  <span class="fx-social-id-lbl">Oyuncu ID</span>
                   <span id="socialMyIdVal" class="fx-social-id-val">------</span>
                 </div>
-                <button type="button" class="fx-social-copy-btn" onclick="FXSocial.copyMyId()">Kopyala</button>
+                <button type="button" class="fx-social-copy-btn" onclick="FXSocial.copyMyId()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Kopyala</span>
+                </button>
               </div>
 
               <div class="fx-social-add-card">
-                <div class="fx-social-section-lbl" style="padding:0;">Arkadaş Ekle (6 Haneli ID)</div>
+                <div class="fx-social-add-head">
+                  <span class="fx-social-section-lbl" style="padding:0;">Arkadaş ekle</span>
+                  <span class="fx-social-hint">6 haneli ID</span>
+                </div>
                 <div class="fx-social-add-row">
-                  <input id="socialAddIdInput" class="fx-social-add-input" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Örn. 482915" aria-label="6 haneli Oyuncu ID" />
-                  <button id="socialAddBtn" type="button" class="fx-social-add-btn" onclick="FXSocial.sendRequestById()">İstek Gönder</button>
+                  <input id="socialAddIdInput" class="fx-social-add-input" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 haneli ID" aria-label="6 haneli Oyuncu ID" />
+                  <button id="socialAddBtn" type="button" class="fx-social-add-btn" onclick="FXSocial.sendRequestById()">İstek gönder</button>
                 </div>
               </div>
 
-              <div class="fx-social-section-lbl">Arkadaş Listesi</div>
+              <div class="fx-social-section-lbl">Arkadaş listesi</div>
               <div id="socialFriendsList" class="fx-social-list"></div>
             </div>
           </div>
 
           <div id="socialPanelRequests" role="tabpanel" aria-labelledby="socialTabBtnRequests" hidden>
             <div class="fx-social-panel-inner">
-              <div class="fx-social-section-lbl">Gelen Arkadaşlık İstekleri</div>
+              <div class="fx-social-section-lbl">Gelen istekler</div>
               <div id="socialRequestsList" class="fx-social-list"></div>
             </div>
           </div>
@@ -7420,14 +7813,13 @@
           <div id="socialPanelClans" role="tabpanel" aria-labelledby="socialTabBtnClans" hidden>
             <div class="fx-social-panel-inner">
               <div class="social-hero">
-                <div class="social-hero-icon" style="background:rgba(251,191,36,0.14);border-color:rgba(251,191,36,0.34);color:#fbbf24;">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <div class="social-hero-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                   </svg>
                 </div>
-                <div class="social-hero-title">Klanlar Çok Yakında</div>
-                <div class="social-hero-desc">Kendi klanını kurma, arkadaşlarınla takım kurup klan sıralamasında yükselme özelliği sonraki güncellemede geliyor.</div>
-                <span class="soon-badge" style="margin-top:4px;">Yakında</span>
+                <div class="social-hero-title">Klanlar</div>
+                <div class="social-hero-desc">Klan kurma ve takım sıralaması sonraki güncellemede açılacak.</div>
               </div>
             </div>
           </div>
@@ -9747,8 +10139,6 @@ try {
           ? diffArenaMap[matchState.diffKey]
           : activeArenaKey;
         animateArenaBackground(mKey, true);
-      } else if (name === "social") {
-        animateArenaBackground("el", true);
       } else if (name === "daily") {
         animateArenaBackground("al", true);
       } else if (name === "countdown3") {
@@ -9765,6 +10155,8 @@ try {
       const bgMatchScrim = document.getElementById("bgMatchScrim");
       const bgTunnel = document.getElementById("bgTunnel");
       const bgTunnelScrim = document.getElementById("bgTunnelScrim");
+      const bgSocial = document.getElementById("bgSocial");
+      const bgSocialScrim = document.getElementById("bgSocialScrim");
 
       bgLobby.style.opacity = "0";
       bgLobbyScrim.style.display = "none";
@@ -9773,6 +10165,8 @@ try {
       bgMatchScrim.style.display = "none";
       bgTunnel.style.opacity = "0";
       bgTunnelScrim.style.display = "none";
+      if (bgSocial) bgSocial.style.opacity = "0";
+      if (bgSocialScrim) bgSocialScrim.style.display = "none";
 
       if (name === "lobby") {
         setArenaBgVisible(true);
@@ -9800,7 +10194,10 @@ try {
       } else if (name === "match" || name === "result") {
         setArenaBgVisible(true);
         bgMatchScrim.style.display = "block";
-      } else if (name === "social" || name === "daily" || name === "countdown3" || name === "profile" || name === "quick" || name === "online" || name === "bot" || name === "editProfile" || name === "search" || name === "settings") {
+      } else if (name === "social") {
+        if (bgSocial) bgSocial.style.opacity = "1";
+        if (bgSocialScrim) bgSocialScrim.style.display = "block";
+      } else if (name === "daily" || name === "countdown3" || name === "profile" || name === "quick" || name === "online" || name === "bot" || name === "editProfile" || name === "search" || name === "settings") {
         setArenaBgVisible(true);
         bgArenaScrim.style.display = "block";
       }
@@ -11108,7 +11505,7 @@ try {
         if (!list) return;
         list.replaceChildren();
         if (!friendUids.length) {
-          list.appendChild(makeEmptyState("Henüz arkadaşın yok. Yukarıya 6 haneli Oyuncu ID girip ilk isteğini gönder!"));
+          list.appendChild(makeEmptyState("Henüz arkadaş eklenmedi. Yukarıdaki alana 6 haneli Oyuncu ID yazarak istek gönderebilirsin."));
           return;
         }
         const sorted = friendUids.slice().sort((a, b) => {
@@ -11168,7 +11565,7 @@ try {
           const invBtn = document.createElement("button");
           invBtn.type = "button";
           invBtn.className = "fx-btn-sm fx-btn-invite";
-          invBtn.textContent = "Davet Et";
+          invBtn.textContent = "Davet et";
           invBtn.disabled = (pres === "offline");
           invBtn.addEventListener("click", () => openInviteModeModal(p));
 
@@ -11204,7 +11601,7 @@ try {
         if (!list) return;
         list.replaceChildren();
         if (!incomingRequests.length) {
-          list.appendChild(makeEmptyState("Bekleyen arkadaşlık isteği yok."));
+          list.appendChild(makeEmptyState("Bekleyen istek yok"));
           return;
         }
         incomingRequests.forEach(req => {
@@ -11243,7 +11640,7 @@ try {
           const okBtn = document.createElement("button");
           okBtn.type = "button";
           okBtn.className = "fx-btn-sm fx-btn-accept";
-          okBtn.textContent = "Kabul Et";
+          okBtn.textContent = "Kabul et";
           okBtn.addEventListener("click", () => acceptRequest(req));
 
           const noBtn = document.createElement("button");
