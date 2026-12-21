@@ -4693,16 +4693,200 @@
       font-weight: 800;
       color: #f8fafc;
     }
-    .daily-reward-strip {
-      border-radius: 12px;
-      padding: 7px 10px;
-      background: rgba(14, 18, 28, 0.50);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      font-size: 10.5px;
+    .daily-tabpanel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .daily-tabpanel[hidden] {
+      display: none !important;
+    }
+    .daily-tab-boost-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      font-size: 10px;
+      line-height: 1;
+    }
+    .daily-rewards-active {
+      border-radius: 16px;
+      padding: 12px 13px;
+      background: rgba(14, 18, 28, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .daily-rewards-active.is-active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.48);
+    }
+    .daily-rewards-active-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .daily-rewards-active-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+    }
+    .daily-rewards-active.is-active .daily-rewards-active-title {
+      color: #fef3c7;
+    }
+    .daily-rewards-active-sub {
+      margin-top: 3px;
+      font-size: 11px;
       font-weight: 600;
-      color: #cbd5e1;
-      text-align: center;
+      color: #94a3b8;
       line-height: 1.35;
+    }
+    .daily-rewards-active.is-active .daily-rewards-active-sub {
+      color: #fde68a;
+    }
+    .daily-tier-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 12px 13px 12px 15px;
+      background: rgba(14, 18, 28, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-left: 3.5px solid #64748b;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .daily-tier-card.is-gold {
+      border-left-color: #fbbf24;
+    }
+    .daily-tier-card.is-blue {
+      border-left-color: #38bdf8;
+    }
+    .daily-tier-card.is-muted {
+      border-left-color: #64748b;
+    }
+    .daily-tier-card.is-earned.is-gold {
+      border-color: rgba(251, 191, 36, 0.62);
+      background: rgba(245, 158, 11, 0.12);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.18), 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+    .daily-tier-card.is-earned.is-blue {
+      border-color: rgba(56, 189, 248, 0.58);
+      background: rgba(56, 189, 248, 0.10);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.16), 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+    .daily-tier-card.is-earned.is-muted {
+      border-color: rgba(148, 163, 184, 0.48);
+      background: rgba(30, 41, 59, 0.52);
+    }
+    .daily-tier-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .daily-tier-score {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      letter-spacing: 0.02em;
+    }
+    .daily-tier-card.is-gold .daily-tier-score {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+    }
+    .daily-tier-card.is-blue .daily-tier-score {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: #bae6fd;
+    }
+    .daily-tier-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .daily-tier-earned {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: rgba(16, 185, 129, 0.20);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #a7f3d0;
+    }
+    .daily-tier-card.is-muted .daily-tier-earned {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.36);
+      color: #cbd5e1;
+    }
+    .daily-tier-card.is-earned .daily-tier-earned {
+      display: inline-flex;
+    }
+    .daily-tier-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #cbd5e1;
+    }
+    .daily-tier-list strong {
+      color: #f8fafc;
+      font-weight: 800;
+    }
+    .daily-rules-box {
+      border-radius: 16px;
+      padding: 11px 13px;
+      background: rgba(14, 18, 28, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .daily-rules-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+    .daily-rules-box ul {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      line-height: 1.38;
+      color: #cbd5e1;
+    }
+    .daily-rules-box strong {
+      color: #f8fafc;
+      font-weight: 800;
     }
     .daily-boost-banner {
       display: none;
@@ -5615,63 +5799,129 @@
       </div>
 
       <div class="sub-body">
-        <div class="daily-hud-bar">
-          <div class="daily-hud-chip">
-            <span class="daily-hud-lbl">Seri</span>
-            <span id="dailyStreakVal" class="daily-hud-val">🔥 0</span>
-          </div>
-          <div class="daily-hud-chip">
-            <span class="daily-hud-lbl">Doğru</span>
-            <span id="dailyScoreVal" class="daily-hud-val">0/9</span>
-          </div>
-          <div class="daily-hud-chip">
-            <span class="daily-hud-lbl">Hak</span>
-            <span id="dailyLeftVal" class="daily-hud-val">11</span>
-          </div>
-          <div class="daily-hud-chip">
-            <span class="daily-hud-lbl">İpucu</span>
-            <span id="dailyHintVal" class="daily-hud-val">1</span>
-          </div>
-        </div>
-
-        <div id="dailyBoostBanner" class="daily-boost-banner">
-          <div>
-            <div id="dailyBoostTitle" class="daily-boost-text">⚡ Bonus Aktif</div>
-            <div id="dailyBoostSub" class="daily-boost-sub">Kalan süre: 15:00</div>
-          </div>
-          <button type="button" class="daily-boost-cta" onclick="go('quick')">Hızlı Maç</button>
-        </div>
-
-        <div class="daily-reward-strip">
-          <b>9/9</b>: +10 ELO &amp; 15 dk (+10 ELO / galibiyet) · <b>7–8/9</b>: 10 dk (+1 seviye puanı)
-        </div>
-
-        <div class="board-container">
-          <div id="dailyGrid" class="grid-board"></div>
-        </div>
-
-        <div id="dailyDoneCard" class="daily-done-card">
-          <div id="dailyDoneTitle" class="daily-done-title">Günlük Tahta Tamamlandı!</div>
-          <div id="dailyDoneReward" class="daily-done-reward"></div>
-          <div class="daily-done-stats">
-            <div class="daily-stat-box">
-              <div id="dailyStatStreak" class="daily-stat-num">0</div>
-              <div class="daily-stat-lbl">Güncel Seri</div>
-            </div>
-            <div class="daily-stat-box">
-              <div id="dailyStatBest" class="daily-stat-num">0</div>
-              <div class="daily-stat-lbl">En İyi Seri</div>
-            </div>
-            <div class="daily-stat-box">
-              <div id="dailyStatPerfect" class="daily-stat-num">0</div>
-              <div class="daily-stat-lbl">9/9 Sayısı</div>
-            </div>
-          </div>
-          <div id="dailyNextTimer" class="daily-next-timer">Yeni tahtaya kalan: --:--:--</div>
-          <button id="dailyDoneQuickBtn" type="button" class="cta-primary" style="display:none;margin-top:2px;" onclick="go('quick')">
-            <span>HIZLI MAÇA GİT</span>
+        <div id="dailyTablist" class="fx-social-tabs" role="tablist" aria-label="Günlük Tahta sekmeleri">
+          <button type="button" id="dailyTabBtnBoard" class="fx-social-tab" role="tab" aria-selected="true" aria-controls="dailyPanelBoard" tabindex="0" onclick="FXDaily.switchTab('board')">
+            <span>Tahta</span>
           </button>
-          <div style="font-size:10.5px;color:#94a3b8;">Herhangi bir kareye dokunarak tüm geçerli cevapları görebilirsin.</div>
+          <button type="button" id="dailyTabBtnRewards" class="fx-social-tab" role="tab" aria-selected="false" aria-controls="dailyPanelRewards" tabindex="-1" onclick="FXDaily.switchTab('rewards')">
+            <span>Ödüller</span>
+            <span id="dailyTabBoostDot" class="daily-tab-boost-dot" style="display:none;" aria-hidden="true">⚡</span>
+          </button>
+        </div>
+
+        <div id="dailyPanelBoard" class="daily-tabpanel" role="tabpanel" aria-labelledby="dailyTabBtnBoard">
+          <div class="daily-hud-bar">
+            <div class="daily-hud-chip">
+              <span class="daily-hud-lbl">Seri</span>
+              <span id="dailyStreakVal" class="daily-hud-val">🔥 0</span>
+            </div>
+            <div class="daily-hud-chip">
+              <span class="daily-hud-lbl">Doğru</span>
+              <span id="dailyScoreVal" class="daily-hud-val">0/9</span>
+            </div>
+            <div class="daily-hud-chip">
+              <span class="daily-hud-lbl">Hak</span>
+              <span id="dailyLeftVal" class="daily-hud-val">11</span>
+            </div>
+            <div class="daily-hud-chip">
+              <span class="daily-hud-lbl">İpucu</span>
+              <span id="dailyHintVal" class="daily-hud-val">1</span>
+            </div>
+          </div>
+
+          <div id="dailyBoostBanner" class="daily-boost-banner">
+            <div>
+              <div id="dailyBoostTitle" class="daily-boost-text">⚡ Bonus Aktif</div>
+              <div id="dailyBoostSub" class="daily-boost-sub">Kalan süre: 15:00</div>
+            </div>
+            <button type="button" class="daily-boost-cta" onclick="go('quick')">Hızlı Maç</button>
+          </div>
+
+          <div class="board-container">
+            <div id="dailyGrid" class="grid-board"></div>
+          </div>
+
+          <div id="dailyDoneCard" class="daily-done-card">
+            <div id="dailyDoneTitle" class="daily-done-title">Günlük Tahta Tamamlandı!</div>
+            <div id="dailyDoneReward" class="daily-done-reward"></div>
+            <div class="daily-done-stats">
+              <div class="daily-stat-box">
+                <div id="dailyStatStreak" class="daily-stat-num">0</div>
+                <div class="daily-stat-lbl">Güncel Seri</div>
+              </div>
+              <div class="daily-stat-box">
+                <div id="dailyStatBest" class="daily-stat-num">0</div>
+                <div class="daily-stat-lbl">En İyi Seri</div>
+              </div>
+              <div class="daily-stat-box">
+                <div id="dailyStatPerfect" class="daily-stat-num">0</div>
+                <div class="daily-stat-lbl">9/9 Sayısı</div>
+              </div>
+            </div>
+            <div id="dailyNextTimer" class="daily-next-timer">Yeni tahtaya kalan: --:--:--</div>
+            <button id="dailyDoneQuickBtn" type="button" class="cta-primary" style="display:none;margin-top:2px;" onclick="go('quick')">
+              <span>HIZLI MAÇA GİT</span>
+            </button>
+            <div style="font-size:10.5px;color:#94a3b8;">Herhangi bir kareye dokunarak tüm geçerli cevapları görebilirsin.</div>
+          </div>
+        </div>
+
+        <div id="dailyPanelRewards" class="daily-tabpanel" role="tabpanel" aria-labelledby="dailyTabBtnRewards" hidden>
+          <div id="dailyRewardsActiveBox" class="daily-rewards-active">
+            <div class="daily-rewards-active-row">
+              <div style="min-width:0;">
+                <div id="dailyRewardsActiveTitle" class="daily-rewards-active-title">Şu an aktif bonus yok</div>
+                <div id="dailyRewardsActiveSub" class="daily-rewards-active-sub">Bugünkü tahtada en az 7/9 yaparak süreli bonus kazan!</div>
+              </div>
+              <button id="dailyRewardsQuickBtn" type="button" class="daily-boost-cta" style="display:none;" onclick="go('quick')">Hızlı Maç</button>
+            </div>
+          </div>
+
+          <div id="dailyTierCard9" class="daily-tier-card is-gold">
+            <div class="daily-tier-head">
+              <span class="daily-tier-score">9/9</span>
+              <span class="daily-tier-name">🏆 Kusursuz</span>
+              <span class="daily-tier-earned">✓ Kazanıldı</span>
+            </div>
+            <ul class="daily-tier-list">
+              <li>Anında <strong>+10 ELO</strong> (günde 1 kez)</li>
+              <li><strong>15 dk</strong> boyunca kazandığın her online maçta <strong>+10 ekstra ELO</strong> (+25 → +35)</li>
+              <li><strong>🔥 Günlük seri +1</strong> ve <strong>9/9</strong> istatistiğine işlenir</li>
+            </ul>
+          </div>
+
+          <div id="dailyTierCard78" class="daily-tier-card is-blue">
+            <div class="daily-tier-head">
+              <span class="daily-tier-score">7–8/9</span>
+              <span class="daily-tier-name">⚡ Çok İyi</span>
+              <span class="daily-tier-earned">✓ Kazanıldı</span>
+            </div>
+            <ul class="daily-tier-list">
+              <li><strong>10 dk</strong> boyunca kazandığın her maçta <strong>+1 ekstra seviye puanı</strong> (+1 → +2)</li>
+              <li><strong>🔥 Günlük seri +1</strong> devam eder</li>
+            </ul>
+          </div>
+
+          <div id="dailyTierCard06" class="daily-tier-card is-muted">
+            <div class="daily-tier-head">
+              <span class="daily-tier-score">0–6/9</span>
+              <span class="daily-tier-name">📋 Ödül Yok</span>
+              <span class="daily-tier-earned">Bugünkü Sonuç</span>
+            </div>
+            <ul class="daily-tier-list">
+              <li>ELO veya süreli bonus verilmez, günlük seri sıfırlanır</li>
+              <li>Tahta bitince tüm karelerin geçerli <strong>Cevaplar</strong> listesi incelenebilir</li>
+            </ul>
+          </div>
+
+          <div class="daily-rules-box">
+            <div class="daily-rules-title">Kısa Kurallar</div>
+            <ul>
+              <li>Her gece <strong>00:00 (TR)</strong> itibarıyla yeni günlük tahta açılır.</li>
+              <li>9 kareyi doldurmak için <strong>11 tahmin hakkı</strong> ve <strong>1 ipucu</strong> verilir.</li>
+              <li>Süreli bonuslar tahta tamamlandığı anda otomatik başlar.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -10445,6 +10695,8 @@ try {
       const LEVEL_BOOST_MS = 10 * 60 * 1000;
 
       let dailyTimerId = null;
+      let activeTab = "board";
+      let tabKeysBound = false;
       let wrongFlashCell = -1;
       let wrongFlashName = "";
       let wrongFlashFlag = "";
@@ -11029,6 +11281,88 @@ try {
         if (nextEl) {
           nextEl.textContent = `Yeni tahtaya kalan: ${formatHHMMSS(getMsUntilNextTrMidnight())}`;
         }
+        renderRewardsTab();
+      }
+
+      function switchTab(tabKey, moveFocus = false, playClick = true) {
+        const next = tabKey === "rewards" ? "rewards" : "board";
+        const changed = next !== activeTab;
+        activeTab = next;
+        const btnBoard = document.getElementById("dailyTabBtnBoard");
+        const btnRewards = document.getElementById("dailyTabBtnRewards");
+        const panelBoard = document.getElementById("dailyPanelBoard");
+        const panelRewards = document.getElementById("dailyPanelRewards");
+        if (btnBoard) {
+          btnBoard.setAttribute("aria-selected", next === "board" ? "true" : "false");
+          btnBoard.setAttribute("tabindex", next === "board" ? "0" : "-1");
+        }
+        if (btnRewards) {
+          btnRewards.setAttribute("aria-selected", next === "rewards" ? "true" : "false");
+          btnRewards.setAttribute("tabindex", next === "rewards" ? "0" : "-1");
+        }
+        if (panelBoard) panelBoard.hidden = (next !== "board");
+        if (panelRewards) panelRewards.hidden = (next !== "rewards");
+        if (moveFocus) {
+          const targetBtn = next === "rewards" ? btnRewards : btnBoard;
+          if (targetBtn && typeof targetBtn.focus === "function") targetBtn.focus();
+        }
+        if (playClick && changed && typeof Sound !== "undefined") Sound.click();
+        if (next === "rewards") renderRewardsTab();
+      }
+
+      function bindTabKeyboard() {
+        if (tabKeysBound) return;
+        const list = document.getElementById("dailyTablist");
+        if (!list) return;
+        tabKeysBound = true;
+        list.addEventListener("keydown", e => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            switchTab(activeTab === "board" ? "rewards" : "board", true, true);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            switchTab("board", true, true);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            switchTab("rewards", true, true);
+          }
+        });
+      }
+
+      function renderRewardsTab() {
+        const t = ensureTodayState();
+        const boost = getActiveBoost();
+        const dot = document.getElementById("dailyTabBoostDot");
+        if (dot) dot.style.display = boost ? "inline-flex" : "none";
+
+        const box = document.getElementById("dailyRewardsActiveBox");
+        const titleEl = document.getElementById("dailyRewardsActiveTitle");
+        const subEl = document.getElementById("dailyRewardsActiveSub");
+        const qBtn = document.getElementById("dailyRewardsQuickBtn");
+        if (boost) {
+          const isElo = boost.type === "elo_10";
+          const leftStr = formatMMSS(boost.remainingMs);
+          if (box) box.classList.add("is-active");
+          if (titleEl) titleEl.textContent = isElo ? "⚡ +10 ELO Bonusu Aktif" : "⚡ +1 Seviye Bonusu Aktif";
+          if (subEl) subEl.textContent = `Her galibiyette • Kalan süre ${leftStr}`;
+          if (qBtn) qBtn.style.display = "inline-flex";
+        } else {
+          if (box) box.classList.remove("is-active");
+          if (titleEl) titleEl.textContent = "Şu an aktif bonus yok";
+          if (subEl) {
+            subEl.textContent = t.completed
+              ? `Bugünkü tahta tamamlandı (${t.correctCount}/9) · Yeni tahta ${formatHHMMSS(getMsUntilNextTrMidnight())}`
+              : "Bugünkü tahtada en az 7/9 yaparak süreli bonus kazan!";
+          }
+          if (qBtn) qBtn.style.display = "none";
+        }
+
+        const c9 = document.getElementById("dailyTierCard9");
+        const c78 = document.getElementById("dailyTierCard78");
+        const c06 = document.getElementById("dailyTierCard06");
+        if (c9) c9.classList.toggle("is-earned", !!(t.completed && t.correctCount === 9));
+        if (c78) c78.classList.toggle("is-earned", !!(t.completed && t.correctCount >= 7 && t.correctCount <= 8));
+        if (c06) c06.classList.toggle("is-earned", !!(t.completed && t.correctCount < 7));
       }
 
       function syncLobbyUI() {
@@ -11072,6 +11406,8 @@ try {
 
       function onOpen() {
         ensureTodayState();
+        bindTabKeyboard();
+        switchTab("board", false, false);
         renderDailyUI();
         ensureTimer();
       }
@@ -11084,6 +11420,7 @@ try {
         getTrDateKey,
         generateDailyBoard,
         onOpen,
+        switchTab,
         openDailyPicker,
         submitGuess,
         openSolutions,
