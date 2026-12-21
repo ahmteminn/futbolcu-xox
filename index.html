@@ -6880,6 +6880,7 @@
     #hudFsBtn.is-fs { color: #38bdf8; }
 
     /* FX_LOBBY_PLAYER_CARD_V108 — Compact centered shield player card in lobby */
+    /* FX_LOBBY_CARD_SHADOW_V109 — Grounded pitch dot-shadow & back-side ambient depth */
     .lobby-card-stage {
       flex: 1;
       display: flex;
@@ -6887,9 +6888,13 @@
       justify-content: center;
       width: 100%;
       min-height: 0;
-      padding: 6px 0;
+      padding: 6px 0 14px;
+      overflow: visible;
     }
     .lobby-shield-btn {
+      position: relative;
+      isolation: isolate;
+      overflow: visible;
       appearance: none;
       -webkit-appearance: none;
       background: transparent;
@@ -6901,8 +6906,36 @@
       width: min(31vw, 132px);
       transition: transform 180ms var(--ease);
     }
-    .lobby-shield-btn:active {
-      transform: scale(0.96);
+    .lobby-shield-btn::before {
+      content: "";
+      position: absolute;
+      inset: -12% -20% -8% -20%;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 68% 64% at 50% 52%, rgba(2, 5, 11, 0.80) 0%, rgba(2, 5, 11, 0.46) 46%, rgba(2, 5, 11, 0) 78%);
+      filter: blur(12px);
+    }
+    .lobby-shield-btn::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -13px;
+      transform: translateX(-50%);
+      width: 66%;
+      height: 14px;
+      border-radius: 50%;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.66) 38%, rgba(0, 0, 0, 0.22) 66%, transparent 86%);
+      filter: blur(3.5px);
+      transition: transform 180ms var(--ease), opacity 180ms var(--ease);
+    }
+    .lobby-shield-btn:active #lobbyMyShield {
+      transform: translateY(2px) scale(0.96);
+    }
+    .lobby-shield-btn:active::after {
+      transform: translateX(-50%) scale(1.06);
+      opacity: 1;
     }
     .lobby-shield-btn:focus-visible {
       outline: 2px solid rgba(255, 255, 255, 0.72);
@@ -6910,13 +6943,20 @@
       border-radius: 14px;
     }
     @media (hover: hover) {
-      .lobby-shield-btn:hover {
-        transform: translateY(-2px) scale(1.02);
+      .lobby-shield-btn:hover #lobbyMyShield {
+        transform: translateY(-3px) scale(1.02);
+      }
+      .lobby-shield-btn:hover::after {
+        transform: translateX(-50%) scale(0.9);
+        opacity: 0.78;
       }
     }
     #lobbyMyShield.fx-shield-wrap {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.68));
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.74)) drop-shadow(0 20px 30px rgba(0, 0, 0, 0.62));
+      transition: transform 180ms var(--ease), filter 180ms var(--ease);
     }
     #lobbyMyShield .fx-shield-card {
       min-height: 0;
@@ -6973,7 +7013,7 @@
         margin-top: clamp(2px, 0.8cqb, 8px);
       }
       .lobby-card-stage {
-        padding: clamp(4px, 1.2cqb, 12px) 0;
+        padding: clamp(4px, 1.0cqb, 10px) 0 clamp(12px, 2.2cqb, 18px);
       }
       .lobby-shield-btn {
         width: clamp(104px, 31cqi, 134px);
@@ -6997,6 +7037,10 @@
       .lobby-shield-btn {
         width: clamp(88px, 25cqi, 102px);
       }
+      .lobby-shield-btn::after {
+        bottom: -10px;
+        height: 11px;
+      }
       #lobbyMyShield .fx-shield-foot {
         padding: 10px 4px 4px;
       }
@@ -7012,7 +7056,9 @@
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .lobby-shield-btn {
+      .lobby-shield-btn,
+      .lobby-shield-btn::after,
+      #lobbyMyShield.fx-shield-wrap {
         transition: none;
       }
     }
