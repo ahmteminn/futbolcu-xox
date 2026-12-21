@@ -969,6 +969,58 @@
       font-weight: 800;
       white-space: nowrap;
     }
+    .profile-hist-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      margin: -4px 0 2px;
+    }
+    .profile-hist-tab {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 8px 6px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      opacity: 0.44;
+      cursor: pointer;
+      transition: opacity 0.28s ease, color 0.28s ease;
+    }
+    .profile-hist-tab[aria-selected="true"] {
+      opacity: 1;
+    }
+    .profile-hist-tab:focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: -2px;
+      border-radius: 8px;
+    }
+    .profile-hist-indicator {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 50%;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      transform: translateX(0%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, box-shadow 0.28s ease;
+      pointer-events: none;
+    }
+    .profile-hist-tabs.is-c3 .profile-hist-indicator {
+      transform: translateX(100%);
+      background: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.62);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .profile-hist-tab,
+      .profile-hist-indicator {
+        transition-duration: 0.01ms;
+      }
+    }
     .stat-tile {
       border-radius: 16px;
       padding: 14px;
@@ -6921,16 +6973,17 @@
           </div>
         </div>
 
-        <div id="profileHistoryTabs" class="fx-social-tabs" role="tablist" aria-label="Karşılaşma geçmişi modu">
-          <button type="button" id="profileHistTabXox" class="fx-social-tab" role="tab" aria-selected="true" tabindex="0" onclick="setProfileHistoryTab('xox')">
-            <span>XOX</span>
-          </button>
-          <button type="button" id="profileHistTabC3" class="fx-social-tab" role="tab" aria-selected="false" tabindex="-1" onclick="setProfileHistoryTab('countdown3')">
-            <span>3’ten Geriye</span>
-          </button>
-        </div>
-
         <div class="history-card glass-card">
+          <div id="profileHistoryTabs" class="profile-hist-tabs" role="tablist" aria-label="Karşılaşma geçmişi modu">
+            <button type="button" id="profileHistTabXox" class="profile-hist-tab" role="tab" aria-selected="true" tabindex="0" onclick="setProfileHistoryTab('xox')">
+              <span>XOX</span>
+            </button>
+            <button type="button" id="profileHistTabC3" class="profile-hist-tab" role="tab" aria-selected="false" tabindex="-1" onclick="setProfileHistoryTab('countdown3')">
+              <span>3’ten Geriye</span>
+            </button>
+            <span class="profile-hist-indicator" aria-hidden="true"></span>
+          </div>
+
           <div class="history-head">
             <div class="history-title">KARŞILAŞMA GEÇMİŞİ</div>
             <div id="profileFormBadges" class="form-badges">
@@ -11312,6 +11365,8 @@ try {
       const next = tabKey === "countdown3" ? "countdown3" : "xox";
       const changed = next !== profileHistoryTab;
       profileHistoryTab = next;
+      const tabsEl = document.getElementById("profileHistoryTabs");
+      if (tabsEl && tabsEl.classList) tabsEl.classList.toggle("is-c3", next === "countdown3");
       const bX = document.getElementById("profileHistTabXox");
       const bC = document.getElementById("profileHistTabC3");
       if (bX) {
