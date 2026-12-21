@@ -3627,19 +3627,22 @@
     .xox-cell.is-wrong .cell-mark { color: #fb7185; }
     .btn-hint.is-hidden { display: none; }
     /* FX_BOARD_31_EXACT — strictly scoped to #liveXoxGrid (the red-boxed 4x4 board) */
-    #liveXoxGrid.grid-board {
+    #liveXoxGrid.grid-board,
+    #dailyGrid.grid-board {
       display: grid;
       grid-template-columns: minmax(84px, 0.95fr) repeat(3, minmax(0, 1.15fr));
       gap: 8px;
       width: 100%;
     }
     @media (max-width: 540px) {
-      #liveXoxGrid.grid-board {
+      #liveXoxGrid.grid-board,
+      #dailyGrid.grid-board {
         grid-template-columns: minmax(72px, 0.84fr) repeat(3, minmax(0, 1fr));
         gap: 5px;
       }
     }
-    #liveXoxGrid .vb-corner {
+    #liveXoxGrid .vb-corner,
+    #dailyGrid .vb-corner {
       border-radius: 16px;
       background: rgba(2, 6, 23, 0.60);
       border: 1px solid rgba(30, 41, 59, 0.80);
@@ -3648,7 +3651,8 @@
       text-align: center; gap: 2px;
       min-height: 56px;
     }
-    #liveXoxGrid .vb-head {
+    #liveXoxGrid .vb-head,
+    #dailyGrid .vb-head {
       border-radius: 16px;
       background: rgba(30, 41, 59, 0.70);
       border: 1px solid rgba(51, 65, 85, 0.70);
@@ -3657,10 +3661,12 @@
       text-align: center; gap: 4px;
       min-height: 56px;
     }
-    #liveXoxGrid .vb-head.is-row {
+    #liveXoxGrid .vb-head.is-row,
+    #dailyGrid .vb-head.is-row {
       min-height: 82px;
     }
-    #liveXoxGrid .vb-pill {
+    #liveXoxGrid .vb-pill,
+    #dailyGrid .vb-pill {
       padding: 2px 7px;
       border-radius: 6px;
       font-size: 10px;
@@ -3672,32 +3678,38 @@
       white-space: nowrap;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
-    #liveXoxGrid .vb-pill.is-trophy {
+    #liveXoxGrid .vb-pill.is-trophy,
+    #dailyGrid .vb-pill.is-trophy {
       background: rgba(245, 158, 11, 0.20);
       color: #fcd34d;
       border-color: rgba(251, 191, 36, 0.40);
     }
-    #liveXoxGrid .vb-pill.is-mv {
+    #liveXoxGrid .vb-pill.is-mv,
+    #dailyGrid .vb-pill.is-mv {
       background: rgba(16, 185, 129, 0.20);
       color: #6ee7b7;
       border-color: rgba(52, 211, 153, 0.35);
     }
-    #liveXoxGrid .vb-pill.is-height {
+    #liveXoxGrid .vb-pill.is-height,
+    #dailyGrid .vb-pill.is-height {
       background: rgba(20, 184, 166, 0.20);
       color: #5eead4;
       border-color: rgba(45, 212, 191, 0.35);
     }
-    #liveXoxGrid .vb-pill.is-region {
+    #liveXoxGrid .vb-pill.is-region,
+    #dailyGrid .vb-pill.is-region {
       background: rgba(6, 182, 212, 0.20);
       color: #67e8f9;
       border-color: rgba(34, 211, 238, 0.35);
     }
-    #liveXoxGrid .vb-pill.is-era {
+    #liveXoxGrid .vb-pill.is-era,
+    #dailyGrid .vb-pill.is-era {
       background: rgba(99, 102, 241, 0.22);
       color: #c7d2fe;
       border-color: rgba(129, 140, 248, 0.38);
     }
-    #liveXoxGrid .vb-hlabel {
+    #liveXoxGrid .vb-hlabel,
+    #dailyGrid .vb-hlabel {
       font-size: 10px;
       font-weight: 700;
       color: #f1f5f9;
@@ -3707,7 +3719,8 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    #liveXoxGrid .vb-cell {
+    #liveXoxGrid .vb-cell,
+    #dailyGrid .vb-cell {
       border-radius: 16px;
       border: 1px solid rgba(51, 65, 85, 0.80);
       background: rgba(15, 23, 42, 0.80);
@@ -3722,54 +3735,66 @@
       font-family: inherit;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
-    #liveXoxGrid .vb-cell.is-empty .vb-plus {
+    #liveXoxGrid .vb-cell.is-empty .vb-plus,
+    #dailyGrid .vb-cell.is-empty .vb-plus {
       font-size: 17px; font-weight: 300; color: #475569; line-height: 1;
     }
-    #liveXoxGrid .vb-cell.is-empty .vb-seclbl {
+    #liveXoxGrid .vb-cell.is-empty .vb-seclbl,
+    #dailyGrid .vb-cell.is-empty .vb-seclbl {
       font-size: 9.5px; font-weight: 500; color: #64748b; line-height: 1;
     }
     @media (hover: hover) {
-      #liveXoxGrid .vb-cell.is-empty:hover {
+      #liveXoxGrid .vb-cell.is-empty:hover,
+      #dailyGrid .vb-cell.is-empty:hover {
         transform: translateY(-2px);
         border-color: rgba(92, 166, 255, 0.75);
         background-color: rgba(30, 58, 95, 0.65);
       }
     }
-    #liveXoxGrid .vb-cell.is-filled {
+    #liveXoxGrid .vb-cell.is-filled,
+    #dailyGrid .vb-cell.is-filled {
       justify-content: space-between;
     }
-    #liveXoxGrid .vb-cell.is-me {
+    #liveXoxGrid .vb-cell.is-me,
+    #dailyGrid .vb-cell.is-me {
       background: rgba(14, 165, 233, 0.25);
       border-color: rgba(56, 189, 248, 0.60);
       box-shadow: inset 0 1px 12px rgba(56, 189, 248, 0.15);
     }
-    #liveXoxGrid .vb-cell.is-opp {
+    #liveXoxGrid .vb-cell.is-opp,
+    #dailyGrid .vb-cell.is-opp {
       background: rgba(245, 158, 11, 0.25);
       border-color: rgba(251, 191, 36, 0.60);
       box-shadow: inset 0 1px 12px rgba(251, 191, 36, 0.15);
     }
-    #liveXoxGrid .vb-cell.is-over-empty {
+    #liveXoxGrid .vb-cell.is-over-empty,
+    #dailyGrid .vb-cell.is-over-empty {
       background: rgba(15, 23, 42, 0.45);
       border-color: rgba(51, 65, 85, 0.60);
     }
-    #liveXoxGrid .vb-cell .vb-flag-row {
+    #liveXoxGrid .vb-cell .vb-flag-row,
+    #dailyGrid .vb-cell .vb-flag-row {
       width: 100%; display: flex; align-items: center; justify-content: flex-start;
       font-size: 11px; line-height: 1;
     }
-    #liveXoxGrid .vb-cell .vb-pname {
+    #liveXoxGrid .vb-cell .vb-pname,
+    #dailyGrid .vb-cell .vb-pname {
       font-size: 10.5px; font-weight: 800; color: #fff; line-height: 1.15;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       margin: 2px 0;
     }
-    #liveXoxGrid .vb-cell .vb-pmeta {
+    #liveXoxGrid .vb-cell .vb-pmeta,
+    #dailyGrid .vb-cell .vb-pmeta {
       font-size: 9.5px; font-weight: 600; color: rgba(255, 255, 255, 0.90);
       line-height: 1.1; white-space: nowrap;
     }
-    #liveXoxGrid .vb-cell .vb-sol-lbl {
+    #liveXoxGrid .vb-cell .vb-sol-lbl,
+    #dailyGrid .vb-cell .vb-sol-lbl {
       font-size: 9px; font-weight: 700; color: #6ee7b7;
       text-decoration: underline; text-decoration-color: rgba(16, 185, 129, 0.50);
     }
-    #liveXoxGrid .vb-cell.wrong-flash {
+    #liveXoxGrid .vb-cell.wrong-flash,
+    #dailyGrid .vb-cell.wrong-flash {
       animation: vbWrongFlash 1.25s ease-in-out forwards;
       pointer-events: none;
     }
@@ -3780,7 +3805,8 @@
       60%  { background-color: rgba(225, 29, 72, 0.42); border-color: rgba(251, 113, 133, 1); box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.9), 0 0 28px rgba(244, 63, 94, 0.65); opacity: 1; transform: scale(1); }
       100% { background-color: rgba(15, 23, 42, 0.35); border-color: rgba(244, 63, 94, 0.15); opacity: 0; transform: scale(0.94); }
     }
-    #liveXoxGrid .vb-cell.correct-flash {
+    #liveXoxGrid .vb-cell.correct-flash,
+    #dailyGrid .vb-cell.correct-flash {
       animation: vbCorrectFlash 0.9s ease-in-out 1;
     }
     @keyframes vbCorrectFlash {
@@ -3791,7 +3817,8 @@
       84%  { opacity: 1; filter: brightness(1.1); transform: scale(1); }
       100% { opacity: 1; filter: brightness(1); transform: scale(1); }
     }
-    #liveXoxGrid .vb-cell.win-pulse {
+    #liveXoxGrid .vb-cell.win-pulse,
+    #dailyGrid .vb-cell.win-pulse {
       animation: vbWinPulse 1.4s ease-in-out infinite;
       border-color: #6ee7b7;
     }
@@ -5619,7 +5646,9 @@
           <b>9/9</b>: +10 ELO &amp; 15 dk (+10 ELO / galibiyet) · <b>7–8/9</b>: 10 dk (+1 seviye puanı)
         </div>
 
-        <div id="dailyGrid" class="grid-board"></div>
+        <div class="board-container">
+          <div id="dailyGrid" class="grid-board"></div>
+        </div>
 
         <div id="dailyDoneCard" class="daily-done-card">
           <div id="dailyDoneTitle" class="daily-done-title">Günlük Tahta Tamamlandı!</div>
@@ -10826,7 +10855,8 @@ try {
           wrongFlashCell = cellIdx;
           wrongFlashName = String(p.name || "").replace(/\s*\([^)]*\)\s*$/, "");
           wrongFlashFlag = p.flag || "";
-          if (typeof triggerWrongMatchShake === "function") triggerWrongMatchShake();
+          if (typeof triggerMicroShake === "function") triggerMicroShake(document.getElementById("dailyGrid"), "is-wrong-shake", 320);
+          if (typeof Sound !== "undefined" && Sound.hapticNotify) Sound.hapticNotify("ERROR", [16, 22, 16]);
           saveData();
           renderDailyUI();
           if (typeof showToast === "function") showToast(`Yanlış! ${p.name} şartı sağlamıyor (${t.guessesLeft} hak kaldı)`);
