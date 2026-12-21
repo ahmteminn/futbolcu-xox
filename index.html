@@ -4985,6 +4985,490 @@
       border-color: rgba(244, 63, 94, 0.45);
       background: rgba(244, 63, 94, 0.12);
     }
+
+    /* FX_COUNTDOWN3_V89 */
+    #scrCountdown3 .sub-body {
+      padding: 10px 16px max(26px, env(safe-area-inset-bottom));
+      max-width: 416px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .c3-tabpanel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .c3-tabpanel[hidden] {
+      display: none !important;
+    }
+    .c3-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .c3-room-card {
+      border-radius: 16px;
+      padding: 13px;
+      background: rgba(14, 18, 28, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .c3-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .c3-card-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+    .c3-code-box {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+    }
+    .c3-code-box.is-show {
+      display: flex;
+    }
+    .c3-code-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: #e0f2fe;
+    }
+    .c3-join-row {
+      display: flex;
+      gap: 8px;
+    }
+    .c3-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 12, 20, 0.72);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 12px;
+      outline: none;
+    }
+    .c3-input:focus {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+    .c3-search-pill {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .c3-search-pill.is-show {
+      display: flex;
+    }
+    .c3-search-timer {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+    .c3-round-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(14, 18, 28, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .c3-round-txt {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+    }
+    .c3-repeat-tag {
+      display: none;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+      white-space: nowrap;
+    }
+    .c3-repeat-tag.is-show {
+      display: inline-flex;
+    }
+    .c3-pick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .c3-crit-card {
+      position: relative;
+      height: 108px;
+      border-radius: 16px;
+      padding: 10px;
+      background: rgba(14, 18, 28, 0.66);
+      border: 1.5px solid rgba(56, 189, 248, 0.34);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+    }
+    .c3-crit-card.is-locked {
+      border-color: rgba(52, 211, 153, 0.62);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .c3-crit-role {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+    .c3-crit-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .c3-crit-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.25;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .c3-crit-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .c3-flip-wrap {
+      perspective: 900px;
+      height: 108px;
+    }
+    .c3-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .c3-flip-wrap.is-revealed .c3-flip-inner {
+      transform: rotateY(180deg);
+    }
+    .c3-flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 10px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .c3-flip-front {
+      background: rgba(14, 18, 28, 0.66);
+      border: 1.5px solid rgba(251, 146, 60, 0.34);
+    }
+    .c3-flip-front.is-ready {
+      border-color: rgba(251, 191, 36, 0.62);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .c3-flip-q {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1;
+    }
+    .c3-flip-back {
+      transform: rotateY(180deg);
+      background: rgba(14, 18, 28, 0.72);
+      border: 1.5px solid rgba(251, 146, 60, 0.56);
+    }
+    .c3-action-card {
+      border-radius: 18px;
+      padding: 13px;
+      background: rgba(14, 18, 28, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .c3-crit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .c3-crit-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .c3-crit-btn:active {
+      transform: scale(0.98);
+    }
+    .c3-crit-btn.is-selected {
+      border-color: rgba(52, 211, 153, 0.75);
+      background: rgba(16, 185, 129, 0.18);
+    }
+    .c3-mini-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 6px;
+      font-size: 9.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .c3-crit-btn-txt {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .c3-locked-wait {
+      padding: 16px 12px;
+      text-align: center;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      color: #a7f3d0;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .c3-countdown-box {
+      padding: 20px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .c3-countdown-pair {
+      font-size: 13px;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+    .c3-countdown-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1;
+      color: #fbbf24;
+      text-shadow: 0 0 26px rgba(251, 191, 36, 0.45);
+      animation: c3CountPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes c3CountPop {
+      0% { transform: scale(1.45); opacity: 0.2; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .c3-attempts-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .c3-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .c3-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+    }
+    .c3-dot.is-used {
+      background: #ef4444;
+      box-shadow: none;
+      opacity: 0.7;
+    }
+    .c3-guess-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .c3-guess-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .c3-guess-item.is-used {
+      opacity: 0.42;
+      cursor: default;
+    }
+    .c3-guess-meta {
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .c3-round-res,
+    .c3-match-res {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 6px 2px;
+    }
+    .c3-res-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #f8fafc;
+    }
+    .c3-res-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .c3-hist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+    .c3-hist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .c3-btn-ghost {
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 12px;
+    }
+    .c3-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .c3-invalid-box {
+      padding: 14px 12px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .c3-wrong-banner {
+      display: none;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #fecdd3;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .c3-wrong-banner.is-show {
+      display: block;
+    }
         /* FX_CARD_THEME_BORDER_V27 */
     .fx-shield-wrap {
       --elo-color: #34d399;
@@ -5645,11 +6129,11 @@
             </svg>
           </button>
 
-          <button class="mode-card is-soon" onclick="showToast('3’ten Geriye modu yakında')">
-            <span class="soon-badge">Yakında</span>
+          <button id="lobbyC3Btn" class="mode-card" onclick="go('countdown3')">
+            <span id="lobbyC3Badge" class="daily-lobby-badge">1v1 BO3</span>
             <div>
               <div class="mode-card-title">3’ten Geriye</div>
-              <span class="mode-card-tag">Zamana Karşı</span>
+              <span id="lobbyC3Tag" class="mode-card-tag">ELO'lu · 1v1</span>
             </div>
             <svg class="mode-card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="13" r="8"></circle>
@@ -5921,6 +6405,237 @@
               <li>9 kareyi doldurmak için <strong>11 tahmin hakkı</strong> ve <strong>1 ipucu</strong> verilir.</li>
               <li>Süreli bonuslar tahta tamamlandığı anda otomatik başlar.</li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         2D. 3’TEN GERİYE — ONLINE 1v1 BO3 (FX_COUNTDOWN3_V89)
+         =================================================== -->
+    <section id="scrCountdown3" class="screen">
+      <div class="top-bar">
+        <button class="icon-btn" type="button" onclick="FXCountdown3.onBackClick()" aria-label="Geri">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+        <div class="sub-header-title">3’ten Geriye</div>
+        <span id="c3TopBadge" class="daily-date-badge">BO3</span>
+      </div>
+
+      <div class="sub-body">
+        <div id="c3LobbyView" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="c3-stats-row">
+            <div class="daily-hud-chip">
+              <span class="daily-hud-lbl">Galibiyet</span>
+              <span id="c3StatWins" class="daily-hud-val">0</span>
+            </div>
+            <div class="daily-hud-chip">
+              <span class="daily-hud-lbl">Seri</span>
+              <span id="c3StatStreak" class="daily-hud-val">🔥 0</span>
+            </div>
+            <div class="daily-hud-chip">
+              <span class="daily-hud-lbl">Maç</span>
+              <span id="c3StatPlayed" class="daily-hud-val">0</span>
+            </div>
+            <div class="daily-hud-chip">
+              <span class="daily-hud-lbl">ELO</span>
+              <span id="c3StatElo" class="daily-hud-val">0</span>
+            </div>
+          </div>
+
+          <div id="c3Tablist" class="fx-social-tabs" role="tablist" aria-label="3’ten Geriye modları">
+            <button type="button" id="c3TabQuick" class="fx-social-tab" role="tab" aria-selected="true" aria-controls="c3PanelQuick" tabindex="0" onclick="FXCountdown3.switchTab('quick')">
+              <span>Hızlı Maç</span>
+            </button>
+            <button type="button" id="c3TabRoom" class="fx-social-tab" role="tab" aria-selected="false" aria-controls="c3PanelRoom" tabindex="-1" onclick="FXCountdown3.switchTab('room')">
+              <span>Arkadaşla Oyna</span>
+            </button>
+          </div>
+
+          <div id="c3PanelQuick" class="c3-tabpanel" role="tabpanel" aria-labelledby="c3TabQuick">
+            <div class="c3-room-card">
+              <div class="c3-card-title">⚡ Online 1v1 · ELO'lu Düello</div>
+              <div class="c3-card-sub">İlk 2 puana ulaşan kazanır. Galibiyet <strong>+25 ELO</strong>, beraberlik <strong>+5</strong>, mağlubiyet <strong>-15 ELO</strong>.</div>
+              <div id="c3QuickSearchBox" class="c3-search-pill">
+                <span id="c3QuickSearchTxt">Rakip aranıyor...</span>
+                <span id="c3QuickSearchTimer" class="c3-search-timer">00:00</span>
+              </div>
+              <button id="c3QuickBtn" type="button" class="cta-primary" onclick="FXCountdown3.onQuickBtnClick()">
+                <span id="c3QuickBtnLabel">RAKİP BUL</span>
+              </button>
+            </div>
+
+            <div class="daily-rules-box">
+              <div class="daily-rules-title">Nasıl Oynanır?</div>
+              <ul>
+                <li><strong>Tur 1:</strong> Kulüp × Ülke · <strong>Tur 2:</strong> Mevki × Kulüp (roller değişir) · <strong>Tur 3:</strong> Kulüp × Kulüp.</li>
+                <li>İki oyuncu aynı anda gizli seçim yapar (<strong>30 sn</strong>). Rakibin kartı 3D animasyonla açılır, <strong>3-2-1</strong> sayılır.</li>
+                <li><strong>60 sn / 2 hak:</strong> İlk doğru futbolcuyu yazan puanı alır!</li>
+                <li>İki taraf da bilemezse roller değişip el en fazla <strong>1 kez</strong> tekrarlanır (maks. 6 el).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="c3PanelRoom" class="c3-tabpanel" role="tabpanel" aria-labelledby="c3TabRoom" hidden>
+            <div class="c3-room-card">
+              <div class="c3-card-title">Oda Kur</div>
+              <div class="c3-card-sub">4 haneli kodu arkadaşına gönder, ikiniz de katılınca maçı başlat.</div>
+              <div id="c3CodeBox" class="c3-code-box">
+                <div>
+                  <div style="font-size:9.5px;font-weight:800;color:#7dd3fc;letter-spacing:0.06em;">ODA KODU</div>
+                  <div id="c3RoomCodeVal" class="c3-code-val">----</div>
+                </div>
+                <button type="button" class="c3-btn-ghost" onclick="FXCountdown3.copyRoomCode()">Kopyala</button>
+              </div>
+              <div id="c3RoomStatus" class="c3-card-sub" style="color:#cbd5e1;"></div>
+              <div class="c3-btn-row">
+                <button id="c3CreateRoomBtn" type="button" class="c3-btn-ghost" onclick="FXCountdown3.createRoom()">Oda Kur</button>
+                <button id="c3StartRoomBtn" type="button" class="cta-primary" style="height:38px;font-size:12px;" disabled onclick="FXCountdown3.startHostRoomMatch()">MAÇI BAŞLAT</button>
+              </div>
+            </div>
+
+            <div class="c3-room-card">
+              <div class="c3-card-title">Odaya Katıl</div>
+              <div class="c3-join-row">
+                <input id="c3JoinInput" class="c3-input" type="text" maxlength="6" placeholder="Oda kodu (ör. A7K2)" autocapitalize="characters" autocomplete="off" />
+                <button id="c3JoinBtn" type="button" class="c3-btn-ghost" style="background:#f8fafc;color:#0b0d14;border:0;" onclick="FXCountdown3.joinRoom()">Katıl</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="c3MatchView" style="display:none;flex-direction:column;gap:10px;">
+          <div id="c3Scoreboard" class="match-scoreboard fx-sb-v59">
+            <div id="c3MyCard" class="sb-card sb-card-me is-turn">
+              <img id="c3MyArt" class="sb-card-bg sb-card-bg-left" alt="" />
+              <div class="sb-card-veil sb-card-veil-left"></div>
+              <div class="sb-edge-bar sb-edge-left"></div>
+              <div id="c3MyAvatar" class="sb-jersey-slot"></div>
+              <div class="sb-info-col sb-info-left">
+                <div class="sb-name-row">
+                  <span id="c3MyName" class="sb-name">Guest</span>
+                  <span class="sb-me-tag">Sen</span>
+                </div>
+                <div id="c3MyElo" class="sb-elo" style="color:#34d399;">0 Elo</div>
+                <div class="sb-status-row">
+                  <span id="c3MyDot" class="sb-turn-dot sb-dot-blue is-on"></span>
+                  <span id="c3MyStatus" class="sb-status is-active">Hazırlanıyor</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="c3OppCard" class="sb-card sb-card-opp">
+              <img id="c3OppArt" class="sb-card-bg sb-card-bg-right" alt="" />
+              <div class="sb-card-veil sb-card-veil-right"></div>
+              <div class="sb-edge-bar sb-edge-right"></div>
+              <div class="sb-info-col sb-info-right">
+                <div class="sb-name-row sb-name-row-right">
+                  <span id="c3OppName" class="sb-name">Rakip</span>
+                </div>
+                <div id="c3OppElo" class="sb-elo" style="color:#fb923c;">0 Elo</div>
+                <div class="sb-status-row sb-status-row-right">
+                  <span id="c3OppStatus" class="sb-status">Bekliyor</span>
+                  <span id="c3OppDot" class="sb-turn-dot sb-dot-amber"></span>
+                </div>
+              </div>
+              <div id="c3OppAvatar" class="sb-jersey-slot sb-jersey-slot-opp"></div>
+            </div>
+
+            <div class="sb-center-hub" aria-live="polite">
+              <div class="sb-score-wing">
+                <span id="c3MyScore" class="sb-score-num sb-score-me is-active">0</span>
+                <span class="sb-score-spacer"></span>
+                <span id="c3OppScore" class="sb-score-num sb-score-opp">0</span>
+              </div>
+              <div class="sb-ring-pod">
+                <svg class="sb-ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="sb-ring-track" cx="32" cy="32" r="28"></circle>
+                  <circle id="c3ClockRing" class="sb-ring-prog" cx="32" cy="32" r="28" stroke-dasharray="175.93" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="sb-ring-inner">
+                  <span id="c3ClockTxt" class="sb-clock-txt">00:30</span>
+                  <span id="c3ClockSub" class="sb-clock-sub is-me">Seçim</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="c3-round-bar">
+            <span id="c3RoundTxt" class="c3-round-txt">TUR 1 / 3 · KULÜP × ÜLKE</span>
+            <span id="c3RepeatTag" class="c3-repeat-tag">↻ Tekrar Eli</span>
+          </div>
+
+          <div class="c3-pick-grid">
+            <div id="c3MyCritCard" class="c3-crit-card">
+              <div id="c3MyRoleLbl" class="c3-crit-role">SEN · KULÜP</div>
+              <div id="c3MyCritBadge" class="c3-crit-badge">?</div>
+              <div id="c3MyCritName" class="c3-crit-name">Seçim yap</div>
+              <div id="c3MyCritSub" class="c3-crit-sub"></div>
+            </div>
+
+            <div id="c3OppFlipWrap" class="c3-flip-wrap">
+              <div class="c3-flip-inner">
+                <div id="c3OppFlipFront" class="c3-flip-face c3-flip-front">
+                  <div id="c3OppRoleLbl" class="c3-crit-role">RAKİP · ÜLKE</div>
+                  <div class="c3-flip-q">?</div>
+                  <div id="c3OppFrontSub" class="c3-crit-sub">Seçiyor...</div>
+                </div>
+                <div class="c3-flip-face c3-flip-back">
+                  <div id="c3OppBackRole" class="c3-crit-role">RAKİP · ÜLKE</div>
+                  <div id="c3OppCritBadge" class="c3-crit-badge">?</div>
+                  <div id="c3OppCritName" class="c3-crit-name">—</div>
+                  <div id="c3OppBackSub" class="c3-crit-sub"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="c3ActionCard" class="c3-action-card">
+            <div id="c3PickerBox" style="display:none;flex-direction:column;gap:8px;">
+              <div id="c3PickerTitle" class="c3-card-title">Bir Kulüp Seç (30 sn)</div>
+              <input id="c3CritSearch" class="c3-input" type="text" placeholder="Ara..." autocomplete="off" oninput="FXCountdown3.renderCritGrid()" />
+              <div id="c3CritGrid" class="c3-crit-grid"></div>
+              <div id="c3LockedWait" class="c3-locked-wait" style="display:none;">Seçimini kilitledin ✓ · Rakibin seçimi bekleniyor...</div>
+            </div>
+
+            <div id="c3InvalidBox" class="c3-invalid-box" style="display:none;"></div>
+
+            <div id="c3CountdownBox" class="c3-countdown-box" style="display:none;">
+              <div id="c3CountdownPair" class="c3-countdown-pair"></div>
+              <div id="c3CountdownNum" class="c3-countdown-num">3</div>
+              <div style="font-size:11px;font-weight:700;color:#fde68a;">Hazırlan! İlk doğru bilen kazanır</div>
+            </div>
+
+            <div id="c3GuessBox" style="display:none;flex-direction:column;gap:8px;">
+              <div class="c3-attempts-row">
+                <span>Kalan hakkın: <span id="c3MyDots" class="c3-dots"></span></span>
+                <span>Rakip: <span id="c3OppDots" class="c3-dots"></span></span>
+              </div>
+              <div id="c3WrongBanner" class="c3-wrong-banner"></div>
+              <input id="c3GuessInput" class="c3-input" type="text" placeholder="Futbolcu adını yaz..." autocomplete="off" oninput="FXCountdown3.renderGuessList()" />
+              <div id="c3GuessList" class="c3-guess-list"></div>
+            </div>
+
+            <div id="c3RoundResultBox" class="c3-round-res" style="display:none;">
+              <div id="c3RoundResTitle" class="c3-res-title"></div>
+              <div id="c3RoundResSub" class="c3-res-sub"></div>
+              <button type="button" class="c3-btn-ghost" onclick="FXCountdown3.openSolutions()">Geçerli Cevapları Gör</button>
+              <div id="c3NextRoundHint" style="font-size:10.5px;font-weight:700;color:#94a3b8;"></div>
+            </div>
+
+            <div id="c3MatchResultBox" class="c3-match-res" style="display:none;">
+              <div id="c3MatchResTitle" class="c3-res-title"></div>
+              <div id="c3MatchResScore" style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:900;color:#f8fafc;"></div>
+              <div id="c3MatchResElo" class="c3-res-sub"></div>
+              <div id="c3MatchResHist" class="c3-hist-list"></div>
+              <div class="c3-btn-row">
+                <button id="c3RematchBtn" type="button" class="c3-btn-ghost" onclick="FXCountdown3.onRematchClick()">Rövanş</button>
+                <button type="button" class="cta-primary" style="height:38px;font-size:12px;" onclick="FXCountdown3.onPlayAgainClick()">TEKRAR OYNA</button>
+              </div>
+              <button type="button" class="c3-btn-ghost" onclick="FXCountdown3.exitToLobby()">Lobiye Dön</button>
+            </div>
           </div>
         </div>
       </div>
@@ -7383,6 +8098,7 @@ try {
       lobby: "scrLobby",
       social: "scrSocial",
       daily: "scrDaily",
+      countdown3: "scrCountdown3",
       arenas: "scrArenas",
       profile: "scrProfile",
       quick: "scrQuickMatch",
@@ -7424,7 +8140,10 @@ try {
       if (name === "arenas" && typeof renderArenas === "function") renderArenas();
       if (window.FXSocial) window.FXSocial.onScreenChange(name);
       if (name === "daily" && window.FXDaily) window.FXDaily.onOpen();
+      if (name === "countdown3" && window.FXCountdown3) window.FXCountdown3.onOpen();
+      if (name !== "countdown3" && window.FXCountdown3) window.FXCountdown3.onLeaveScreen();
       if (name === "lobby" && window.FXDaily) window.FXDaily.syncLobbyUI();
+      if (name === "lobby" && window.FXCountdown3) window.FXCountdown3.syncLobbyUI();
       if (name !== "quick" && name !== "searching" && name !== "match" && typeof OnlineP2P !== "undefined" && typeof OnlineP2P.cancelQuickMatch === "function") {
         OnlineP2P.cancelQuickMatch(true);
       }
@@ -7457,6 +8176,8 @@ try {
         animateArenaBackground("el", true);
       } else if (name === "daily") {
         animateArenaBackground("al", true);
+      } else if (name === "countdown3") {
+        animateArenaBackground(activeArenaKey, true);
       } else if (name === "profile" || name === "editProfile" || name === "search" || name === "settings") {
         animateArenaBackground(activeArenaKey, true);
       }
@@ -7504,7 +8225,7 @@ try {
       } else if (name === "match" || name === "result") {
         setArenaBgVisible(true);
         bgMatchScrim.style.display = "block";
-      } else if (name === "social" || name === "daily" || name === "profile" || name === "quick" || name === "online" || name === "bot" || name === "editProfile" || name === "search" || name === "settings") {
+      } else if (name === "social" || name === "daily" || name === "countdown3" || name === "profile" || name === "quick" || name === "online" || name === "bot" || name === "editProfile" || name === "search" || name === "settings") {
         setArenaBgVisible(true);
         bgArenaScrim.style.display = "block";
       }
@@ -7783,7 +8504,8 @@ try {
         "fxox_level_matches",
         "fxox_match_history_v1",
         "fxox_player_id",
-        "fxox_daily_v1"
+        "fxox_daily_v1",
+        "fxox_c3_stats_v1"
       ];
 
       let firebaseReady = false;
@@ -7896,7 +8618,8 @@ try {
           fxox_level_matches: () => String(typeof levelMatches !== "undefined" ? levelMatches : 0),
           fxox_match_history_v1: () => JSON.stringify(typeof fxMatchHistory !== "undefined" && Array.isArray(fxMatchHistory) ? fxMatchHistory : []),
           fxox_player_id: () => String(typeof playerId !== "undefined" ? playerId : ""),
-          fxox_daily_v1: () => localStorage.getItem("fxox_daily_v1") || "{}"
+          fxox_daily_v1: () => localStorage.getItem("fxox_daily_v1") || "{}",
+          fxox_c3_stats_v1: () => localStorage.getItem("fxox_c3_stats_v1") || "{}"
         };
         DATA_KEYS.forEach(k => {
           try {
@@ -7941,6 +8664,7 @@ try {
           localStorage.setItem("fxox_match_history_v1", "[]");
           localStorage.setItem("fxox_player_id", freshPid);
           localStorage.removeItem("fxox_daily_v1");
+          localStorage.removeItem("fxox_c3_stats_v1");
           localStorage.setItem(OWNER_KEY, "guest");
           localStorage.removeItem(LEGACY_VAULT_KEY);
         } catch (e) {}
@@ -7961,6 +8685,7 @@ try {
         if (typeof renderArenas === "function") renderArenas();
         refreshEditProfileInputs();
         if (window.FXDaily) window.FXDaily.reloadFromStorage();
+        if (window.FXCountdown3) window.FXCountdown3.reloadFromStorage();
       }
 
       function applySnapshot(snap) {
@@ -7973,7 +8698,8 @@ try {
           fxox_level_matches: "0",
           fxox_match_history_v1: "[]",
           fxox_player_id: String(Math.floor(100000 + Math.random() * 900000)),
-          fxox_daily_v1: "{}"
+          fxox_daily_v1: "{}",
+          fxox_c3_stats_v1: "{}"
         };
         Object.keys(defaults).forEach(k => {
           try {
@@ -8042,6 +8768,7 @@ try {
         if (typeof renderArenas === "function") renderArenas();
         refreshEditProfileInputs();
         if (window.FXDaily) window.FXDaily.reloadFromStorage();
+        if (window.FXCountdown3) window.FXCountdown3.reloadFromStorage();
       }
 
       function progressMetrics(snap) {
@@ -11436,6 +12163,1409 @@ try {
     })();
     window.FXDaily = FXDaily;
 
+    /* FX_COUNTDOWN3_V89 — Online 1v1 BO3 "3'ten Geriye" Mode */
+    const FXCountdown3 = (() => {
+      const STATS_KEY = "fxox_c3_stats_v1";
+      const PICK_SEC = 30;
+      const GUESS_SEC = 60;
+      const RING_CIRC = 175.93;
+      const EASY_CLUB_NAMES = [
+        "Real Madrid","FC Barcelona","Atlético Madrid","Manchester City","Liverpool FC",
+        "Arsenal FC","Chelsea FC","Manchester United","Bayern Munich","Borussia Dortmund",
+        "Juventus","AC Milan","Inter Milan","Paris Saint-Germain","Galatasaray",
+        "Fenerbahçe","Beşiktaş","Trabzonspor"
+      ];
+      const C3_NATIONS = [
+        { en: "Brazil", tr: "Brezilya", abbr: "BRA", flag: "🇧🇷", bg: "#15803d", fg: "#fde047" },
+        { en: "France", tr: "Fransa", abbr: "FRA", flag: "🇫🇷", bg: "#1d4ed8", fg: "#ffffff" },
+        { en: "Spain", tr: "İspanya", abbr: "ESP", flag: "🇪🇸", bg: "#b91c1c", fg: "#fde047" },
+        { en: "Argentina", tr: "Arjantin", abbr: "ARG", flag: "🇦🇷", bg: "#0284c7", fg: "#ffffff" },
+        { en: "Netherlands", tr: "Hollanda", abbr: "NED", flag: "🇳🇱", bg: "#ea580c", fg: "#ffffff" },
+        { en: "Portugal", tr: "Portekiz", abbr: "POR", flag: "🇵🇹", bg: "#991b1b", fg: "#ffffff" },
+        { en: "Türkiye", tr: "Türkiye", abbr: "TUR", flag: "🇹🇷", bg: "#dc2626", fg: "#ffffff" },
+        { en: "Belgium", tr: "Belçika", abbr: "BEL", flag: "🇧🇪", bg: "#1e293b", fg: "#facc15" },
+        { en: "Morocco", tr: "Fas", abbr: "MAR", flag: "🇲🇦", bg: "#991b1b", fg: "#4ade80" },
+        { en: "Colombia", tr: "Kolombiya", abbr: "COL", flag: "🇨🇴", bg: "#eab308", fg: "#0f172a" },
+        { en: "Italy", tr: "İtalya", abbr: "ITA", flag: "🇮🇹", bg: "#1d4ed8", fg: "#ffffff" },
+        { en: "England", tr: "İngiltere", abbr: "ENG", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", bg: "#f8fafc", fg: "#b91c1c" },
+        { en: "Germany", tr: "Almanya", abbr: "GER", flag: "🇩🇪", bg: "#111827", fg: "#facc15" }
+      ];
+      const C3_POSITIONS = [
+        { id: "pos_KL", pos: "KL", label: "Kaleci", abbr: "KL", bg: "#0e7490", fg: "#ffffff" },
+        { id: "pos_DF", pos: "DF", label: "Defans", abbr: "DF", bg: "#1d4ed8", fg: "#ffffff" },
+        { id: "pos_OS", pos: "OS", label: "Orta Saha", abbr: "OS", bg: "#047857", fg: "#ffffff" },
+        { id: "pos_FV", pos: "FV", label: "Forvet", abbr: "FV", bg: "#b91c1c", fg: "#ffffff" }
+      ];
+      const ROLE_TR = { club: "Kulüp", nat: "Ülke", pos: "Mevki" };
+      const BOT_POOL_BY_LEAGUE = {
+        easy: ["EmreK_06","Burak_1907","Mert_34","Caner_GS","Kaan_BJK","Yusuf_TS","Arda_10","Oguz_07"],
+        medium: ["TaktikUsta","KadroAvcisi","Fenerli_99","AslanRuh","Kartal_1903","GolKrali34","Baris_58","Deniz_16"],
+        hard: ["ScoutTR","FutbolAnsik","XOX_Pro","AvrupaAvcisi","ElMaestro_TR","KuzeyStar","Vezir_09","TikiTaka_8"],
+        expert: ["LegendScout","TransferGuru","OptaKafa","Maestro_10","Efsane_XOX","DerbiKrali","UCL_Avci","TopClass_9"]
+      };
+      const BOT_KITS = ["kit_fb","kit_gs","kit_bjk","kit_ts","kit_rm","kit_fcb","kit_ars","kit_liv","kit_mci","kit_mil","kit_int","kit_juv","kit_bay","kit_psg"];
+      const BOT_SKINS = ["stadium","glacial","flare","gold"];
+
+      let activeTab = "quick";
+      let tabKeysBound = false;
+      let stats = loadStats();
+      let cachedCritPools = null;
+
+      let tickTimer = null;
+      let phaseTimer = null;
+      let searchTimer = null;
+      let searchStartTs = 0;
+      let botSearchTimer = null;
+      let botPickTimer = null;
+      let botGuessTimer = null;
+      let botRematchTimer = null;
+      let hbInterval = null;
+      let oppLastSeen = 0;
+      let oppDiscTimer = null;
+      let oppDisc = false;
+      let wrongBannerTimer = null;
+      let lastRoundPair = null;
+
+      const state = {
+        active: false,
+        phase: "idle", // idle | pick | invalid | reveal | countdown | guess | round_end | match_end
+        isBot: false,
+        isQuick: false,
+        role: "host",
+        hostIsX: true,
+        roomCode: "",
+        oppConnected: false,
+        oppName: "Rakip",
+        oppElo: 0,
+        oppLevel: 1,
+        oppAvatarId: "kit_gs",
+        oppCardSkinId: "stadium",
+        baseRound: 1,
+        repeatCount: 0,
+        roundSeq: 0,
+        myScore: 0,
+        oppScore: 0,
+        myCrit: null,
+        oppCrit: null,
+        myLocked: false,
+        oppLocked: false,
+        myAttemptsLeft: 2,
+        oppAttemptsLeft: 2,
+        usedPlayers: new Set(),
+        roundHistory: [],
+        deadlineTs: 0,
+        totalDurMs: 30000,
+        countdownVal: 3,
+        rematchMy: false,
+        rematchOpp: false
+      };
+
+      function defaultStats() {
+        return { wins: 0, losses: 0, draws: 0, played: 0, streak: 0, bestStreak: 0 };
+      }
+
+      function loadStats() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STATS_KEY) || "null");
+          if (raw && typeof raw === "object") return Object.assign(defaultStats(), raw);
+        } catch (e) {}
+        return defaultStats();
+      }
+
+      function saveStats() {
+        try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function reloadFromStorage() {
+        stats = loadStats();
+        renderLobbyStats();
+        syncLobbyUI();
+      }
+
+      function getCritPools() {
+        if (cachedCritPools) return cachedCritPools;
+        const clubs = [];
+        for (const name of EASY_CLUB_NAMES) {
+          const found = (typeof CRITERIA_POOL !== "undefined" ? CRITERIA_POOL : []).find(c => c.type === "club" && c.label === name);
+          if (found) {
+            clubs.push({
+              id: found.id,
+              type: "club",
+              label: found.label,
+              abbr: found.abbr || found.label.slice(0, 3).toUpperCase(),
+              bg: found.bg || "#334155",
+              fg: found.fg || "#ffffff",
+              flag: ""
+            });
+          }
+        }
+        const nats = [];
+        const dbNats = (typeof FX_DB !== "undefined" && Array.isArray(FX_DB.n)) ? FX_DB.n : [];
+        for (const n of C3_NATIONS) {
+          const nid = dbNats.indexOf(n.en);
+          if (nid >= 0) {
+            nats.push({
+              id: "nat_" + nid,
+              type: "nat",
+              nid,
+              label: n.tr,
+              en: n.en,
+              abbr: n.abbr,
+              flag: n.flag,
+              bg: n.bg,
+              fg: n.fg
+            });
+          }
+        }
+        const positions = C3_POSITIONS.map(p => Object.assign({ type: "pos", flag: "" }, p));
+        cachedCritPools = { club: clubs, nat: nats, pos: positions };
+        return cachedCritPools;
+      }
+
+      function getCritById(id) {
+        if (!id) return null;
+        const pools = getCritPools();
+        return pools.club.find(c => c.id === id)
+          || pools.nat.find(c => c.id === id)
+          || pools.pos.find(c => c.id === id)
+          || null;
+      }
+
+      function getRoundSpec(baseRound, repeatCount, hostIsX) {
+        const br = Number(baseRound) || 1;
+        const rep = Number(repeatCount) === 1;
+        let xRole = "club", yRole = "nat";
+        if (br === 2) { xRole = "pos"; yRole = "club"; }
+        else if (br >= 3) { xRole = "club"; yRole = "club"; }
+        if (rep && br !== 3) {
+          const tmp = xRole; xRole = yRole; yRole = tmp;
+        }
+        const hostRole = hostIsX ? xRole : yRole;
+        const guestRole = hostIsX ? yRole : xRole;
+        const label = br === 3 ? "KULÜP × KULÜP" : (br === 2 ? "MEVKİ × KULÜP" : "KULÜP × ÜLKE");
+        return { hostRole, guestRole, label };
+      }
+
+      function getMyRole() {
+        const spec = getRoundSpec(state.baseRound, state.repeatCount, state.hostIsX);
+        return state.role === "host" ? spec.hostRole : spec.guestRole;
+      }
+
+      function getOppRole() {
+        const spec = getRoundSpec(state.baseRound, state.repeatCount, state.hostIsX);
+        return state.role === "host" ? spec.guestRole : spec.hostRole;
+      }
+
+      function playerMatchesC3Crit(p, crit) {
+        if (!p || !crit) return false;
+        if (typeof playerMatchesCrit === "function" && crit.type !== "nat") {
+          return playerMatchesCrit(p, crit);
+        }
+        if (crit.type === "nat") {
+          return Number(p.nid) === Number(crit.nid) || String(p.nat || "") === String(crit.en || "");
+        }
+        if (crit.type === "pos") {
+          return String(p.pos || "") === String(crit.pos || "");
+        }
+        if (crit.type === "club") {
+          const cid = Number(String(crit.id || "").replace("club_", ""));
+          return Array.isArray(p.clubs) && p.clubs.includes(cid);
+        }
+        return false;
+      }
+
+      function getMatchingPlayersForPair(critA, critB, usedSet) {
+        if (!critA || !critB) return [];
+        if (critA.id === critB.id) return [];
+        const used = usedSet || new Set();
+        const res = [];
+        const arr = typeof REAL_PLAYERS !== "undefined" ? REAL_PLAYERS : [];
+        for (let i = 0; i < arr.length; i++) {
+          const p = arr[i];
+          if (used.has(p.idx)) continue;
+          if (playerMatchesC3Crit(p, critA) && playerMatchesC3Crit(p, critB)) {
+            res.push(p);
+          }
+        }
+        return res;
+      }
+
+      function validatePair(critA, critB, usedSet) {
+        if (!critA || !critB) return { ok: false, reason: "Eksik seçim", count: 0, players: [] };
+        if (critA.id === critB.id) {
+          return { ok: false, reason: `İkiniz de ${critA.label} seçtiniz! Tur yanmadan tekrar seçin.`, count: 0, players: [] };
+        }
+        const players = getMatchingPlayersForPair(critA, critB, usedSet);
+        if (players.length === 0) {
+          return { ok: false, reason: `${critA.label} × ${critB.label} için uygun futbolcu yok! Tur yanmadan tekrar seçin.`, count: 0, players: [] };
+        }
+        return { ok: true, reason: "", count: players.length, players };
+      }
+
+      function pickRandomCrit(role, excludeId) {
+        const pools = getCritPools();
+        const list = (pools[role] || pools.club).filter(c => c.id !== excludeId);
+        if (!list.length) return (pools.club[0] || null);
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function clearAllTimers() {
+        if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+        if (phaseTimer) { clearTimeout(phaseTimer); phaseTimer = null; }
+        if (searchTimer) { clearInterval(searchTimer); searchTimer = null; }
+        if (botSearchTimer) { clearTimeout(botSearchTimer); botSearchTimer = null; }
+        if (botPickTimer) { clearTimeout(botPickTimer); botPickTimer = null; }
+        if (botGuessTimer) { clearTimeout(botGuessTimer); botGuessTimer = null; }
+        if (botRematchTimer) { clearTimeout(botRematchTimer); botRematchTimer = null; }
+        if (hbInterval) { clearInterval(hbInterval); hbInterval = null; }
+        if (oppDiscTimer) { clearTimeout(oppDiscTimer); oppDiscTimer = null; }
+        if (wrongBannerTimer) { clearTimeout(wrongBannerTimer); wrongBannerTimer = null; }
+        oppDisc = false;
+      }
+
+      function clearRoundTimers() {
+        if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+        if (phaseTimer) { clearTimeout(phaseTimer); phaseTimer = null; }
+        if (botPickTimer) { clearTimeout(botPickTimer); botPickTimer = null; }
+        if (botGuessTimer) { clearTimeout(botGuessTimer); botGuessTimer = null; }
+      }
+
+      function escHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+      }
+
+      function fmtMMSS(ms) {
+        const sec = Math.max(0, Math.ceil(ms / 1000));
+        const m = Math.floor(sec / 60);
+        const r = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+
+      function isActiveOnlineMatch() {
+        const scr = document.getElementById("scrCountdown3");
+        if (!scr || !scr.classList.contains("is-active")) return false;
+        return state.active && state.phase !== "idle" && state.phase !== "match_end";
+      }
+
+      function renderLobbyStats() {
+        const w = document.getElementById("c3StatWins");
+        const st = document.getElementById("c3StatStreak");
+        const pl = document.getElementById("c3StatPlayed");
+        const el = document.getElementById("c3StatElo");
+        if (w) w.textContent = String(stats.wins || 0);
+        if (st) st.textContent = `🔥 ${stats.streak || 0}`;
+        if (pl) pl.textContent = String(stats.played || 0);
+        if (el) el.textContent = String(typeof myElo === "number" ? myElo : 0);
+      }
+
+      function syncLobbyUI() {
+        const badge = document.getElementById("lobbyC3Badge");
+        const tag = document.getElementById("lobbyC3Tag");
+        if (badge) {
+          badge.classList.remove("is-done", "is-fail");
+          if (stats.streak >= 2) {
+            badge.textContent = `🔥 ${stats.streak} Seri`;
+            badge.classList.add("is-done");
+          } else {
+            badge.textContent = "1v1 BO3";
+          }
+        }
+        if (tag) {
+          tag.textContent = stats.wins > 0 ? `${stats.wins}G · ELO'lu` : "ELO'lu · 1v1";
+        }
+      }
+
+      function switchTab(tabKey, moveFocus = false, playClick = true) {
+        const next = tabKey === "room" ? "room" : "quick";
+        const changed = next !== activeTab;
+        activeTab = next;
+        const bQ = document.getElementById("c3TabQuick");
+        const bR = document.getElementById("c3TabRoom");
+        const pQ = document.getElementById("c3PanelQuick");
+        const pR = document.getElementById("c3PanelRoom");
+        if (bQ) {
+          bQ.setAttribute("aria-selected", next === "quick" ? "true" : "false");
+          bQ.setAttribute("tabindex", next === "quick" ? "0" : "-1");
+        }
+        if (bR) {
+          bR.setAttribute("aria-selected", next === "room" ? "true" : "false");
+          bR.setAttribute("tabindex", next === "room" ? "0" : "-1");
+        }
+        if (pQ) pQ.hidden = (next !== "quick");
+        if (pR) pR.hidden = (next !== "room");
+        if (moveFocus) {
+          const btn = next === "room" ? bR : bQ;
+          if (btn && typeof btn.focus === "function") btn.focus();
+        }
+        if (playClick && changed && typeof Sound !== "undefined") Sound.click();
+      }
+
+      function bindTabKeyboard() {
+        if (tabKeysBound) return;
+        const list = document.getElementById("c3Tablist");
+        if (!list) return;
+        tabKeysBound = true;
+        list.addEventListener("keydown", e => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            switchTab(activeTab === "quick" ? "room" : "quick", true, true);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            switchTab("quick", true, true);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            switchTab("room", true, true);
+          }
+        });
+      }
+
+      function showLobbyView() {
+        const lv = document.getElementById("c3LobbyView");
+        const mv = document.getElementById("c3MatchView");
+        const tb = document.getElementById("c3TopBadge");
+        if (lv) lv.style.display = "flex";
+        if (mv) mv.style.display = "none";
+        if (tb) tb.textContent = "BO3";
+        renderLobbyStats();
+      }
+
+      function showMatchView() {
+        const lv = document.getElementById("c3LobbyView");
+        const mv = document.getElementById("c3MatchView");
+        if (lv) lv.style.display = "none";
+        if (mv) mv.style.display = "flex";
+        syncScoreboardProfile();
+      }
+
+      function getAvatarSvg(avId) {
+        if (typeof AVATARS !== "undefined" && Array.isArray(AVATARS)) {
+          const f = AVATARS.find(a => a.id === avId) || AVATARS[0];
+          if (f && f.svg) return f.svg;
+        }
+        return "";
+      }
+
+      function syncScoreboardProfile() {
+        const myNameEl = document.getElementById("c3MyName");
+        const myEloEl = document.getElementById("c3MyElo");
+        const myArt = document.getElementById("c3MyArt");
+        const myAv = document.getElementById("c3MyAvatar");
+        const oppNameEl = document.getElementById("c3OppName");
+        const oppEloEl = document.getElementById("c3OppElo");
+        const oppArt = document.getElementById("c3OppArt");
+        const oppAv = document.getElementById("c3OppAvatar");
+
+        const myE = typeof myElo === "number" ? myElo : 0;
+        const myLg = typeof getLeagueInfo === "function" ? getLeagueInfo(myE) : { color: "#34d399" };
+        const oppLg = typeof getLeagueInfo === "function" ? getLeagueInfo(state.oppElo) : { color: "#fb923c" };
+        if (myNameEl) myNameEl.textContent = (typeof playerState !== "undefined" && playerState.name) ? playerState.name : "Guest";
+        if (myEloEl) { myEloEl.textContent = `${myE} Elo`; myEloEl.style.color = myLg.color; }
+        if (myArt && typeof getCardSkinObj === "function") {
+          const sk = getCardSkinObj(typeof playerState !== "undefined" ? playerState.cardSkinId : "stadium");
+          myArt.src = sk.sbWide || sk.img;
+        }
+        if (myAv) myAv.innerHTML = getAvatarSvg((typeof playerState !== "undefined" && playerState.avatarId) || "kit_fb");
+
+        if (oppNameEl) oppNameEl.textContent = state.oppName || "Rakip";
+        if (oppEloEl) { oppEloEl.textContent = `${state.oppElo} Elo`; oppEloEl.style.color = oppLg.color; }
+        if (oppArt && typeof getCardSkinObj === "function") {
+          const sk = getCardSkinObj(state.oppCardSkinId || "stadium");
+          oppArt.src = sk.sbWide || sk.img;
+        }
+        if (oppAv) oppAv.innerHTML = getAvatarSvg(state.oppAvatarId || "kit_gs");
+      }
+
+      function updateScoreboardHeader(myTxt, oppTxt, ringSub, ringColor) {
+        const ms = document.getElementById("c3MyScore");
+        const os = document.getElementById("c3OppScore");
+        const mst = document.getElementById("c3MyStatus");
+        const ost = document.getElementById("c3OppStatus");
+        const mdot = document.getElementById("c3MyDot");
+        const odot = document.getElementById("c3OppDot");
+        const sub = document.getElementById("c3ClockSub");
+        const ring = document.getElementById("c3ClockRing");
+        if (ms) ms.textContent = String(state.myScore);
+        if (os) os.textContent = String(state.oppScore);
+        if (mst && myTxt !== undefined) mst.textContent = myTxt;
+        if (ost && oppTxt !== undefined) ost.textContent = oppTxt;
+        if (mdot) mdot.classList.toggle("is-on", state.phase === "guess" && state.myAttemptsLeft > 0 || (state.phase === "pick" && !state.myLocked));
+        if (odot) odot.classList.toggle("is-on", state.phase === "guess" && state.oppAttemptsLeft > 0 || (state.phase === "pick" && !state.oppLocked));
+        if (sub && ringSub !== undefined) sub.textContent = ringSub;
+        if (ring && ringColor) ring.style.stroke = ringColor;
+      }
+
+      function startClock(durSec, onExpire) {
+        if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+        state.totalDurMs = Math.max(1000, durSec * 1000);
+        state.deadlineTs = Date.now() + state.totalDurMs;
+        const update = () => {
+          const left = Math.max(0, state.deadlineTs - Date.now());
+          const ratio = Math.min(1, left / state.totalDurMs);
+          const clk = document.getElementById("c3ClockTxt");
+          const ring = document.getElementById("c3ClockRing");
+          if (clk) clk.textContent = fmtMMSS(left);
+          if (ring) ring.setAttribute("stroke-dashoffset", (RING_CIRC * (1 - ratio)).toFixed(2));
+          if (left <= 0) {
+            clearInterval(tickTimer);
+            tickTimer = null;
+            if (typeof onExpire === "function") onExpire();
+          }
+        };
+        update();
+        tickTimer = setInterval(update, 200);
+      }
+
+      function startSearchUI() {
+        searchStartTs = Date.now();
+        const box = document.getElementById("c3QuickSearchBox");
+        const lbl = document.getElementById("c3QuickBtnLabel");
+        const tmr = document.getElementById("c3QuickSearchTimer");
+        if (box) box.classList.add("is-show");
+        if (lbl) lbl.textContent = "ARAMAYI İPTAL ET";
+        if (tmr) tmr.textContent = "00:00";
+        if (searchTimer) clearInterval(searchTimer);
+        searchTimer = setInterval(() => {
+          if (tmr) tmr.textContent = fmtMMSS(Date.now() - searchStartTs);
+        }, 250);
+      }
+
+      function stopSearchUI() {
+        if (searchTimer) { clearInterval(searchTimer); searchTimer = null; }
+        if (botSearchTimer) { clearTimeout(botSearchTimer); botSearchTimer = null; }
+        const box = document.getElementById("c3QuickSearchBox");
+        const lbl = document.getElementById("c3QuickBtnLabel");
+        if (box) box.classList.remove("is-show");
+        if (lbl) lbl.textContent = "RAKİP BUL";
+      }
+
+      function startOrganicBackfillQueue() {
+        const waitMs = 4500 + Math.floor(Math.random() * 4000);
+        botSearchTimer = setTimeout(() => {
+          botSearchTimer = null;
+          if (state.active) return;
+          stopSearchUI();
+          const curElo = typeof myElo === "number" ? myElo : 0;
+          const lg = typeof getDiffKeyForElo === "function" ? getDiffKeyForElo(curElo) : "easy";
+          const names = BOT_POOL_BY_LEAGUE[lg] || BOT_POOL_BY_LEAGUE.easy;
+          const name = names[Math.floor(Math.random() * names.length)];
+          const eloDelta = Math.floor(Math.random() * 110) - 55;
+          state.isBot = true;
+          state.isQuick = true;
+          state.role = "host";
+          state.hostIsX = true;
+          state.oppConnected = true;
+          state.oppName = name;
+          state.oppElo = Math.max(0, curElo + eloDelta);
+          state.oppLevel = Math.max(1, (typeof playerLevel === "number" ? playerLevel : 1) + (Math.random() < 0.5 ? 0 : 1));
+          state.oppAvatarId = BOT_KITS[Math.floor(Math.random() * BOT_KITS.length)];
+          state.oppCardSkinId = BOT_SKINS[Math.floor(Math.random() * BOT_SKINS.length)];
+          beginMatch();
+        }, waitMs);
+      }
+
+      function onQuickBtnClick() {
+        if (typeof Sound !== "undefined") Sound.click();
+        if (searchTimer || botSearchTimer) {
+          stopSearchUI();
+          if (window.FXC3Transport) window.FXC3Transport.cancelQuickMatch();
+          return;
+        }
+        startSearchUI();
+        if (window.FXC3Transport) {
+          window.FXC3Transport.startQuickMatch();
+        } else {
+          startOrganicBackfillQueue();
+        }
+      }
+
+      function createRoom() {
+        if (typeof Sound !== "undefined") Sound.click();
+        const st = document.getElementById("c3RoomStatus");
+        if (st) st.textContent = "Sunucuya bağlanılıyor...";
+        if (window.FXC3Transport) {
+          window.FXC3Transport.createRoom();
+        } else {
+          if (st) st.textContent = "Online sunucu şu an kullanılamıyor.";
+        }
+      }
+
+      function joinRoom() {
+        if (typeof Sound !== "undefined") Sound.click();
+        const inp = document.getElementById("c3JoinInput");
+        const code = String(inp ? inp.value : "").trim().toUpperCase();
+        if (!code) {
+          if (typeof showToast === "function") showToast("Oda kodunu gir");
+          return;
+        }
+        const st = document.getElementById("c3RoomStatus");
+        if (st) st.textContent = `Odaya bağlanılıyor (${code})...`;
+        if (window.FXC3Transport) window.FXC3Transport.joinRoom(code);
+      }
+
+      function copyRoomCode() {
+        if (!state.roomCode) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(state.roomCode);
+        } catch (e) {}
+        if (typeof showToast === "function") showToast(`Oda kodu kopyalandı: ${state.roomCode}`);
+      }
+
+      function onRoomCreated(code) {
+        state.role = "host";
+        state.roomCode = code;
+        state.oppConnected = false;
+        state.isBot = false;
+        state.isQuick = false;
+        const box = document.getElementById("c3CodeBox");
+        const val = document.getElementById("c3RoomCodeVal");
+        const st = document.getElementById("c3RoomStatus");
+        const btn = document.getElementById("c3StartRoomBtn");
+        if (box) box.classList.add("is-show");
+        if (val) val.textContent = code;
+        if (st) st.textContent = "Oda hazır — arkadaşının katılması bekleniyor...";
+        if (btn) btn.disabled = true;
+      }
+
+      function onRoomError(msg) {
+        const st = document.getElementById("c3RoomStatus");
+        if (st) st.textContent = msg || "Oda hatası";
+        if (typeof showToast === "function") showToast(msg || "Oda hatası");
+      }
+
+      function onRoomMatched(msg) {
+        stopSearchUI();
+        const opp = msg.opponent || {};
+        state.isBot = !!msg.isBackfillBot;
+        state.isQuick = !!msg.isQuickMatch;
+        state.role = msg.role === "guest" ? "guest" : "host";
+        state.roomCode = msg.code || "";
+        state.oppConnected = true;
+        state.oppName = opp.name || "Rakip";
+        state.oppElo = Math.max(0, Number(opp.elo || 0));
+        state.oppLevel = Math.max(1, Number(opp.level || 1));
+        state.oppAvatarId = opp.avatarId || "kit_gs";
+        state.oppCardSkinId = opp.cardSkinId || "stadium";
+
+        if (state.isQuick) {
+          if (state.role === "host") {
+            const hostIsX = true;
+            state.hostIsX = hostIsX;
+            if (!state.isBot && window.FXC3Transport) {
+              window.FXC3Transport.send({ type: "c3_start", hostIsX });
+            }
+            beginMatch();
+          }
+        } else {
+          const st = document.getElementById("c3RoomStatus");
+          const btn = document.getElementById("c3StartRoomBtn");
+          if (st) {
+            st.textContent = state.role === "host"
+              ? `${state.oppName} odaya katıldı! Maçı başlatabilirsin.`
+              : `${state.oppName} odasına bağlandın! Başlatması bekleniyor...`;
+          }
+          if (btn) btn.disabled = (state.role !== "host");
+          if (typeof Sound !== "undefined") Sound.correct();
+        }
+      }
+
+      function startHostRoomMatch() {
+        if (state.role !== "host" || !state.oppConnected) return;
+        if (typeof Sound !== "undefined") Sound.click();
+        state.hostIsX = true;
+        if (!state.isBot && window.FXC3Transport) {
+          window.FXC3Transport.send({ type: "c3_start", hostIsX: true });
+        }
+        beginMatch();
+      }
+
+      function startHeartbeat() {
+        if (hbInterval) clearInterval(hbInterval);
+        if (state.isBot) return;
+        oppLastSeen = Date.now();
+        if (window.FXC3Transport) window.FXC3Transport.send({ type: "hb" });
+        hbInterval = setInterval(() => {
+          if (!state.active || state.phase === "match_end" || state.isBot) {
+            clearInterval(hbInterval); hbInterval = null; return;
+          }
+          if (window.FXC3Transport && !document.hidden) window.FXC3Transport.send({ type: "hb" });
+          if (!oppDisc && Date.now() - oppLastSeen > 8500) {
+            oppDisc = true;
+            if (typeof showToast === "function") showToast("Rakibin bağlantısı koptu (3 sn)...");
+            oppDiscTimer = setTimeout(() => {
+              if (oppDisc && state.active && state.phase !== "match_end") {
+                finishMatch("win", "Rakip ayrıldı");
+              }
+            }, 3000);
+          }
+        }, 1500);
+      }
+
+      function beginMatch() {
+        clearAllTimers();
+        state.active = true;
+        state.baseRound = 1;
+        state.repeatCount = 0;
+        state.roundSeq = 0;
+        state.myScore = 0;
+        state.oppScore = 0;
+        state.usedPlayers = new Set();
+        state.roundHistory = [];
+        state.rematchMy = false;
+        state.rematchOpp = false;
+        lastRoundPair = null;
+
+        const mCard = document.getElementById("c3MyCard");
+        const oCard = document.getElementById("c3OppCard");
+        if (mCard) mCard.classList.remove("is-win", "is-loss");
+        if (oCard) oCard.classList.remove("is-win", "is-loss");
+
+        showMatchView();
+        startHeartbeat();
+        startRound(1, 0);
+      }
+
+      function showActionPanel(panelId) {
+        ["c3PickerBox", "c3InvalidBox", "c3CountdownBox", "c3GuessBox", "c3RoundResultBox", "c3MatchResultBox"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = (id === panelId) ? (id === "c3InvalidBox" ? "block" : "flex") : "none";
+        });
+      }
+
+      function renderCritCards() {
+        const myRole = getMyRole();
+        const oppRole = getOppRole();
+        const myCard = document.getElementById("c3MyCritCard");
+        const mr = document.getElementById("c3MyRoleLbl");
+        const mb = document.getElementById("c3MyCritBadge");
+        const mn = document.getElementById("c3MyCritName");
+        const ms = document.getElementById("c3MyCritSub");
+        if (mr) mr.textContent = `SEN · ${ROLE_TR[myRole].toUpperCase()}`;
+        if (myCard) myCard.classList.toggle("is-locked", state.myLocked);
+        if (state.myCrit) {
+          if (mb) {
+            mb.textContent = state.myCrit.flag || state.myCrit.abbr;
+            mb.style.background = state.myCrit.bg || "rgba(255,255,255,0.14)";
+            mb.style.color = state.myCrit.fg || "#ffffff";
+          }
+          if (mn) mn.textContent = state.myCrit.label;
+          if (ms) ms.textContent = state.myLocked ? "Kilitlendi ✓" : "";
+        } else {
+          if (mb) { mb.textContent = "?"; mb.style.background = "rgba(255,255,255,0.12)"; mb.style.color = "#cbd5e1"; }
+          if (mn) mn.textContent = "Seçim yap";
+          if (ms) ms.textContent = "";
+        }
+
+        const or1 = document.getElementById("c3OppRoleLbl");
+        const or2 = document.getElementById("c3OppBackRole");
+        const ff = document.getElementById("c3OppFlipFront");
+        const fs = document.getElementById("c3OppFrontSub");
+        const fw = document.getElementById("c3OppFlipWrap");
+        const ob = document.getElementById("c3OppCritBadge");
+        const on = document.getElementById("c3OppCritName");
+        const os = document.getElementById("c3OppBackSub");
+
+        if (or1) or1.textContent = `RAKİP · ${ROLE_TR[oppRole].toUpperCase()}`;
+        if (or2) or2.textContent = `RAKİP · ${ROLE_TR[oppRole].toUpperCase()}`;
+        if (ff) ff.classList.toggle("is-ready", state.oppLocked);
+        if (fs) fs.textContent = state.oppLocked ? "Hazır ✓" : "Seçiyor...";
+
+        const revealed = ["invalid", "reveal", "countdown", "guess", "round_end", "match_end"].includes(state.phase);
+        if (fw) fw.classList.toggle("is-revealed", revealed);
+        if (state.oppCrit && revealed) {
+          if (ob) {
+            ob.textContent = state.oppCrit.flag || state.oppCrit.abbr;
+            ob.style.background = state.oppCrit.bg || "rgba(255,255,255,0.14)";
+            ob.style.color = state.oppCrit.fg || "#ffffff";
+          }
+          if (on) on.textContent = state.oppCrit.label;
+          if (os) os.textContent = "";
+        }
+      }
+
+      function renderCritGrid() {
+        const grid = document.getElementById("c3CritGrid");
+        if (!grid) return;
+        const role = getMyRole();
+        const pools = getCritPools();
+        const q = typeof normTr === "function"
+          ? normTr(String((document.getElementById("c3CritSearch") || {}).value || "").trim())
+          : String((document.getElementById("c3CritSearch") || {}).value || "").trim().toLowerCase();
+        const items = (pools[role] || []).filter(c => {
+          if (!q) return true;
+          const hay = typeof normTr === "function" ? normTr(c.label) : c.label.toLowerCase();
+          return hay.includes(q);
+        });
+        grid.innerHTML = items.map(c => {
+          const sel = state.myCrit && state.myCrit.id === c.id;
+          return `<button type="button" class="c3-crit-btn ${sel ? "is-selected" : ""}" onclick="FXCountdown3.selectCrit('${escHtml(c.id)}')">
+            <span class="c3-mini-pill" style="background:${escHtml(c.bg)};color:${escHtml(c.fg)};">${escHtml(c.flag || c.abbr)}</span>
+            <span class="c3-crit-btn-txt">${escHtml(c.label)}</span>
+          </button>`;
+        }).join("");
+      }
+
+      function startRound(baseRound, repeatCount) {
+        clearRoundTimers();
+        state.baseRound = baseRound;
+        state.repeatCount = repeatCount;
+        state.roundSeq += 1;
+        state.phase = "pick";
+        state.myCrit = null;
+        state.oppCrit = null;
+        state.myLocked = false;
+        state.oppLocked = false;
+        state.myAttemptsLeft = 2;
+        state.oppAttemptsLeft = 2;
+
+        const spec = getRoundSpec(baseRound, repeatCount, state.hostIsX);
+        const rt = document.getElementById("c3RoundTxt");
+        const rep = document.getElementById("c3RepeatTag");
+        const tb = document.getElementById("c3TopBadge");
+        if (rt) rt.textContent = `TUR ${baseRound} / 3 · ${spec.label}`;
+        if (rep) rep.classList.toggle("is-show", repeatCount === 1);
+        if (tb) tb.textContent = `EL ${state.roundSeq}/6`;
+
+        const myRole = getMyRole();
+        const pt = document.getElementById("c3PickerTitle");
+        const si = document.getElementById("c3CritSearch");
+        const gr = document.getElementById("c3CritGrid");
+        const lw = document.getElementById("c3LockedWait");
+        if (pt) pt.textContent = `Bir ${ROLE_TR[myRole]} Seç (30 sn)`;
+        if (si) { si.value = ""; si.style.display = myRole === "pos" ? "none" : ""; }
+        if (gr) gr.style.display = "grid";
+        if (lw) lw.style.display = "none";
+
+        showActionPanel("c3PickerBox");
+        renderCritCards();
+        renderCritGrid();
+        updateScoreboardHeader("Seçim yapıyor", "Seçiyor...", "Seçim", "#38bdf8");
+
+        startClock(PICK_SEC, () => {
+          if (state.phase !== "pick") return;
+          if (!state.myLocked) {
+            const auto = pickRandomCrit(getMyRole(), null);
+            if (auto) selectCrit(auto.id, true);
+          }
+          if (state.isBot && !state.oppLocked) {
+            const bc = pickRandomCrit(getOppRole(), state.myCrit && state.myCrit.id);
+            if (bc) lockOppCrit(bc);
+          }
+        });
+
+        if (state.isBot) {
+          const delay = 3200 + Math.floor(Math.random() * 6200);
+          botPickTimer = setTimeout(() => {
+            botPickTimer = null;
+            if (state.phase !== "pick" || state.oppLocked) return;
+            const bc = pickRandomCrit(getOppRole(), state.myCrit && state.myCrit.id);
+            if (bc) lockOppCrit(bc);
+          }, delay);
+        }
+      }
+
+      function selectCrit(id, isAuto = false) {
+        if (state.phase !== "pick" || state.myLocked) return;
+        const crit = getCritById(id);
+        if (!crit) return;
+        state.myCrit = crit;
+        state.myLocked = true;
+        if (!isAuto && typeof Sound !== "undefined") Sound.click();
+        const si = document.getElementById("c3CritSearch");
+        const gr = document.getElementById("c3CritGrid");
+        const lw = document.getElementById("c3LockedWait");
+        if (si) si.style.display = "none";
+        if (gr) gr.style.display = "none";
+        if (lw) lw.style.display = "block";
+        renderCritCards();
+        updateScoreboardHeader("Hazır ✓", state.oppLocked ? "Hazır ✓" : "Seçiyor...", "Bekleniyor", "#34d399");
+        if (!state.isBot && window.FXC3Transport) {
+          window.FXC3Transport.send({ type: "c3_pick", critId: crit.id });
+        }
+        tryRevealPair();
+      }
+
+      function lockOppCrit(crit) {
+        if (!crit || state.phase !== "pick") return;
+        state.oppCrit = crit;
+        state.oppLocked = true;
+        renderCritCards();
+        updateScoreboardHeader(state.myLocked ? "Hazır ✓" : "Seçim yapıyor", "Hazır ✓");
+        tryRevealPair();
+      }
+
+      function tryRevealPair() {
+        if (!state.myLocked || !state.oppLocked || state.phase !== "pick") return;
+        if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+        if (botPickTimer) { clearTimeout(botPickTimer); botPickTimer = null; }
+
+        const check = validatePair(state.myCrit, state.oppCrit, state.usedPlayers);
+        if (!check.ok) {
+          state.phase = "invalid";
+          renderCritCards();
+          const ib = document.getElementById("c3InvalidBox");
+          if (ib) ib.textContent = check.reason;
+          showActionPanel("c3InvalidBox");
+          updateScoreboardHeader("Geçersiz", "Tekrar seçim", "Uyarı", "#fb7185");
+          if (typeof Sound !== "undefined") Sound.wrong();
+          phaseTimer = setTimeout(() => {
+            phaseTimer = null;
+            if (!state.active || state.phase !== "invalid") return;
+            state.roundSeq = Math.max(0, state.roundSeq - 1);
+            startRound(state.baseRound, state.repeatCount);
+          }, 2600);
+          return;
+        }
+
+        lastRoundPair = { a: state.myCrit, b: state.oppCrit };
+        state.phase = "reveal";
+        renderCritCards();
+        updateScoreboardHeader("Açılıyor...", "Açılıyor...", "Hazır", "#fbbf24");
+
+        // Slow card flip (~800ms) -> 3-2-1 countdown inside player guess box
+        phaseTimer = setTimeout(() => {
+          phaseTimer = null;
+          if (!state.active || state.phase !== "reveal") return;
+          startCountdownPhase();
+        }, 850);
+      }
+
+      function startCountdownPhase() {
+        state.phase = "countdown";
+        state.countdownVal = 3;
+        const pairEl = document.getElementById("c3CountdownPair");
+        const numEl = document.getElementById("c3CountdownNum");
+        if (pairEl && state.myCrit && state.oppCrit) {
+          pairEl.textContent = `${state.myCrit.label} × ${state.oppCrit.label}`;
+        }
+        const bump = (n) => {
+          if (numEl) {
+            numEl.textContent = String(n);
+            numEl.style.animation = "none";
+            void numEl.offsetWidth;
+            numEl.style.animation = "c3CountPop 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
+          }
+          const clk = document.getElementById("c3ClockTxt");
+          if (clk) clk.textContent = `00:0${n}`;
+          if (typeof Sound !== "undefined") Sound.click();
+        };
+        showActionPanel("c3CountdownBox");
+        updateScoreboardHeader("Hazırlan!", "Hazırlan!", "Geri Sayım", "#fbbf24");
+        bump(3);
+        let step = 3;
+        const runStep = () => {
+          phaseTimer = setTimeout(() => {
+            phaseTimer = null;
+            if (!state.active || state.phase !== "countdown") return;
+            step -= 1;
+            if (step >= 1) {
+              bump(step);
+              runStep();
+            } else {
+              startGuessPhase();
+            }
+          }, 950);
+        };
+        runStep();
+      }
+
+      function renderAttemptDots() {
+        const md = document.getElementById("c3MyDots");
+        const od = document.getElementById("c3OppDots");
+        if (md) {
+          md.innerHTML = [0, 1].map(i => `<span class="c3-dot ${i >= state.myAttemptsLeft ? "is-used" : ""}"></span>`).join("");
+        }
+        if (od) {
+          od.innerHTML = [0, 1].map(i => `<span class="c3-dot ${i >= state.oppAttemptsLeft ? "is-used" : ""}"></span>`).join("");
+        }
+      }
+
+      function showWrongBanner(txt) {
+        const b = document.getElementById("c3WrongBanner");
+        if (!b) return;
+        b.textContent = txt;
+        b.classList.add("is-show");
+        if (wrongBannerTimer) clearTimeout(wrongBannerTimer);
+        wrongBannerTimer = setTimeout(() => { b.classList.remove("is-show"); }, 2200);
+      }
+
+      function renderGuessList() {
+        const list = document.getElementById("c3GuessList");
+        if (!list) return;
+        const inp = document.getElementById("c3GuessInput");
+        const q = typeof normTr === "function"
+          ? normTr(String(inp ? inp.value : "").trim())
+          : String(inp ? inp.value : "").trim().toLowerCase();
+        const arr = typeof REAL_PLAYERS !== "undefined" ? REAL_PLAYERS : [];
+        let items = q ? arr.filter(p => p.norm.includes(q)) : arr.slice(0, 12);
+        items = items.slice(0, 18);
+        if (!items.length) {
+          list.innerHTML = `<div class="search-empty" style="padding:12px;">Eşleşen futbolcu yok.</div>`;
+          return;
+        }
+        list.innerHTML = items.map(p => {
+          const used = state.usedPlayers.has(p.idx);
+          return `<button type="button" class="c3-guess-item ${used ? "is-used" : ""}" ${used ? "disabled" : ""} onclick="FXCountdown3.submitGuess(${p.idx})">
+            <span>${escHtml(p.flag)} ${escHtml(p.name)}</span>
+            <span class="c3-guess-meta">${escHtml(p.pos)} · ${escHtml(p.year || "—")}</span>
+          </button>`;
+        }).join("");
+      }
+
+      function startGuessPhase() {
+        state.phase = "guess";
+        state.myAttemptsLeft = 2;
+        state.oppAttemptsLeft = 2;
+        const inp = document.getElementById("c3GuessInput");
+        const wb = document.getElementById("c3WrongBanner");
+        if (inp) { inp.value = ""; inp.disabled = false; }
+        if (wb) wb.classList.remove("is-show");
+        showActionPanel("c3GuessBox");
+        renderAttemptDots();
+        renderGuessList();
+        updateScoreboardHeader("Tahmin et!", "Tahmin ediyor", "Süre", "#38bdf8");
+        setTimeout(() => { try { inp && inp.focus(); } catch (e) {} }, 120);
+
+        startClock(GUESS_SEC, () => {
+          if (state.phase !== "guess") return;
+          endRound("none", null, "Süre doldu! İki taraf da bilemedi.");
+        });
+
+        if (state.isBot) {
+          scheduleBotGuess();
+        }
+      }
+
+      function scheduleBotGuess() {
+        if (!state.isBot || state.phase !== "guess" || state.oppAttemptsLeft <= 0) return;
+        const curElo = typeof myElo === "number" ? myElo : 0;
+        const lg = typeof getDiffKeyForElo === "function" ? getDiffKeyForElo(curElo) : "easy";
+        const baseDelay = lg === "expert" ? 6500 : lg === "hard" ? 8500 : lg === "medium" ? 11500 : 14500;
+        const delay = baseDelay + Math.floor(Math.random() * 6500);
+        botGuessTimer = setTimeout(() => {
+          botGuessTimer = null;
+          if (state.phase !== "guess" || state.oppAttemptsLeft <= 0) return;
+          const valid = getMatchingPlayersForPair(state.myCrit, state.oppCrit, state.usedPlayers)
+            .sort((a, b) => (b.valM || 0) - (a.valM || 0));
+          const solveChance = lg === "expert" ? 0.78 : lg === "hard" ? 0.65 : lg === "medium" ? 0.52 : 0.40;
+          if (valid.length && Math.random() < solveChance) {
+            const top = valid.slice(0, Math.min(6, valid.length));
+            const chosen = top[Math.floor(Math.random() * top.length)];
+            handleOppCorrect(chosen.idx);
+          } else {
+            handleOppWrong();
+            if (state.phase === "guess" && state.oppAttemptsLeft > 0) {
+              scheduleBotGuess();
+            }
+          }
+        }, delay);
+      }
+
+      function submitGuess(pIdx) {
+        if (state.phase !== "guess" || state.myAttemptsLeft <= 0) return;
+        const p = (typeof REAL_PLAYERS !== "undefined") ? REAL_PLAYERS[pIdx] : null;
+        if (!p) return;
+        if (state.usedPlayers.has(p.idx)) {
+          if (typeof showToast === "function") showToast("Bu futbolcu bu maçta zaten kullanıldı");
+          return;
+        }
+        const ok = playerMatchesC3Crit(p, state.myCrit) && playerMatchesC3Crit(p, state.oppCrit);
+        if (ok) {
+          if (!state.isBot && window.FXC3Transport) {
+            window.FXC3Transport.send({ type: "c3_guess_ok", pIdx: p.idx });
+          }
+          if (typeof Sound !== "undefined") Sound.correct();
+          endRound("me", p, `🎉 Doğru! ${p.name} ile puanı kaptın!`);
+        } else {
+          state.myAttemptsLeft = Math.max(0, state.myAttemptsLeft - 1);
+          if (!state.isBot && window.FXC3Transport) {
+            window.FXC3Transport.send({ type: "c3_guess_wrong", left: state.myAttemptsLeft });
+          }
+          if (typeof Sound !== "undefined") Sound.wrong();
+          renderAttemptDots();
+          if (state.myAttemptsLeft <= 0) {
+            const inp = document.getElementById("c3GuessInput");
+            if (inp) inp.disabled = true;
+            showWrongBanner(`✕ Yanlış! (${p.name}) — Hakkın bitti.`);
+            updateScoreboardHeader("Hak bitti", state.oppAttemptsLeft > 0 ? "Tahmin ediyor" : "Hak bitti");
+          } else {
+            showWrongBanner(`✕ Yanlış! ${p.name} iki kriteri de sağlamıyor (${state.myAttemptsLeft} hak kaldı).`);
+          }
+          if (state.myAttemptsLeft <= 0 && state.oppAttemptsLeft <= 0) {
+            endRound("none", null, "İki taraf da 2 hakkını kullanıp bilemedi.");
+          }
+        }
+      }
+
+      function handleOppCorrect(pIdx) {
+        if (state.phase !== "guess") return;
+        const p = (typeof REAL_PLAYERS !== "undefined") ? REAL_PLAYERS[pIdx] : null;
+        if (typeof Sound !== "undefined") Sound.wrong();
+        endRound("opp", p, `${state.oppName} daha hızlı bildi: ${p ? p.name : "—"}`);
+      }
+
+      function handleOppWrong() {
+        if (state.phase !== "guess") return;
+        state.oppAttemptsLeft = Math.max(0, state.oppAttemptsLeft - 1);
+        renderAttemptDots();
+        if (state.oppAttemptsLeft <= 0) {
+          updateScoreboardHeader(state.myAttemptsLeft > 0 ? "Tahmin et!" : "Hak bitti", "Hak bitti");
+        }
+        if (state.myAttemptsLeft <= 0 && state.oppAttemptsLeft <= 0) {
+          endRound("none", null, "İki taraf da 2 hakkını kullanıp bilemedi.");
+        }
+      }
+
+      function endRound(winner, playerObj, subText) {
+        clearRoundTimers();
+        state.phase = "round_end";
+        if (playerObj && Number.isFinite(playerObj.idx)) {
+          state.usedPlayers.add(playerObj.idx);
+        }
+        if (winner === "me") state.myScore += 1;
+        else if (winner === "opp") state.oppScore += 1;
+
+        const spec = getRoundSpec(state.baseRound, state.repeatCount, state.hostIsX);
+        state.roundHistory.push({
+          seq: state.roundSeq,
+          baseRound: state.baseRound,
+          repeat: state.repeatCount === 1,
+          label: `${state.myCrit ? state.myCrit.label : "?"} × ${state.oppCrit ? state.oppCrit.label : "?"}`,
+          winner,
+          player: playerObj ? playerObj.name : "—"
+        });
+
+        const titleEl = document.getElementById("c3RoundResTitle");
+        const subEl = document.getElementById("c3RoundResSub");
+        const hintEl = document.getElementById("c3NextRoundHint");
+        if (titleEl) {
+          titleEl.textContent = winner === "me" ? "🏆 Bu Eli Kazandın!" : winner === "opp" ? `${state.oppName} Eli Aldı` : "Kimse Bilemedi";
+          titleEl.style.color = winner === "me" ? "#34d399" : winner === "opp" ? "#fb7185" : "#fde68a";
+        }
+        if (subEl) subEl.textContent = subText || "";
+        showActionPanel("c3RoundResultBox");
+        updateScoreboardHeader(
+          winner === "me" ? "+1 Puan" : "Bekliyor",
+          winner === "opp" ? "+1 Puan" : "Bekliyor",
+          "El Bitti",
+          winner === "me" ? "#34d399" : winner === "opp" ? "#fb7185" : "#fbbf24"
+        );
+
+        // Determine next step: BO3 first to 2 wins, or max 1 repeat per baseRound (total max 6 rounds)
+        let matchOverOutcome = null;
+        let nextBase = state.baseRound;
+        let nextRep = 0;
+
+        if (state.myScore >= 2) matchOverOutcome = "win";
+        else if (state.oppScore >= 2) matchOverOutcome = "loss";
+        else if (winner === "none" && state.repeatCount === 0) {
+          nextBase = state.baseRound;
+          nextRep = 1;
+        } else if (state.baseRound >= 3) {
+          matchOverOutcome = state.myScore > state.oppScore ? "win" : (state.myScore < state.oppScore ? "loss" : "draw");
+        } else {
+          nextBase = state.baseRound + 1;
+          nextRep = 0;
+        }
+
+        if (hintEl) {
+          hintEl.textContent = matchOverOutcome
+            ? "Maç sonucu hazırlanıyor..."
+            : (nextRep === 1 ? "Roller değişiyor! Tekrar eli 3 sn içinde başlıyor..." : `Tur ${nextBase} / 3 birazdan başlıyor...`);
+        }
+
+        phaseTimer = setTimeout(() => {
+          phaseTimer = null;
+          if (!state.active) return;
+          if (matchOverOutcome) {
+            finishMatch(matchOverOutcome, matchOverOutcome === "win" ? "Kazandın!" : matchOverOutcome === "loss" ? "Kaybettin" : "Berabere!");
+          } else {
+            startRound(nextBase, nextRep);
+          }
+        }, 3200);
+      }
+
+      function finishMatch(outcome, reason) {
+        if (state.phase === "match_end") return;
+        clearRoundTimers();
+        if (hbInterval) { clearInterval(hbInterval); hbInterval = null; }
+        if (oppDiscTimer) { clearTimeout(oppDiscTimer); oppDiscTimer = null; }
+        oppDisc = false;
+        state.phase = "match_end";
+
+        let delta = outcome === "win" ? 25 : (outcome === "loss" ? -15 : 5);
+        let dailyEloBonus = 0;
+        if (outcome === "win" && window.FXDaily && typeof window.FXDaily.hasActiveBoost === "function" && window.FXDaily.hasActiveBoost("elo_10")) {
+          dailyEloBonus = 10;
+          delta += dailyEloBonus;
+        }
+
+        const oldElo = typeof myElo === "number" ? myElo : 0;
+        myElo = Math.max(0, oldElo + delta);
+        try { localStorage.setItem("fxox_elo", String(myElo)); } catch (e) {}
+
+        stats.played = (Number(stats.played) || 0) + 1;
+        if (outcome === "win") {
+          stats.wins = (Number(stats.wins) || 0) + 1;
+          stats.streak = (Number(stats.streak) || 0) + 1;
+          if (stats.streak > (Number(stats.bestStreak) || 0)) stats.bestStreak = stats.streak;
+          if (typeof Sound !== "undefined") Sound.win();
+        } else if (outcome === "loss") {
+          stats.losses = (Number(stats.losses) || 0) + 1;
+          stats.streak = 0;
+          if (typeof Sound !== "undefined") Sound.wrong();
+        } else {
+          stats.draws = (Number(stats.draws) || 0) + 1;
+          stats.streak = 0;
+          if (typeof Sound !== "undefined") Sound.click();
+        }
+        saveStats();
+
+        // Record in shared history (no XOX snapshot so replay button won't open XOX board)
+        if (typeof fxMatchHistory !== "undefined" && Array.isArray(fxMatchHistory)) {
+          const codeOutcome = outcome === "win" ? "W" : (outcome === "loss" ? "L" : "D");
+          fxMatchHistory.unshift({
+            id: "c3_" + Date.now(),
+            mode: "countdown3",
+            outcome: codeOutcome,
+            eloDelta: delta,
+            opp: { name: `${state.oppName} (3'ten Geriye)`, avatar: "⏱️" },
+            time: "Az önce"
+          });
+          if (fxMatchHistory.length > 20) fxMatchHistory = fxMatchHistory.slice(0, 20);
+          try { localStorage.setItem("fxox_match_history_v1", JSON.stringify(fxMatchHistory)); } catch (e) {}
+        }
+
+        let lvGain = 1;
+        if (outcome === "win" && window.FXDaily && typeof window.FXDaily.hasActiveBoost === "function" && window.FXDaily.hasActiveBoost("level_1")) {
+          lvGain += 1;
+        }
+        if (typeof levelMatches === "number" && typeof playerLevel === "number" && typeof getMatchesRequiredForLevel === "function") {
+          levelMatches += lvGain;
+          while (levelMatches >= getMatchesRequiredForLevel(playerLevel)) {
+            levelMatches -= getMatchesRequiredForLevel(playerLevel);
+            playerLevel += 1;
+          }
+          try {
+            localStorage.setItem("fxox_level", String(playerLevel));
+            localStorage.setItem("fxox_level_matches", String(levelMatches));
+          } catch (e) {}
+        }
+
+        if (typeof syncEloUI === "function") syncEloUI();
+        if (window.FXAccount) window.FXAccount.syncNow(false);
+        if (window.FXSocial) window.FXSocial.publishPublicProfile("online");
+
+        const color = outcome === "win" ? "#34d399" : outcome === "loss" ? "#fb7185" : "#fbbf24";
+        const clk = document.getElementById("c3ClockTxt");
+        const ring = document.getElementById("c3ClockRing");
+        const sub = document.getElementById("c3ClockSub");
+        if (clk) clk.textContent = outcome === "win" ? "🏆" : outcome === "loss" ? "✕" : "—";
+        if (sub) sub.textContent = outcome === "win" ? "Sen\nKazandın!" : outcome === "loss" ? "Rakip\nKazandı!" : "Berabere!";
+        if (ring) { ring.style.stroke = color; ring.setAttribute("stroke-dashoffset", "0"); }
+        updateScoreboardHeader(outcome === "win" ? "Kazandın" : outcome === "loss" ? "Kaybettin" : "Berabere", outcome === "loss" ? "Kazandı" : outcome === "win" ? "Kaybetti" : "Berabere");
+
+        const tEl = document.getElementById("c3MatchResTitle");
+        const sEl = document.getElementById("c3MatchResScore");
+        const eEl = document.getElementById("c3MatchResElo");
+        const hEl = document.getElementById("c3MatchResHist");
+        const rBtn = document.getElementById("c3RematchBtn");
+        if (tEl) { tEl.textContent = reason || (outcome === "win" ? "Kazandın!" : outcome === "loss" ? "Kaybettin" : "Berabere!"); tEl.style.color = color; }
+        if (sEl) sEl.textContent = `${state.myScore} - ${state.oppScore}`;
+        if (eEl) eEl.textContent = `${delta > 0 ? "+" : ""}${delta} ELO${dailyEloBonus ? " (⚡+10)" : ""} · ${oldElo} → ${myElo} ELO`;
+        if (hEl) {
+          hEl.innerHTML = state.roundHistory.map(r => {
+            const ic = r.winner === "me" ? "🟢" : (r.winner === "opp" ? "🔴" : "⚪");
+            return `<div class="c3-hist-row"><span>${ic} El ${r.seq}${r.repeat ? " (↻)" : ""} · ${escHtml(r.label)}</span><span>${escHtml(r.player)}</span></div>`;
+          }).join("");
+        }
+        if (rBtn) { rBtn.textContent = "Rövanş"; rBtn.disabled = false; }
+        showActionPanel("c3MatchResultBox");
+        syncLobbyUI();
+      }
+
+      function forfeitByLeave() {
+        if (!state.active || state.phase === "match_end") return;
+        if (!state.isBot && window.FXC3Transport) {
+          window.FXC3Transport.send({ type: "disconnect_forfeit", loser: "me" });
+        }
+        finishMatch("loss", "Ayrıldın (-15 ELO)");
+        state.active = false;
+        clearAllTimers();
+        if (window.FXC3Transport) window.FXC3Transport.cleanup();
+      }
+
+      function openSolutions() {
+        const pair = lastRoundPair || (state.myCrit && state.oppCrit ? { a: state.myCrit, b: state.oppCrit } : null);
+        if (!pair) return;
+        const valid = getMatchingPlayersForPair(pair.a, pair.b, new Set());
+        const t = document.getElementById("fxSolutionsTitle");
+        const s = document.getElementById("fxSolutionsSub");
+        const list = document.getElementById("fxSolutionsList");
+        if (t) t.textContent = `${pair.a.label} × ${pair.b.label}`;
+        if (s) s.textContent = `${valid.length} geçerli futbolcu bulundu`;
+        if (list) {
+          list.innerHTML = valid.slice(0, 60).map(p => `
+            <div class="fx-sol-row">
+              <div style="min-width:0;">
+                <div class="fx-sol-name">${escHtml(p.flag)} ${escHtml(p.name)}</div>
+                <div class="fx-sol-meta">${escHtml((typeof POS_TR_MAP !== "undefined" && POS_TR_MAP[p.pos]) || p.pos)} · ${escHtml(p.year || "—")} · ${escHtml(p.nat)}</div>
+              </div>
+              <div class="fx-sol-val">${escHtml(p.valTxt || "—")}</div>
+            </div>
+          `).join("") + (valid.length > 60 ? `<div style="text-align:center;font-size:11px;color:#94a3b8;padding:6px;">ve ${valid.length - 60} futbolcu daha…</div>` : "");
+        }
+        const bd = document.getElementById("fxSolutionsBackdrop");
+        if (bd) bd.classList.add("is-open");
+      }
+
+      function onRematchClick() {
+        if (state.rematchMy) return;
+        state.rematchMy = true;
+        const rBtn = document.getElementById("c3RematchBtn");
+        if (rBtn) { rBtn.textContent = "Rakip bekleniyor..."; rBtn.disabled = true; }
+        if (state.isBot) {
+          botRematchTimer = setTimeout(() => {
+            botRematchTimer = null;
+            if (Math.random() < 0.7) {
+              beginMatch();
+            } else {
+              if (rBtn) rBtn.textContent = "Ayrıldı";
+              if (typeof showToast === "function") showToast(`${state.oppName} odadan ayrıldı`);
+            }
+          }, 1500 + Math.floor(Math.random() * 1400));
+          return;
+        }
+        if (window.FXC3Transport) window.FXC3Transport.send({ type: "c3_rematch" });
+        if (state.rematchOpp) beginMatch();
+      }
+
+      function onPlayAgainClick() {
+        clearAllTimers();
+        state.active = false;
+        state.phase = "idle";
+        if (window.FXC3Transport) window.FXC3Transport.cleanup();
+        showLobbyView();
+        switchTab("quick", false, false);
+        onQuickBtnClick();
+      }
+
+      function exitToLobby() {
+        clearAllTimers();
+        state.active = false;
+        state.phase = "idle";
+        if (window.FXC3Transport) window.FXC3Transport.cleanup();
+        go("lobby");
+      }
+
+      function onBackClick() {
+        if (typeof Sound !== "undefined") Sound.click();
+        if (isActiveOnlineMatch()) {
+          if (typeof openLeaveMatchConfirm === "function") openLeaveMatchConfirm("lobby");
+          return;
+        }
+        exitToLobby();
+      }
+
+      function handleRemoteMsg(msg) {
+        if (!msg || typeof msg !== "object") return false;
+        const isC3Mode = state.active || (typeof OnlineP2P !== "undefined" && OnlineP2P.state && OnlineP2P.state.gameMode === "countdown3");
+        if (!isC3Mode && !String(msg.type || "").startsWith("c3_")) return false;
+        oppLastSeen = Date.now();
+        if (oppDisc) {
+          oppDisc = false;
+          if (oppDiscTimer) { clearTimeout(oppDiscTimer); oppDiscTimer = null; }
+          if (typeof showToast === "function") showToast("Rakip geri döndü");
+        }
+        if (msg.type === "hb") return true;
+        if (msg.type === "disconnect_forfeit" || (msg.type === "player_disconnected" && msg.leftMatch)) {
+          if (state.active && state.phase !== "match_end") finishMatch("win", "Rakip ayrıldı");
+          return true;
+        }
+        if (msg.type === "c3_start") {
+          state.hostIsX = msg.hostIsX !== false;
+          beginMatch();
+          return true;
+        }
+        if (msg.type === "c3_pick") {
+          const c = getCritById(msg.critId);
+          if (c) lockOppCrit(c);
+          return true;
+        }
+        if (msg.type === "c3_guess_ok") {
+          handleOppCorrect(msg.pIdx);
+          return true;
+        }
+        if (msg.type === "c3_guess_wrong") {
+          handleOppWrong();
+          return true;
+        }
+        if (msg.type === "c3_rematch") {
+          state.rematchOpp = true;
+          if (state.rematchMy) beginMatch();
+          else if (typeof showToast === "function") showToast(`${state.oppName} rövanş istiyor!`);
+          return true;
+        }
+        return false;
+      }
+
+      function onOpen() {
+        bindTabKeyboard();
+        if (!state.active) {
+          showLobbyView();
+          switchTab(activeTab, false, false);
+        }
+      }
+
+      function onLeaveScreen() {
+        stopSearchUI();
+        if (state.phase === "match_end" || !state.active) {
+          clearAllTimers();
+          state.active = false;
+          state.phase = "idle";
+        }
+      }
+
+      window.addEventListener("load", () => {
+        syncLobbyUI();
+      });
+
+      return {
+        onOpen,
+        onLeaveScreen,
+        onBackClick,
+        switchTab,
+        syncLobbyUI,
+        reloadFromStorage,
+        onQuickBtnClick,
+        startOrganicBackfillQueue,
+        createRoom,
+        joinRoom,
+        copyRoomCode,
+        startHostRoomMatch,
+        onRoomCreated,
+        onRoomError,
+        onRoomMatched,
+        selectCrit,
+        renderCritGrid,
+        renderGuessList,
+        submitGuess,
+        openSolutions,
+        onRematchClick,
+        onPlayAgainClick,
+        exitToLobby,
+        forfeitByLeave,
+        isActiveOnlineMatch,
+        handleRemoteMsg,
+        // Pure helpers for automated verification
+        getRoundSpec,
+        getCritPools,
+        getMatchingPlayersForPair,
+        validatePair,
+        _debugState: () => state
+      };
+    })();
+    window.FXCountdown3 = FXCountdown3;
+
     /* FX_HINT_SYNC_V9 */
     // ===== #4 HINT LIMITS & PER-CELL HINT MEMORY (Synced with backup rules, ZERO backup visuals) =====
     function getHintsForMode(diffKey) {
@@ -11535,7 +13665,7 @@ try {
       const PREFIX = "fxox-room-";
       const state = {
         peer: null, conn: null, role: null, roomCode: "",
-        connected: false, oppName: "Rakip", oppAvatar: "👤", oppAvatarId: null, oppCardSkinId: "stadium", oppElo: 0, oppLevel: 1,
+        connected: false, gameMode: "xox", oppName: "Rakip", oppAvatar: "👤", oppAvatarId: null, oppCardSkinId: "stadium", oppElo: 0, oppLevel: 1,
         myMark: "X", currentStarter: "X",
         isQuickMatch: false, quickDiff: null, isBackfillBot: false, botDiff: null, matchTurnLimit: 30,
         hbInterval: null, oppLastSeen: 0, meTimer: null, oppTimer: null, oppDisc: false, meDisc: false,
@@ -11609,7 +13739,7 @@ try {
         clearDisconnectTimers();
         if (typeof clearBackfillBotTimers === "function") clearBackfillBotTimers(true);
         const pc = state.conn, pp = state.peer;
-        state.conn = null; state.peer = null; state.connected = false;
+        state.conn = null; state.peer = null; state.connected = false; state.gameMode = "xox";
         state.isQuickMatch = false; state.quickDiff = null; state.isBackfillBot = false; state.botDiff = null; state.matchTurnLimit = 30;
         state.oppName = "Rakip"; state.oppAvatarId = null; state.oppElo = 0; state.oppLevel = 1;
         try { if (pc) pc.close(); } catch (e) {}
@@ -11625,6 +13755,7 @@ try {
       function handleData(msg) {
         if (!msg || typeof msg !== "object") return;
         state.oppLastSeen = Date.now();
+        if (window.FXCountdown3 && window.FXCountdown3.handleRemoteMsg(msg)) return;
         if (msg.type === "hb") { markOppReconnected(); return; }
         if (msg.type === "player_disconnected") {
           if (msg.leftMatch) { forfeitDueToDisconnect("opp"); return; }
@@ -13590,6 +15721,7 @@ try {
     let fxLocalDiscTimer = null;
 
     function isActiveMatchForDisconnect() {
+      if (window.FXCountdown3 && window.FXCountdown3.isActiveOnlineMatch()) return true;
       const scr = document.getElementById("scrMatch");
       if (!scr || !scr.classList.contains("is-active")) return false;
       if (typeof matchState === "undefined" || matchState.over) return false;
@@ -13650,6 +15782,10 @@ try {
 
     function handleLeavingActiveMatch() {
       if (!isActiveMatchForDisconnect()) return;
+      if (window.FXCountdown3 && window.FXCountdown3.isActiveOnlineMatch()) {
+        window.FXCountdown3.forfeitByLeave();
+        return;
+      }
       clearLocalDisconnectTimer();
       stopTurnTimer();
       clearBotMoveTimer();
@@ -14845,6 +16981,13 @@ try {
           if (!msg || !msg.type) return;
 
           if (msg.type === "room_created") {
+            if (typeof OnlineP2P !== "undefined" && OnlineP2P.state && OnlineP2P.state.gameMode === "countdown3") {
+              OnlineP2P.state.role = "host";
+              OnlineP2P.state.roomCode = msg.code;
+              OnlineP2P.state.connected = false;
+              if (window.FXCountdown3) window.FXCountdown3.onRoomCreated(msg.code);
+              return;
+            }
             OnlineP2P.state.role = "host";
             OnlineP2P.state.roomCode = msg.code;
             OnlineP2P.state.connected = false;
@@ -14859,12 +17002,34 @@ try {
             if (typeof updateOnlineRoomUI === "function") updateOnlineRoomUI();
             if (window.FXSocial) window.FXSocial.onOnlineRoomCreated(msg.code);
           } else if (msg.type === "room_error") {
+            if (typeof OnlineP2P !== "undefined" && OnlineP2P.state && OnlineP2P.state.gameMode === "countdown3") {
+              if (window.FXCountdown3) window.FXCountdown3.onRoomError(msg.message);
+              return;
+            }
             const note = document.getElementById("onlineStatusNote");
             if (note) note.textContent = msg.message || "Oda hatası";
             if (typeof showToast === "function") showToast(msg.message || "Oda bulunamadı");
           } else if (msg.type === "queue_status") {
             // Local wall-clock timer drives #quickSearchTimer smoothly without server jitter
           } else if (msg.type === "room_matched") {
+            if ((typeof OnlineP2P !== "undefined" && OnlineP2P.state && OnlineP2P.state.gameMode === "countdown3") || msg.pool === "countdown3") {
+              wsQueueActive = false;
+              wsQuickConnecting = false;
+              const opp = msg.opponent || {};
+              OnlineP2P.state.gameMode = "countdown3";
+              OnlineP2P.state.connected = true;
+              OnlineP2P.state.role = msg.role;
+              OnlineP2P.state.roomCode = msg.code;
+              OnlineP2P.state.isQuickMatch = !!msg.isQuickMatch;
+              OnlineP2P.state.isBackfillBot = !!msg.isBackfillBot;
+              OnlineP2P.state.oppName = opp.name || "Rakip";
+              OnlineP2P.state.oppElo = Number(opp.elo ?? 0);
+              OnlineP2P.state.oppLevel = Number(opp.level || 1);
+              OnlineP2P.state.oppAvatarId = opp.avatarId || "kit_gs";
+              OnlineP2P.state.oppCardSkinId = opp.cardSkinId || "stadium";
+              if (window.FXCountdown3) window.FXCountdown3.onRoomMatched(msg);
+              return;
+            }
             wsQueueActive = false;
             wsQuickConnecting = false;
             if (typeof stopQuickDrawerTimer === "function") stopQuickDrawerTimer(false);
@@ -15089,6 +17254,102 @@ try {
       window.onQuickPrimaryAction = function() {
         if (typeof Sound !== "undefined") Sound.click();
         if (OnlineP2P && typeof OnlineP2P.startQuickMatch === "function") OnlineP2P.startQuickMatch();
+      };
+
+      /* FX_COUNTDOWN3_V89 WebSocket Transport Bridge */
+      let c3SupportsServerQueue = null;
+      async function detectC3ServerQueue() {
+        if (c3SupportsServerQueue !== null) return c3SupportsServerQueue;
+        const hUrl = toHealthUrl(getWsUrl());
+        if (!hUrl) { c3SupportsServerQueue = false; return false; }
+        try {
+          const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+          const tId = ctrl ? setTimeout(() => ctrl.abort(), 2000) : null;
+          const resp = await fetch(hUrl, ctrl ? { signal: ctrl.signal } : {});
+          if (tId) clearTimeout(tId);
+          const data = await resp.json();
+          const ver = String((data && data.version) || "1.0.0").split(".").map(Number);
+          c3SupportsServerQueue = (ver[0] > 1) || (ver[0] === 1 && ver[1] >= 4);
+        } catch (e) {
+          c3SupportsServerQueue = false;
+        }
+        return c3SupportsServerQueue;
+      }
+
+      window.FXC3Transport = {
+        createRoom() {
+          if (typeof OnlineP2P !== "undefined" && OnlineP2P.state) OnlineP2P.state.gameMode = "countdown3";
+          ensureWs(() => {
+            ws.send(JSON.stringify({
+              type: "create_room",
+              profile: getMyProfilePayload(),
+              diff: "easy",
+              pool: "countdown3",
+              turnLimit: 30
+            }));
+          }, () => {
+            if (window.FXCountdown3) window.FXCountdown3.onRoomError("Sunucuya bağlanılamadı.");
+          });
+        },
+        joinRoom(code) {
+          if (typeof OnlineP2P !== "undefined" && OnlineP2P.state) OnlineP2P.state.gameMode = "countdown3";
+          ensureWs(() => {
+            ws.send(JSON.stringify({
+              type: "join_room",
+              code,
+              profile: getMyProfilePayload()
+            }));
+          }, () => {
+            if (window.FXCountdown3) window.FXCountdown3.onRoomError("Sunucuya bağlanılamadı.");
+          });
+        },
+        async startQuickMatch() {
+          const serverReady = await detectC3ServerQueue();
+          if (serverReady && getWsUrl()) {
+            if (typeof OnlineP2P !== "undefined" && OnlineP2P.state) OnlineP2P.state.gameMode = "countdown3";
+            wsQuickConnecting = true;
+            ensureWs(() => {
+              if (!wsQuickConnecting) return;
+              wsQuickConnecting = false;
+              wsQueueActive = true;
+              ws.send(JSON.stringify({
+                type: "quick_match_join",
+                mode: "countdown3",
+                pool: "countdown3",
+                profile: getMyProfilePayload(),
+                seenBots: typeof getSeenBackfillBots === "function" ? getSeenBackfillBots() : [],
+                diff: (typeof getDiffKeyForElo === "function" && typeof myElo !== "undefined") ? getDiffKeyForElo(myElo) : "easy",
+                turnLimit: 30
+              }));
+            }, () => {
+              wsQuickConnecting = false;
+              if (window.FXCountdown3) window.FXCountdown3.startOrganicBackfillQueue();
+            });
+          } else {
+            // Do NOT pollute XOX v1.3.0 queue; use organic-timing backfill bot matching
+            if (window.FXCountdown3) window.FXCountdown3.startOrganicBackfillQueue();
+          }
+        },
+        cancelQuickMatch() {
+          const wasActive = wsQueueActive || wsQuickConnecting;
+          wsQuickConnecting = false;
+          wsQueueActive = false;
+          if (wasActive && ws && ws.readyState === 1) {
+            try { ws.send(JSON.stringify({ type: "quick_match_cancel" })); } catch (e) {}
+          }
+        },
+        send(payload) {
+          if (typeof OnlineP2P !== "undefined" && typeof OnlineP2P.send === "function") {
+            OnlineP2P.send(payload);
+          }
+        },
+        cleanup() {
+          closeWsSocket(true);
+          if (typeof OnlineP2P !== "undefined" && OnlineP2P.state) {
+            OnlineP2P.state.connected = false;
+            OnlineP2P.state.gameMode = "xox";
+          }
+        }
       };
 
       const wsM = document.getElementById("wsServerModal");
