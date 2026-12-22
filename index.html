@@ -6042,23 +6042,24 @@
       margin-top: -1px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
-    /* FX_SHIELD_ROOF_PLATE_V127 — Opaque stadium-roof top plate framed by card gradient */
+    /* FX_SHIELD_ROOF_PLATE_V128 — Exact corner-anchored trapezoid with 2 smooth rounded bottom corners */
     .fx-shield-meta-row {
       position: absolute;
       top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 18px);
+      left: 11.5px;
+      right: 11.5px;
+      width: auto;
+      transform: none;
       height: 26px;
       z-index: 4;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 0 14px 2px;
+      padding: 0 12px 2px;
       margin: 0 !important;
       background: var(--card-frame-grad);
-      clip-path: polygon(0 0, 100% 0, 91% 58%, 81% 92%, 72% 100%, 28% 100%, 19% 92%, 9% 58%);
+      clip-path: polygon(0% 0%, 100% 0%, 87.4% 70%, 85.5% 79.17%, 83.4% 86.67%, 81.1% 92.5%, 78.6% 96.67%, 75.9% 99.17%, 73% 100%, 27% 100%, 24.1% 99.17%, 21.4% 96.67%, 18.9% 92.5%, 16.6% 86.67%, 14.5% 79.17%, 12.6% 70%);
       border: none;
       border-radius: 0;
       box-shadow: none;
@@ -6067,10 +6068,10 @@
     .fx-shield-meta-row::before {
       content: "";
       position: absolute;
-      inset: 0 1.5px 1.5px 1.5px;
+      inset: 0 1.9px 1.5px 1.9px;
       z-index: 0;
       background: linear-gradient(180deg, #0b101d 0%, #070a12 100%);
-      clip-path: polygon(0 0, 100% 0, 91% 58%, 81% 92%, 72% 100%, 28% 100%, 19% 92%, 9% 58%);
+      clip-path: polygon(0% 0%, 100% 0%, 87.4% 70%, 85.5% 79.17%, 83.4% 86.67%, 81.1% 92.5%, 78.6% 96.67%, 75.9% 99.17%, 73% 100%, 27% 100%, 24.1% 99.17%, 21.4% 96.67%, 18.9% 92.5%, 16.6% 86.67%, 14.5% 79.17%, 12.6% 70%);
     }
     .fx-shield-sep {
       position: relative;
@@ -7050,10 +7051,9 @@
       gap: 1px;
     }
     #lobbyMyShield .fx-shield-meta-row {
-      width: calc(100% - 16px);
       height: 20px;
       gap: 4.5px;
-      padding: 0 10px 2px;
+      padding: 0 8px 2px;
     }
     #lobbyMyShield .fx-shield-sep {
       width: 2.5px;
@@ -7184,10 +7184,9 @@
         gap: 1px;
       }
       #lobbyMyShield .fx-shield-meta-row {
-        width: calc(100% - 16px);
         height: clamp(18px, 2.2cqb, 21px);
         gap: 4.5px;
-        padding: 0 10px 2px;
+        padding: 0 8px 2px;
       }
       #lobbyMyShield .fx-shield-sep {
         width: 2.5px;
@@ -7629,10 +7628,9 @@
       gap: 1px;
     }
     #shopPreviewShield .fx-shield-meta-row {
-      width: calc(100% - 16px);
       height: 20px;
       gap: 4.5px;
-      padding: 0 10px 2px;
+      padding: 0 8px 2px;
     }
     #shopPreviewShield .fx-shield-sep {
       width: 2.5px;
