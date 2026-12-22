@@ -5885,7 +5885,7 @@
     }
     /* FX_JERSEY_SPOTLIGHT_V52 — Compact 28px jersey tucked lower with soft overhead stage spotlight & grounded shadow */
     .fx-shield-foot {
-      position: static;
+      position: relative;
       z-index: 2;
       padding: 20px 8px 6px;
       background: linear-gradient(to top, rgba(6, 9, 15, 0.96) 52%, rgba(6, 9, 15, 0.72) 80%, transparent 100%);
@@ -5895,22 +5895,29 @@
       text-align: center;
       gap: 2px;
     }
-    /* FX_SHIELD_V_CORNERS_V123 — Player name above spotlighted jersey, Sv/ELO tilted along bottom V-edges */
-    .fx-shield-name {
+    /* FX_SHIELD_META_TOP_V53 — Level/ELO bar above username, spotlighted jersey below */
+    .fx-shield-meta-row {
       order: 1;
+      position: relative;
+      z-index: 2;
+      margin-top: 0 !important;
+      margin-bottom: 3px;
+    }
+    .fx-shield-name {
+      order: 2;
       position: relative;
       z-index: 2;
     }
     .fx-shield-avrow {
-      order: 2;
+      order: 3;
       position: relative;
       z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      margin-top: 6px;
-      margin-bottom: 1px;
+      margin-top: 9px;
+      margin-bottom: 0;
     }
     .fx-shield-avrow::before {
       content: "";
@@ -6042,68 +6049,46 @@
       margin-top: -1px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
-    /* FX_SHIELD_ROOF_PLATE_V128 — Exact corner-anchored trapezoid with 2 smooth rounded bottom corners */
+    /* FX_SHIELD_META_BAR_V29 */
     .fx-shield-meta-row {
-      position: absolute;
-      top: 0;
-      left: 11.5px;
-      right: 11.5px;
-      width: auto;
-      transform: none;
-      height: 26px;
-      z-index: 4;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 0 12px 2px;
-      margin: 0 !important;
-      background: var(--card-frame-grad);
-      clip-path: polygon(0% 0%, 100% 0%, 87.4% 70%, 85.5% 79.17%, 83.4% 86.67%, 81.1% 92.5%, 78.6% 96.67%, 75.9% 99.17%, 73% 100%, 27% 100%, 24.1% 99.17%, 21.4% 96.67%, 18.9% 92.5%, 16.6% 86.67%, 14.5% 79.17%, 12.6% 70%);
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
-      pointer-events: none;
-    }
-    .fx-shield-meta-row::before {
-      content: "";
-      position: absolute;
-      inset: 0 1.9px 1.5px 1.9px;
-      z-index: 0;
-      background: linear-gradient(180deg, #0b101d 0%, #070a12 100%);
-      clip-path: polygon(0% 0%, 100% 0%, 87.4% 70%, 85.5% 79.17%, 83.4% 86.67%, 81.1% 92.5%, 78.6% 96.67%, 75.9% 99.17%, 73% 100%, 27% 100%, 24.1% 99.17%, 21.4% 96.67%, 18.9% 92.5%, 16.6% 86.67%, 14.5% 79.17%, 12.6% 70%);
+      gap: 7px;
+      margin-top: 3px;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: rgba(8, 12, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
     .fx-shield-sep {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: var(--elo-color);
-      opacity: 0.85;
+      width: 1px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 1px;
       flex-shrink: 0;
     }
-    .fx-shield-lv,
-    .fx-shield-elo {
-      position: relative;
-      z-index: 1;
-      width: auto;
-      height: auto;
-      display: inline-block;
-      font-family: var(--font);
-      font-variant-numeric: tabular-nums;
+    .fx-shield-lv {
+      font-family: var(--mono);
       font-size: 10.5px;
       font-weight: 800;
-      color: var(--elo-color);
-      line-height: 1;
-      letter-spacing: 0;
-      white-space: nowrap;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      color: #cbd5e1;
       padding: 0;
       border-radius: 0;
       background: transparent;
       border: none;
+      line-height: 1.2;
+      white-space: nowrap;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.88);
+    }
+    .fx-shield-elo {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--elo-color);
+      line-height: 1.2;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.88);
     }
     /* Skin picker grid in Edit Profile */
     .card-skin-grid {
@@ -7047,33 +7032,27 @@
       aspect-ratio: 3 / 4;
     }
     #lobbyMyShield .fx-shield-foot {
-      padding: 14px 6px 6px;
+      padding: 14px 6px 5px;
       gap: 1px;
     }
     #lobbyMyShield .fx-shield-meta-row {
-      height: 20px;
-      gap: 4.5px;
-      padding: 0 8px 2px;
-    }
-    #lobbyMyShield .fx-shield-sep {
-      width: 2.5px;
-      height: 2.5px;
+      margin-bottom: 2px;
+      gap: 4px;
     }
     #lobbyMyShield .fx-shield-lv,
     #lobbyMyShield .fx-shield-elo {
-      width: auto;
-      font-size: 8.5px;
-      line-height: 1;
+      font-size: 9.5px;
+      line-height: 1.1;
     }
     #lobbyMyShield .fx-shield-name {
-      font-size: 10px;
+      font-size: 11px;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
     #lobbyMyShield .fx-shield-avrow {
-      margin-top: 6px;
+      margin-top: 5px;
     }
     #lobbyMyShield .fx-shield-avrow::before {
       top: -8px;
@@ -7180,26 +7159,20 @@
         height: 1.5cqb;
       }
       #lobbyMyShield .fx-shield-foot {
-        padding: clamp(8px, 1.5cqb, 14px) 5px clamp(4px, 0.7cqb, 6px);
+        padding: clamp(8px, 1.5cqb, 14px) 5px clamp(3px, 0.55cqb, 5px);
         gap: 1px;
       }
       #lobbyMyShield .fx-shield-meta-row {
-        height: clamp(18px, 2.2cqb, 21px);
-        gap: 4.5px;
-        padding: 0 8px 2px;
-      }
-      #lobbyMyShield .fx-shield-sep {
-        width: 2.5px;
-        height: 2.5px;
+        margin-bottom: clamp(1px, 0.25cqb, 2px);
+        gap: 4px;
       }
       #lobbyMyShield .fx-shield-lv,
       #lobbyMyShield .fx-shield-elo {
-        width: auto;
-        font-size: clamp(7.8px, 0.98cqb, 9.2px);
-        line-height: 1;
+        font-size: clamp(8px, 1.05cqb, 10px);
+        line-height: 1.1;
       }
       #lobbyMyShield .fx-shield-name {
-        font-size: clamp(8.5px, 1.15cqb, 10.5px);
+        font-size: clamp(9.5px, 1.25cqb, 11.5px);
       }
       #lobbyMyShield .fx-shield-avrow {
         margin-top: clamp(3px, 0.5cqb, 5px);
@@ -7624,20 +7597,15 @@
       object-position: center top;
     }
     #shopPreviewShield .fx-shield-foot {
-      padding: 14px 6px 6px;
+      padding: 14px 6px 5px;
       gap: 1px;
     }
     #shopPreviewShield .fx-shield-meta-row {
-      height: 20px;
-      gap: 4.5px;
-      padding: 0 8px 2px;
-    }
-    #shopPreviewShield .fx-shield-sep {
-      width: 2.5px;
-      height: 2.5px;
+      margin-bottom: 2px;
+      gap: 4px;
     }
     #shopPreviewShield .fx-shield-name {
-      font-size: 10px;
+      font-size: 11px;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -7645,12 +7613,11 @@
     }
     #shopPreviewShield .fx-shield-lv,
     #shopPreviewShield .fx-shield-elo {
-      width: auto;
-      font-size: 8.5px;
-      line-height: 1;
+      font-size: 9.5px;
+      line-height: 1.1;
     }
     #shopPreviewShield .fx-shield-avrow {
-      margin-top: 6px;
+      margin-top: 5px;
     }
     #shopPreviewShield .fx-shield-avrow::before {
       top: -8px;
@@ -11485,7 +11452,7 @@ try {
         const lvColor = getLevelColor(playerLevel);
         document.querySelectorAll(".js-player-lv").forEach(el => {
           el.textContent = el.classList.contains("fx-shield-lv") ? `Sv.${playerLevel}` : `Sv. ${playerLevel}`;
-          if (el.classList.contains("fx-shield-lv")) el.style.color = "";
+          if (el.classList.contains("fx-shield-lv")) el.style.color = lvColor;
         });
         document.querySelectorAll(".js-player-lvbar").forEach(el => el.style.width = `${pct}%`);
       }
@@ -15964,7 +15931,7 @@ try {
             el.textContent = String(state.oppElo || 0);
             el.style.color = lg.color;
             sb.textContent = `Sv.${state.oppLevel || 1}`;
-            sb.style.color = lg.color;
+            sb.style.color = typeof getLevelColor === "function" ? getLevelColor(state.oppLevel || 1) : "#cbd5e1";
           } else {
             card.classList.add("is-waiting");
             card.classList.remove("is-ready");
@@ -17733,7 +17700,7 @@ try {
           el.textContent = `${OnlineP2P.state.oppElo ?? 0}`;
           el.style.color = lg.color;
           sb.textContent = `Sv.${OnlineP2P.state.oppLevel || 1}`;
-          sb.style.color = lg.color;
+          sb.style.color = getLevelColor(OnlineP2P.state.oppLevel || 1);
         } else {
           card.classList.add("is-waiting");
           card.classList.remove("is-ready");
@@ -17820,7 +17787,7 @@ try {
       if (sOppLv) {
         const _isOnl = (isOnlineM && OnlineP2P && OnlineP2P.state);
         sOppLv.textContent = _isOnl ? `Sv.${OnlineP2P.state.oppLevel || 1}` : lg.code;
-        sOppLv.style.color = lg.color;
+        sOppLv.style.color = _isOnl ? getLevelColor(OnlineP2P.state.oppLevel || 1) : lg.color;
       }
       if (sOppE) {
         sOppE.textContent = `${oppElo ?? 0}`;
@@ -18769,7 +18736,7 @@ try {
       }
       if (lv) {
         lv.textContent = isOnline ? `Sv.${OnlineP2P.state.oppLevel || 1}` : lg.code;
-        lv.style.color = lg.color;
+        lv.style.color = isOnline ? getLevelColor(OnlineP2P.state.oppLevel || 1) : lg.color;
       }
       if (nm) nm.textContent = oppName;
       if (el) { el.textContent = `${oppElo}`; el.style.color = lg.color; }
