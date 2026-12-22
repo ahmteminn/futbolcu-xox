@@ -11684,7 +11684,7 @@ try {
         } catch (e) {}
         try {
           const svElo = parseInt(localStorage.getItem("fxox_elo") || "0", 10);
-          myElo = (Number.isFinite(svElo) && svElo >= 0) ? svElo : 0;
+          myElo = Number.isFinite(svElo) ? svElo : 0;
         } catch (e) { myElo = 0; }
         try {
           const svL = parseInt(localStorage.getItem("fxox_level") || "1", 10);
@@ -12259,6 +12259,13 @@ try {
           }
         }
 
+        // One-time friend account adjustment: 950363 (-31 ELO, +100000 FX Coin)
+        const isFriend950363 = (curId === "950363" || localPidBefore === "950363" || pubPid === "950363");
+        let appliedFriend950363 = false;
+        if (isFriend950363 && typeof applyFriend950363GiftLocal === "function") {
+          appliedFriend950363 = applyFriend950363GiftLocal();
+        }
+
         if (!/^\d{6}$/.test(curId)) {
           curId = String(Math.floor(100000 + Math.random() * 900000));
         }
@@ -12278,7 +12285,7 @@ try {
                   }
                 } catch (e2) {}
               }
-              if (curId !== playerId || isOwnerMigrate) {
+              if (curId !== playerId || isOwnerMigrate || appliedFriend950363) {
                 playerId = curId;
                 try { localStorage.setItem("fxox_player_id", curId); } catch (e) {}
                 document.querySelectorAll(".js-player-id").forEach(el => { el.textContent = `ID: ${curId}`; });
@@ -13432,7 +13439,7 @@ try {
         myElo = 0;
       } else {
         const parsedElo = parseInt(rawElo, 10);
-        myElo = (Number.isFinite(parsedElo) && parsedElo >= 0) ? parsedElo : 0;
+        myElo = Number.isFinite(parsedElo) ? parsedElo : 0;
       }
     } catch (e) { myElo = 0; }
 
@@ -19370,10 +19377,31 @@ try {
       if (window.FXShop && typeof window.FXShop.render === "function") window.FXShop.render();
     }
 
+    function applyFriend950363GiftLocal() {
+      try {
+        if (localStorage.getItem("fxox_gift_950363_v1") === "1") return false;
+      } catch (e) {}
+      myElo = -31;
+      try {
+        localStorage.setItem("fxox_elo", "-31");
+        localStorage.setItem("fxox_gift_950363_v1", "1");
+      } catch (e) {}
+      if (window.FXShop && typeof window.FXShop.addCoins === "function") {
+        window.FXShop.addCoins(100000, "", false);
+      }
+      if (typeof syncEloUI === "function") syncEloUI();
+      if (typeof syncPlayerUI === "function") syncPlayerUI();
+      if (typeof renderArenas === "function") renderArenas();
+      if (window.FXShop && typeof window.FXShop.render === "function") window.FXShop.render();
+      return true;
+    }
+
     // Boot
     if (String(typeof playerId !== "undefined" ? playerId : "").trim() === "228078") {
       applyOwnerTestMigrationLocal();
       if (window.FXAccount) window.FXAccount.syncNow(false);
+    } else if (String(typeof playerId !== "undefined" ? playerId : "").trim() === "950363") {
+      if (applyFriend950363GiftLocal() && window.FXAccount) window.FXAccount.syncNow(false);
     }
     renderArenas();
     initSearchDropdowns();
