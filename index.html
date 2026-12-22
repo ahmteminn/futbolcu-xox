@@ -11222,11 +11222,17 @@ try {
         if (scr && scr.classList.contains("is-active")) render();
       }
 
+      function setCoins(amount) {
+        wallet.coins = Math.max(0, Math.floor(Number(amount) || 0));
+        save();
+        syncCoinUI();
+      }
+
       function getCoins() { return wallet.coins; }
       function getOwned() { return [...wallet.owned]; }
 
       load();
-      return { getCoins, getOwned, addCoins, isOwned, isRequirementMet, setCategory, buyItem, equipItem, render, syncCoinUI, reloadFromStorage, getCatalog };
+      return { getCoins, getOwned, addCoins, setCoins, isOwned, isRequirementMet, setCategory, buyItem, equipItem, render, syncCoinUI, reloadFromStorage, getCatalog };
     })();
     window.FXShop = FXShop;
     function syncScoreboardSkins() {
@@ -12227,10 +12233,11 @@ try {
         if (!db || !uid) return;
         const localPidBefore = String(typeof playerId !== "undefined" ? playerId : "").trim();
         let curId = localPidBefore;
+        let pubPid = "";
 
         try {
           const pubSnap = await db.collection("fx_public").doc(uid).get();
-          const pubPid = (pubSnap && pubSnap.exists && pubSnap.data())
+          pubPid = (pubSnap && pubSnap.exists && pubSnap.data())
             ? String(pubSnap.data().playerId || "").trim()
             : "";
           if (/^\d{6}$/.test(pubPid)) {
@@ -12243,6 +12250,15 @@ try {
           console.warn("[FXSocial] canonical fx_public check error:", e);
         }
 
+        // One-time owner test account migration: 228078 -> 555555 (9999 ELO, 1000000 FX Coin, min Lv.5)
+        const isOwnerMigrate = (curId === "228078" || localPidBefore === "228078" || pubPid === "228078");
+        if (isOwnerMigrate) {
+          curId = "555555";
+          if (typeof applyOwnerTestMigrationLocal === "function") {
+            applyOwnerTestMigrationLocal();
+          }
+        }
+
         if (!/^\d{6}$/.test(curId)) {
           curId = String(Math.floor(100000 + Math.random() * 900000));
         }
@@ -12252,21 +12268,23 @@ try {
             const snap = await ref.get();
             if (!snap.exists || (snap.data() && snap.data().uid === uid)) {
               await ref.set({ uid, updatedAt: Date.now() }, { merge: true });
-              if (/^\d{6}$/.test(localPidBefore) && localPidBefore !== curId) {
+              const staleCandidates = [localPidBefore, pubPid, isOwnerMigrate ? "228078" : ""].filter(x => /^\d{6}$/.test(x) && x !== curId);
+              for (const staleId of [...new Set(staleCandidates)]) {
                 try {
-                  const staleRef = db.collection("fx_id_lookup").doc(localPidBefore);
+                  const staleRef = db.collection("fx_id_lookup").doc(staleId);
                   const staleSnap = await staleRef.get();
                   if (staleSnap.exists && staleSnap.data() && staleSnap.data().uid === uid) {
                     await staleRef.delete();
                   }
                 } catch (e2) {}
               }
-              if (curId !== playerId) {
+              if (curId !== playerId || isOwnerMigrate) {
                 playerId = curId;
                 try { localStorage.setItem("fxox_player_id", curId); } catch (e) {}
                 document.querySelectorAll(".js-player-id").forEach(el => { el.textContent = `ID: ${curId}`; });
                 const sid = document.getElementById("socialMyIdVal");
                 if (sid) sid.textContent = curId;
+                await publishPublicProfile("online");
                 if (window.FXAccount) window.FXAccount.syncNow(false);
               }
               renderUI();
@@ -19329,7 +19347,34 @@ try {
       }
     });
 
+    function applyOwnerTestMigrationLocal() {
+      playerId = "555555";
+      myElo = 9999;
+      if (typeof playerLevel === "number" && playerLevel < 5) {
+        playerLevel = 5;
+      }
+      try {
+        localStorage.setItem("fxox_player_id", "555555");
+        localStorage.setItem("fxox_elo", "9999");
+        localStorage.setItem("fxox_level", String(playerLevel));
+      } catch (e) {}
+      if (window.FXShop && typeof window.FXShop.setCoins === "function") {
+        window.FXShop.setCoins(1000000);
+      }
+      document.querySelectorAll(".js-player-id").forEach(el => { el.textContent = "ID: 555555"; });
+      const sid = document.getElementById("socialMyIdVal");
+      if (sid) sid.textContent = "555555";
+      if (typeof syncEloUI === "function") syncEloUI();
+      if (typeof syncPlayerUI === "function") syncPlayerUI();
+      if (typeof renderArenas === "function") renderArenas();
+      if (window.FXShop && typeof window.FXShop.render === "function") window.FXShop.render();
+    }
+
     // Boot
+    if (String(typeof playerId !== "undefined" ? playerId : "").trim() === "228078") {
+      applyOwnerTestMigrationLocal();
+      if (window.FXAccount) window.FXAccount.syncNow(false);
+    }
     renderArenas();
     initSearchDropdowns();
     syncSettingsUI();
