@@ -7495,13 +7495,22 @@
       color: #ecfdf5;
     }
 
-    /* ===== MAĞAZA (SHOP) SCREEN V118 ===== */
+    /* ===== MAĞAZA (SHOP) SCREEN V121 ===== */
+    #scrShop .top-bar {
+      padding: max(22px, calc(env(safe-area-inset-top) + 12px)) 16px 10px;
+      min-height: 58px;
+    }
+    #scrShop .sub-header-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
     .shop-body {
       position: relative;
       z-index: 5;
       flex: 1;
       overflow-y: auto;
-      padding: 12px 14px 92px;
+      padding: 4px 14px 92px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -7510,79 +7519,101 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(245, 158, 11, 0.20), rgba(15, 23, 42, 0.86) 58%, rgba(10, 14, 24, 0.92));
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.18), rgba(15, 23, 42, 0.84) 55%, rgba(10, 14, 24, 0.90));
       border: 1px solid rgba(251, 191, 36, 0.34);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(14px);
     }
     .shop-bal-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
     }
     .shop-bal-coin {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       background: linear-gradient(145deg, #fde047, #f59e0b 62%, #b45309);
       color: #1c1917;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.72);
       flex-shrink: 0;
     }
-    .shop-bal-eyebrow {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      color: #fcd34d;
-      text-transform: uppercase;
-    }
     .shop-bal-amount {
-      font-size: 22px;
+      font-size: 18px;
       font-weight: 900;
       color: #fff;
       line-height: 1.15;
       font-variant-numeric: tabular-nums;
     }
     .shop-bal-amount span {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      color: #fde68a;
+      color: #fcd34d;
       margin-left: 4px;
     }
     .shop-bal-meta {
-      text-align: right;
-      font-size: 10.5px;
-      line-height: 1.45;
-      color: #cbd5e1;
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .shop-bal-meta strong {
-      color: #fff;
+    .shop-meta-chip {
+      font-size: 10.5px;
       font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .shop-meta-chip strong {
+      color: #fcd34d;
+      font-weight: 800;
+    }
+    .shop-shield-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0 2px;
+    }
+    #shopPreviewShield.fx-shield-wrap {
+      width: 104px;
+      height: 132px;
+    }
+    #shopPreviewShield .fx-shield-foot {
+      padding: 10px 6px 5px;
+      gap: 1px;
+    }
+    #shopPreviewShield .fx-shield-name {
+      font-size: 10.5px;
+    }
+    #shopPreviewShield .fx-shield-lv,
+    #shopPreviewShield .fx-shield-elo {
+      font-size: 9px;
     }
     .shop-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       padding: 4px;
       border-radius: 13px;
-      background: rgba(11, 16, 28, 0.72);
+      background: rgba(11, 16, 28, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.10);
     }
     .shop-tab-btn {
-      height: 33px;
+      height: 35px;
       border: none;
       border-radius: 9px;
       background: transparent;
       color: #94a3b8;
       font-family: var(--font);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       transition: background 160ms var(--ease), color 160ms var(--ease);
@@ -7590,73 +7621,59 @@
     .shop-tab-btn.is-active {
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
     .shop-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
     }
     .shop-card {
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 11px;
-      border-radius: 16px;
-      background: linear-gradient(160deg, rgba(19, 27, 45, 0.86), rgba(10, 14, 24, 0.90));
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.30);
+      align-items: center;
+      gap: 7px;
+      padding: 10px 7px 8px;
+      border-radius: 15px;
+      background: linear-gradient(165deg, rgba(20, 29, 48, 0.84), rgba(10, 14, 24, 0.90));
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
       overflow: hidden;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease), transform 140ms var(--ease), opacity 160ms var(--ease);
     }
+    .shop-card:active { transform: scale(0.98); }
     .shop-card.is-equipped {
-      border-color: rgba(52, 211, 153, 0.56);
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.60);
+      background: linear-gradient(165deg, rgba(16, 48, 42, 0.70), rgba(10, 16, 24, 0.92));
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.18);
+    }
+    .shop-card.is-previewing {
+      border-color: rgba(56, 189, 248, 0.78);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 20px rgba(56, 189, 248, 0.20);
     }
     .shop-card.is-req-locked {
-      border-color: rgba(255, 255, 255, 0.08);
+      background: linear-gradient(165deg, rgba(16, 20, 32, 0.64), rgba(9, 12, 20, 0.74));
+      border-color: rgba(255, 255, 255, 0.06);
+      box-shadow: none;
     }
-    .shop-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
-    .shop-cat-pill {
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
-      letter-spacing: 0.2px;
-    }
-    .shop-req-pill {
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.18);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.34);
-    }
-    .shop-req-pill.is-met {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border-color: rgba(52, 211, 153, 0.36);
+    .shop-card.is-req-locked .shop-preview,
+    .shop-card.is-req-locked .shop-item-name {
+      opacity: 0.45;
+      filter: grayscale(0.55);
     }
     .shop-preview {
-      height: 86px;
-      border-radius: 12px;
-      background: rgba(7, 10, 18, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      width: 100%;
+      height: 76px;
+      border-radius: 11px;
+      background: rgba(7, 10, 18, 0.50);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
-    }
-    .shop-card.is-req-locked .shop-preview {
-      filter: grayscale(0.45) brightness(0.76);
     }
     .shop-preview-skin {
       width: 100%;
@@ -7664,59 +7681,74 @@
       object-fit: cover;
     }
     .shop-preview-frame {
-      width: 58px;
-      height: 70px;
-      border-radius: 12px 12px 26px 26px;
-      padding: 3.5px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.48);
+      width: 52px;
+      height: 65px;
+      padding: 3px;
+      clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px), 0 9px);
+      filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.48));
     }
     .shop-preview-frame-inner {
       width: 100%;
       height: 100%;
-      border-radius: 9px 9px 22px 22px;
+      clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 11px), 50% 100%, 0 calc(100% - 11px), 0 8px);
       background: linear-gradient(160deg, rgba(22, 32, 54, 0.96), rgba(9, 13, 22, 0.98));
       display: flex;
       align-items: center;
       justify-content: center;
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 16px;
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 13px;
       font-weight: 900;
     }
     .shop-preview-avatar {
-      width: 58px;
-      height: 58px;
+      width: 52px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .shop-preview-avatar svg,
     .shop-preview-avatar img {
-      width: 54px;
-      height: 54px;
+      width: 48px;
+      height: 48px;
       object-fit: contain;
     }
+    .shop-req-inline {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.2;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      white-space: nowrap;
+    }
     .shop-item-name {
-      font-size: 12.5px;
+      width: 100%;
+      font-size: 10.5px;
       font-weight: 800;
       color: #f8fafc;
+      text-align: center;
       line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      min-height: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .shop-act-btn {
       width: 100%;
-      height: 34px;
-      border-radius: 10px;
+      height: 29px;
+      border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       font-family: var(--font);
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       transition: transform 140ms var(--ease), opacity 140ms var(--ease);
     }
     .shop-act-btn:active { transform: scale(0.96); }
@@ -7725,15 +7757,10 @@
       color: #1c1917;
       border-color: rgba(253, 224, 71, 0.75);
     }
-    .shop-act-btn.is-poor {
-      background: rgba(245, 158, 11, 0.14);
-      color: #fcd34d;
-      border-color: rgba(251, 191, 36, 0.30);
-    }
-    .shop-act-btn.is-locked {
+    .shop-act-btn.is-price-muted {
       background: rgba(148, 163, 184, 0.12);
-      color: #94a3b8;
-      border-color: rgba(148, 163, 184, 0.22);
+      color: rgba(203, 213, 225, 0.55);
+      border-color: rgba(148, 163, 184, 0.18);
       cursor: not-allowed;
     }
     .shop-act-btn.is-equip {
@@ -7742,7 +7769,7 @@
       border-color: rgba(56, 189, 248, 0.45);
     }
     .shop-act-btn.is-equipped {
-      background: rgba(16, 185, 129, 0.20);
+      background: rgba(16, 185, 129, 0.22);
       color: #6ee7b7;
       border-color: rgba(52, 211, 153, 0.48);
       cursor: default;
@@ -9840,34 +9867,53 @@
          =================================================== -->
     <section id="scrShop" class="screen">
       <div class="top-bar">
-        <span style="width:34px;"></span>
+        <button class="icon-btn" type="button" onclick="go('lobby')" aria-label="Geri">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
         <div class="sub-header-title">Mağaza</div>
-        <span style="width:34px;"></span>
+        <div style="width:36px;" aria-hidden="true"></div>
       </div>
 
       <div class="shop-body">
         <div class="shop-hero-balance">
           <div class="shop-bal-left">
             <div class="shop-bal-coin" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M9 12h6M12 9v6"></path>
               </svg>
             </div>
-            <div>
-              <div class="shop-bal-eyebrow">BAKİYEN</div>
-              <div class="shop-bal-amount"><strong class="js-fx-coin-val">0</strong><span>FX Coin</span></div>
-            </div>
+            <div class="shop-bal-amount"><strong class="js-fx-coin-val">0</strong><span>FX Coin</span></div>
           </div>
           <div class="shop-bal-meta">
-            <div>Seviye: <strong id="shopMetaLv">Sv. 1</strong></div>
-            <div>ELO: <strong id="shopMetaElo">0</strong></div>
+            <span class="shop-meta-chip"><strong id="shopMetaLv">Sv. 1</strong></span>
+            <span class="shop-meta-chip"><strong id="shopMetaElo">0</strong> ELO</span>
+          </div>
+        </div>
+
+        <div class="shop-shield-stage">
+          <div id="shopPreviewShield" class="fx-shield-wrap js-my-shield" data-frame="classic">
+            <div class="fx-shield-card">
+              <img id="shopPreviewBg" class="fx-shield-bg js-my-card-bg" src="" alt="" />
+              <div class="fx-shield-foot">
+                <div class="fx-shield-avrow">
+                  <span id="shopPreviewAv" class="fx-shield-av js-pb-avatar"></span>
+                </div>
+                <div class="fx-shield-name js-player-name">Guest</div>
+                <div class="fx-shield-meta-row">
+                  <span class="fx-shield-lv js-player-lv">Sv.1</span>
+                  <span class="fx-shield-sep" aria-hidden="true"></span>
+                  <span class="fx-shield-elo js-elo-badge">0</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div id="shopTabs" class="shop-tabs" role="tablist">
-          <button type="button" class="shop-tab-btn is-active" data-shop-cat="all" onclick="FXShop.setCategory('all', this)">Tümü</button>
-          <button type="button" class="shop-tab-btn" data-shop-cat="frame" onclick="FXShop.setCategory('frame', this)">Çerçeve</button>
+          <button type="button" class="shop-tab-btn is-active" data-shop-cat="frame" onclick="FXShop.setCategory('frame', this)">Çerçeve</button>
           <button type="button" class="shop-tab-btn" data-shop-cat="skin" onclick="FXShop.setCategory('skin', this)">Kaplama</button>
           <button type="button" class="shop-tab-btn" data-shop-cat="avatar" onclick="FXShop.setCategory('avatar', this)">Forma</button>
         </div>
@@ -10792,7 +10838,10 @@ try {
         animateArenaBackground("el", true);
       } else if (name === "shop") {
         animateArenaBackground(activeArenaKey, true);
-        if (window.FXShop && typeof window.FXShop.render === "function") window.FXShop.render();
+        if (window.FXShop) {
+          if (typeof window.FXShop.clearPreview === "function") window.FXShop.clearPreview();
+          if (typeof window.FXShop.render === "function") window.FXShop.render();
+        }
       } else if (name === "daily") {
         animateArenaBackground("al", true);
       } else if (name === "countdown3") {
@@ -10963,10 +11012,10 @@ try {
     };
     const CARD_FRAME_META = [
       { id: "classic", name: "Klasik Gümüş", free: true },
-      { id: "emerald_cup", name: "Konferans Zümrüt", price: 120, reqType: "level", reqVal: 2 },
-      { id: "amber_flame", name: "Avrupa Alevi", price: 220, reqType: "elo", reqVal: 400 },
+      { id: "emerald_cup", name: "Konferans Zümrüt", price: 120, reqType: "elo", reqVal: 100 },
+      { id: "amber_flame", name: "Avrupa Alevi", price: 220, reqType: "elo", reqVal: 450 },
       { id: "royal_obsidian", name: "Kraliyet Obsidyen", price: 320, reqType: "level", reqVal: 5 },
-      { id: "ucl_prism", name: "Şampiyonlar Prizması", price: 420, reqType: "elo", reqVal: 800 },
+      { id: "ucl_prism", name: "Şampiyonlar Prizması", price: 420, reqType: "elo", reqVal: 900 },
       { id: "legend_gold", name: "Efsane Altın", price: 650, reqType: "elo", reqVal: 1200 }
     ];
 
@@ -10999,7 +11048,8 @@ try {
 
     const FXShop = (function() {
       const WALLET_KEY = "fxox_wallet_v1";
-      let activeCat = "all";
+      let activeCat = "frame";
+      let previewItem = null; // { cat, id } — cleared on tab change so equipped stays
       let wallet = { coins: 0, owned: [] };
 
       function sanitizeWallet(raw) {
@@ -11025,42 +11075,47 @@ try {
 
       function getCatalog() {
         const items = [];
-        CARD_FRAME_META.filter(f => !f.free).forEach(f => {
+        CARD_FRAME_META.forEach(f => {
           items.push({
             uid: `frame:${f.id}`,
             id: f.id,
             cat: "frame",
             catLabel: "Çerçeve",
             name: f.name,
-            price: f.price,
-            reqType: f.reqType,
-            reqVal: f.reqVal,
+            free: !!f.free,
+            price: f.free ? 0 : f.price,
+            reqType: f.reqType || null,
+            reqVal: f.reqVal || 0,
             grad: CARD_FRAMES[f.id]
           });
         });
-        SHOP_EXTRA_SKINS.forEach(s => {
+        CARD_SKINS.forEach(s => {
+          const isExtra = SHOP_EXTRA_SKINS.some(e => e.id === s.id);
           items.push({
             uid: `skin:${s.id}`,
             id: s.id,
             cat: "skin",
             catLabel: "Kaplama",
             name: s.name,
-            price: s.price,
-            reqType: s.reqType,
-            reqVal: s.reqVal,
+            free: !isExtra,
+            price: isExtra ? s.price : 0,
+            reqType: isExtra ? s.reqType : null,
+            reqVal: isExtra ? s.reqVal : 0,
             img: s.img
           });
         });
-        SHOP_EXTRA_AVATARS.forEach(a => {
+        AVATARS.forEach(a => {
+          const isExtra = SHOP_EXTRA_AVATARS.some(e => e.id === a.id);
           items.push({
             uid: `avatar:${a.id}`,
             id: a.id,
             cat: "avatar",
             catLabel: "Forma",
             name: a.label,
-            price: a.price,
-            reqType: a.reqType,
-            reqVal: a.reqVal,
+            free: !isExtra,
+            price: isExtra ? a.price : 0,
+            reqType: isExtra ? a.reqType : null,
+            reqVal: isExtra ? a.reqVal : 0,
             svg: a.svg
           });
         });
@@ -11089,7 +11144,7 @@ try {
       }
 
       function reqLabel(item) {
-        if (!item || !item.reqType) return "Açık";
+        if (!item || !item.reqType) return "";
         return item.reqType === "level" ? `Sv. ${item.reqVal}` : `${item.reqVal} ELO`;
       }
 
@@ -11099,6 +11154,27 @@ try {
         if (item.cat === "skin") return (playerState.cardSkinId || "stadium") === item.id;
         if (item.cat === "avatar") return (playerState.avatarId || "kit_fb") === item.id;
         return false;
+      }
+
+      function syncPreviewShield() {
+        const shield = document.getElementById("shopPreviewShield");
+        const bg = document.getElementById("shopPreviewBg");
+        const avEl = document.getElementById("shopPreviewAv");
+        if (!shield) return;
+        const p = (typeof playerState !== "undefined" && playerState) ? playerState : { avatarId: "kit_fb", cardSkinId: "stadium", cardFrameId: "classic" };
+        const effFrameId = (previewItem && previewItem.cat === "frame") ? previewItem.id : (p.cardFrameId || "classic");
+        const effSkinId = (previewItem && previewItem.cat === "skin") ? previewItem.id : (p.cardSkinId || "stadium");
+        const effAvatarId = (previewItem && previewItem.cat === "avatar") ? previewItem.id : (p.avatarId || "kit_fb");
+
+        const skinObj = getCardSkinObj(effSkinId);
+        const frameGrad = CARD_FRAMES[effFrameId] || CARD_FRAMES.classic;
+        shield.style.setProperty("--card-frame-grad", frameGrad);
+        shield.style.setProperty("--card-theme-color", skinObj.themeColor || "#60a5fa");
+        if (bg) bg.src = skinObj.img;
+        if (avEl) {
+          const av = AVATARS.find(a => a.id === effAvatarId) || AVATARS[0];
+          avEl.innerHTML = `<span style="width:26px;height:26px;display:flex;align-items:center;justify-content:center;">${av.svg}</span>`;
+        }
       }
 
       function syncCoinUI() {
@@ -11125,12 +11201,30 @@ try {
         return inc;
       }
 
+      function clearPreview() {
+        previewItem = null;
+        syncPreviewShield();
+      }
+
+      function preview(cat, id) {
+        if (previewItem && previewItem.cat === cat && previewItem.id === id) {
+          previewItem = null;
+        } else {
+          previewItem = { cat, id };
+        }
+        if (typeof Sound !== "undefined" && typeof Sound.click === "function") Sound.click();
+        syncPreviewShield();
+        render();
+      }
+
       function setCategory(cat, btn) {
-        activeCat = cat || "all";
+        activeCat = (cat === "skin" || cat === "avatar") ? cat : "frame";
+        previewItem = null; // Clear previous category preview -> revert card to equipped
         const wrap = document.getElementById("shopTabs");
         if (wrap) wrap.querySelectorAll(".shop-tab-btn").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-shop-cat") === activeCat));
         if (btn && btn.classList) btn.classList.add("is-active");
         if (typeof Sound !== "undefined" && typeof Sound.click === "function") Sound.click();
+        syncPreviewShield();
         render();
       }
 
@@ -11140,11 +11234,13 @@ try {
         if (cat === "frame") playerState.cardFrameId = id;
         else if (cat === "skin") playerState.cardSkinId = id;
         else if (cat === "avatar") playerState.avatarId = id;
+        previewItem = null;
         try { localStorage.setItem("fx_player", JSON.stringify(playerState)); } catch (e) {}
         if (typeof syncPlayerUI === "function") syncPlayerUI();
         if (window.FXAccount) window.FXAccount.syncNow(false);
         if (window.FXSocial) window.FXSocial.publishPublicProfile();
         if (typeof showToast === "function") showToast("Kuşanıldı!");
+        syncPreviewShield();
         render();
       }
 
@@ -11174,14 +11270,17 @@ try {
 
       function render() {
         syncCoinUI();
+        syncPreviewShield();
+        const wrap = document.getElementById("shopTabs");
+        if (wrap) wrap.querySelectorAll(".shop-tab-btn").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-shop-cat") === activeCat));
         const grid = document.getElementById("shopGrid");
         if (!grid) return;
-        const list = getCatalog().filter(it => activeCat === "all" || it.cat === activeCat);
+        const list = getCatalog().filter(it => it.cat === activeCat);
         grid.innerHTML = list.map(it => {
           const owned = isOwned(it.cat, it.id);
           const met = isRequirementMet(it);
           const equipped = owned && isEquipped(it);
-          const canAfford = wallet.coins >= it.price;
+          const isPreview = !!(previewItem && previewItem.cat === it.cat && previewItem.id === it.id);
           let previewHtml = "";
           if (it.cat === "frame") {
             previewHtml = `<div class="shop-preview-frame" style="background:${it.grad};"><div class="shop-preview-frame-inner">★</div></div>`;
@@ -11190,26 +11289,24 @@ try {
           } else {
             previewHtml = `<div class="shop-preview-avatar">${it.svg}</div>`;
           }
+          const reqNoticeHtml = (!owned && !met)
+            ? `<div class="shop-req-inline">${reqLabel(it)} Gerekli</div>`
+            : "";
           let btnHtml = "";
           if (equipped) {
-            btnHtml = `<button type="button" class="shop-act-btn is-equipped" disabled>✓ Kuşanıldı</button>`;
+            btnHtml = `<button type="button" class="shop-act-btn is-equipped" onclick="event.stopPropagation();" disabled>✓ Kuşanıldı</button>`;
           } else if (owned) {
-            btnHtml = `<button type="button" class="shop-act-btn is-equip" onclick="FXShop.equipItem('${it.cat}','${it.id}')">Kuşan</button>`;
+            btnHtml = `<button type="button" class="shop-act-btn is-equip" onclick="event.stopPropagation();FXShop.equipItem('${it.cat}','${it.id}')">Kuşan</button>`;
           } else if (!met) {
-            btnHtml = `<button type="button" class="shop-act-btn is-locked" onclick="FXShop.buyItem('${it.uid}')">🔒 ${reqLabel(it)} Gerekli</button>`;
-          } else if (!canAfford) {
-            btnHtml = `<button type="button" class="shop-act-btn is-poor" onclick="FXShop.buyItem('${it.uid}')">${it.price} FX Coin</button>`;
+            btnHtml = `<button type="button" class="shop-act-btn is-price-muted" onclick="event.stopPropagation();FXShop.buyItem('${it.uid}')">${it.price} FX</button>`;
           } else {
-            btnHtml = `<button type="button" class="shop-act-btn is-buy" onclick="FXShop.buyItem('${it.uid}')">Satın Al · ${it.price}</button>`;
+            btnHtml = `<button type="button" class="shop-act-btn is-buy" onclick="event.stopPropagation();FXShop.buyItem('${it.uid}')">${it.price} FX</button>`;
           }
           return `
-            <div class="shop-card ${equipped ? "is-equipped" : ""} ${(!owned && !met) ? "is-req-locked" : ""}">
-              <div class="shop-card-top">
-                <span class="shop-cat-pill">${it.catLabel}</span>
-                <span class="shop-req-pill ${met || owned ? "is-met" : ""}">${owned ? "Sahip" : reqLabel(it)}</span>
-              </div>
+            <div class="shop-card ${equipped ? "is-equipped" : ""} ${isPreview ? "is-previewing" : ""} ${(!owned && !met) ? "is-req-locked" : ""}" onclick="FXShop.preview('${it.cat}','${it.id}')">
               <div class="shop-preview">${previewHtml}</div>
               <div class="shop-item-name" title="${it.name}">${it.name}</div>
+              ${reqNoticeHtml}
               ${btnHtml}
             </div>`;
         }).join("");
@@ -11232,7 +11329,7 @@ try {
       function getOwned() { return [...wallet.owned]; }
 
       load();
-      return { getCoins, getOwned, addCoins, setCoins, isOwned, isRequirementMet, setCategory, buyItem, equipItem, render, syncCoinUI, reloadFromStorage, getCatalog };
+      return { getCoins, getOwned, addCoins, setCoins, isOwned, isRequirementMet, setCategory, preview, clearPreview, buyItem, equipItem, render, syncCoinUI, reloadFromStorage, getCatalog };
     })();
     window.FXShop = FXShop;
     function syncScoreboardSkins() {
