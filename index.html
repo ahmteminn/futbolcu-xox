@@ -6042,13 +6042,13 @@
       margin-top: -1px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
-    /* FX_SHIELD_META_CORNERS_V125 — Flat Sv/ELO centered inside reference V-edge boxes (bottom: 17px) */
+    /* FX_SHIELD_META_CORNERS_V126 — Clean sans-serif Sv/ELO centered with jersey */
     .fx-shield-meta-row {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 17px;
-      height: 24px;
+      bottom: 14px;
+      height: 22px;
       z-index: 3;
       display: flex;
       align-items: center;
@@ -6065,14 +6065,15 @@
       display: none;
     }
     .fx-shield-lv {
-      font-family: var(--mono);
+      font-family: var(--font);
+      font-variant-numeric: tabular-nums;
       width: calc(50% - 17px);
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--elo-color);
       padding: 0;
@@ -6080,23 +6081,24 @@
       background: transparent;
       border: none;
       line-height: 1;
-      letter-spacing: -0.3px;
+      letter-spacing: 0;
       white-space: nowrap;
       text-shadow: 0 1px 5px rgba(0, 0, 0, 0.92);
     }
     .fx-shield-elo {
-      font-family: var(--mono);
+      font-family: var(--font);
+      font-variant-numeric: tabular-nums;
       width: calc(50% - 17px);
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--elo-color);
       line-height: 1;
-      letter-spacing: -0.3px;
+      letter-spacing: 0;
       white-space: nowrap;
       text-shadow: 0 1px 5px rgba(0, 0, 0, 0.92);
     }
@@ -7046,14 +7048,14 @@
       gap: 1px;
     }
     #lobbyMyShield .fx-shield-meta-row {
-      bottom: 17px;
-      height: 20px;
+      bottom: 13px;
+      height: 18px;
       padding: 0 3px;
     }
     #lobbyMyShield .fx-shield-lv,
     #lobbyMyShield .fx-shield-elo {
       width: calc(50% - 14px);
-      font-size: 8.5px;
+      font-size: 9px;
       line-height: 1;
     }
     #lobbyMyShield .fx-shield-name {
@@ -7175,14 +7177,14 @@
         gap: 1px;
       }
       #lobbyMyShield .fx-shield-meta-row {
-        bottom: 17px;
-        height: clamp(18px, 2.2cqb, 22px);
+        bottom: clamp(11px, 1.55cqb, 14px);
+        height: clamp(16px, 2cqb, 20px);
         padding: 0 3px;
       }
       #lobbyMyShield .fx-shield-lv,
       #lobbyMyShield .fx-shield-elo {
         width: calc(50% - 13px);
-        font-size: clamp(7.5px, 0.95cqb, 9px);
+        font-size: clamp(8px, 1cqb, 9.5px);
         line-height: 1;
       }
       #lobbyMyShield .fx-shield-name {
@@ -7615,8 +7617,8 @@
       gap: 1px;
     }
     #shopPreviewShield .fx-shield-meta-row {
-      bottom: 17px;
-      height: 20px;
+      bottom: 13px;
+      height: 18px;
       padding: 0 3px;
     }
     #shopPreviewShield .fx-shield-name {
@@ -7629,7 +7631,7 @@
     #shopPreviewShield .fx-shield-lv,
     #shopPreviewShield .fx-shield-elo {
       width: calc(50% - 14px);
-      font-size: 8.5px;
+      font-size: 9px;
       line-height: 1;
     }
     #shopPreviewShield .fx-shield-avrow {
