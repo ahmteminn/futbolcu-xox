@@ -7580,22 +7580,63 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 0 2px;
+      padding: 4px 0 4px;
     }
     #shopPreviewShield.fx-shield-wrap {
-      width: 104px;
-      height: 132px;
+      width: 112px;
+      height: auto;
+      padding: 1.5px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.72));
+    }
+    #shopPreviewShield .fx-shield-card {
+      min-height: 0;
+      aspect-ratio: 3 / 4;
+    }
+    #shopPreviewShield .fx-shield-bg {
+      object-fit: cover;
+      object-position: center top;
     }
     #shopPreviewShield .fx-shield-foot {
-      padding: 10px 6px 5px;
+      padding: 14px 6px 5px;
       gap: 1px;
     }
+    #shopPreviewShield .fx-shield-meta-row {
+      margin-bottom: 2px;
+      gap: 4px;
+    }
     #shopPreviewShield .fx-shield-name {
-      font-size: 10.5px;
+      font-size: 11px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     #shopPreviewShield .fx-shield-lv,
     #shopPreviewShield .fx-shield-elo {
-      font-size: 9px;
+      font-size: 9.5px;
+      line-height: 1.1;
+    }
+    #shopPreviewShield .fx-shield-avrow {
+      margin-top: 5px;
+    }
+    #shopPreviewShield .fx-shield-avrow::before {
+      top: -8px;
+      width: 42px;
+      height: 34px;
+    }
+    #shopPreviewShield .fx-shield-avrow::after {
+      width: 20px;
+      height: 4px;
+    }
+    #shopPreviewShield .fx-shield-av {
+      width: 22px;
+      height: 22px;
+    }
+    #shopPreviewShield .fx-shield-av img,
+    #shopPreviewShield .fx-shield-av svg,
+    #shopPreviewShield .fx-shield-av .fx-av-jersey {
+      width: 22px !important;
+      height: 22px !important;
     }
     .shop-tabs {
       display: grid;
@@ -7665,7 +7706,7 @@
     }
     .shop-preview {
       width: 100%;
-      height: 76px;
+      height: 82px;
       border-radius: 11px;
       background: rgba(7, 10, 18, 0.50);
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -7679,17 +7720,20 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
+      display: block;
     }
     .shop-preview-frame {
-      width: 52px;
-      height: 65px;
-      padding: 3px;
+      width: 54px;
+      height: 72px;
+      padding: 2px;
       clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px), 0 9px);
       filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.48));
     }
     .shop-preview-frame-inner {
       width: 100%;
       height: 100%;
+      overflow: hidden;
       clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 11px), 50% 100%, 0 calc(100% - 11px), 0 8px);
       background: linear-gradient(160deg, rgba(22, 32, 54, 0.96), rgba(9, 13, 22, 0.98));
       display: flex;
@@ -7698,6 +7742,10 @@
       color: rgba(255, 255, 255, 0.56);
       font-size: 13px;
       font-weight: 900;
+    }
+    .shop-preview-frame-inner.is-skin-holder {
+      display: block;
+      background: #070a12;
     }
     .shop-preview-avatar {
       width: 52px;
@@ -11285,7 +11333,7 @@ try {
           if (it.cat === "frame") {
             previewHtml = `<div class="shop-preview-frame" style="background:${it.grad};"><div class="shop-preview-frame-inner">★</div></div>`;
           } else if (it.cat === "skin") {
-            previewHtml = `<img class="shop-preview-skin" src="${it.img}" alt="${it.name}" />`;
+            previewHtml = `<div class="shop-preview-frame" style="background:${CARD_FRAMES.classic};"><div class="shop-preview-frame-inner is-skin-holder"><img class="shop-preview-skin" src="${it.img}" alt="${it.name}" /></div></div>`;
           } else {
             previewHtml = `<div class="shop-preview-avatar">${it.svg}</div>`;
           }
