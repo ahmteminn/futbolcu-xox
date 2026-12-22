@@ -6042,12 +6042,13 @@
       margin-top: -1px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
-    /* FX_SHIELD_META_CORNERS_V124 — Flat Sv/ELO centered inside symmetric left/right jersey slots */
+    /* FX_SHIELD_META_CORNERS_V125 — Flat Sv/ELO centered inside reference V-edge boxes (bottom: 17px) */
     .fx-shield-meta-row {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 14px;
+      bottom: 17px;
+      height: 24px;
       z-index: 3;
       display: flex;
       align-items: center;
@@ -6066,6 +6067,7 @@
     .fx-shield-lv {
       font-family: var(--mono);
       width: calc(50% - 17px);
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -6085,6 +6087,7 @@
     .fx-shield-elo {
       font-family: var(--mono);
       width: calc(50% - 17px);
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -7043,7 +7046,8 @@
       gap: 1px;
     }
     #lobbyMyShield .fx-shield-meta-row {
-      bottom: 12px;
+      bottom: 17px;
+      height: 20px;
       padding: 0 3px;
     }
     #lobbyMyShield .fx-shield-lv,
@@ -7060,7 +7064,7 @@
       white-space: nowrap;
     }
     #lobbyMyShield .fx-shield-avrow {
-      margin-top: 5px;
+      margin-top: 6px;
     }
     #lobbyMyShield .fx-shield-avrow::before {
       top: -8px;
@@ -7171,7 +7175,8 @@
         gap: 1px;
       }
       #lobbyMyShield .fx-shield-meta-row {
-        bottom: clamp(10px, 1.45cqb, 13px);
+        bottom: 17px;
+        height: clamp(18px, 2.2cqb, 22px);
         padding: 0 3px;
       }
       #lobbyMyShield .fx-shield-lv,
@@ -7610,7 +7615,8 @@
       gap: 1px;
     }
     #shopPreviewShield .fx-shield-meta-row {
-      bottom: 12px;
+      bottom: 17px;
+      height: 20px;
       padding: 0 3px;
     }
     #shopPreviewShield .fx-shield-name {
@@ -7627,7 +7633,7 @@
       line-height: 1;
     }
     #shopPreviewShield .fx-shield-avrow {
-      margin-top: 5px;
+      margin-top: 6px;
     }
     #shopPreviewShield .fx-shield-avrow::before {
       top: -8px;
